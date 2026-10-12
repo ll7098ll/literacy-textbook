@@ -1,0 +1,4150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>초등학교 6학년 문해력 교과서 「읽고 생각하고 표현하고」 — 레이아웃 & 활동 조합 누적 샘플 모음 (13개 형태 · 총 26쪽)</title>
+  <!-- Google Fonts: 정통 교과서 본문용 명조(Noto Serif KR / Nanum Myeongjo) & 학습활동용 고딕(Noto Sans KR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* B5 교과서 표준 규격 (182mm x 257mm) */
+      --page-width: 182mm;
+      --page-height: 257mm;
+      --page-margin: 14.5mm;
+
+      /* 단원별 공식 테마 색상 (1단원: 이야기, 2단원: 시, 3단원: 수필, 4단원: 설명문, 5단원: 논설문) */
+      --u1-main: #C85A17;
+      --u1-sub: #E67E22;
+      --u1-line: #F0B27A;
+      --u1-bg: #FDF5EE;
+
+      --u2-main: #6C3483;
+      --u2-sub: #8E44AD;
+      --u2-line: #C39BD3;
+      --u2-bg: #F6F0F9;
+
+      --u3-main: #1E8449;
+      --u3-sub: #27AE60;
+      --u3-line: #82E0AA;
+      --u3-bg: #EEF9F3;
+
+      --u4-main: #1A5276;
+      --u4-sub: #2980B9;
+      --u4-line: #7FB3D5;
+      --u4-bg: #EBF5FB;
+
+      --u5-main: #922B21;
+      --u5-sub: #C0392B;
+      --u5-line: #E6B0AA;
+      --u5-bg: #FDEDEC;
+
+      /* 교과서 본문 표시 색상 */
+      --mark-blue: #1F618D;
+      --mark-blue-bg: #EBF5FB;
+      --mark-green: #196F3D;
+      --mark-green-bg: #EAFAF1;
+      --mark-red: #B03A2E;
+      --mark-red-bg: #FDEDEC;
+      --mark-yellow: #FEF5E7;
+
+      --font-sans: 'Noto Sans KR', "Malgun Gothic", "맑은 고딕", sans-serif;
+      --font-serif: 'Noto Serif KR', 'Nanum Myeongjo', "Batang", "바탕", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #263238;
+      font-family: var(--font-sans);
+      color: #212529;
+      padding-bottom: 60px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ================= 상단 탐색 및 보기 제어 막대 (화면 전용) ================= */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #161F24;
+      color: #ECEFF1;
+      padding: 10px 20px;
+      border-bottom: 2px solid var(--u1-sub);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .top-nav-row1 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .spec-badge {
+      background: var(--u1-main);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 14px;
+    }
+
+    .brand-area h1 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .ctrl-btns {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .ctrl-btn {
+      background: #2E7D32;
+      color: #fff;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .ctrl-btn.blue { background: #1565C0; }
+    .ctrl-btn.gray { background: #455A64; }
+
+    .tab-bar {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: #2C3B42;
+      color: #CFD8DC;
+      border: 1px solid #455A64;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: var(--font-sans);
+    }
+
+    .tab-btn:hover, .tab-btn.active {
+      background: var(--u1-sub);
+      color: #FFFFFF;
+      border-color: #F8C471;
+    }
+
+    /* ================= 작업 공간 및 펼침면 컨테이너 ================= */
+    .workspace {
+      max-width: 1460px;
+      margin: 24px auto;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .spread-wrapper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .spread-Wrapper-hidden {
+      display: none !important;
+    }
+
+    .spread-caption {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ECEFF1;
+      padding: 7px 16px;
+      border-radius: 24px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.22);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .spread-caption .type-badge {
+      background: #F5B041;
+      color: #161F24;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .spread-book {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.55);
+      border-radius: 3px;
+    }
+
+    body.single-mode .spread-book {
+      flex-direction: column;
+      gap: 24px;
+      box-shadow: none;
+    }
+
+    /* 개별 B5 교과서 지면 */
+    .page {
+      width: var(--page-width);
+      min-height: var(--page-height);
+      background: #FFFFFF;
+      padding: var(--page-margin);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page.even-page {
+      border-right: 1px solid #CFD8DC;
+      background-image: linear-gradient(to right, #FFFFFF 96.5%, #F0F3F4 100%);
+      padding-right: 16.5mm;
+    }
+
+    .page.odd-page {
+      border-left: 1px solid #B0BEC5;
+      background-image: linear-gradient(to left, #FFFFFF 96.5%, #F0F3F4 100%);
+      padding-left: 16.5mm;
+    }
+
+    body.single-mode .page {
+      border: none !important;
+      background-image: none !important;
+      padding: var(--page-margin) !important;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    }
+
+    /* 교과서 하단 쪽번호 및 단원 표시줄 */
+    .page-footer {
+      margin-top: 6px;
+      padding-top: 4px;
+      border-top: 0.75pt solid #D5D8DC;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.8pt;
+      color: #566573;
+    }
+
+    .folio-num {
+      font-weight: 800;
+      color: #1C2833;
+      background: #EAEDED;
+      padding: 1px 7px;
+      border-radius: 8px;
+      font-size: 8pt;
+    }
+
+    /* ================= 교과서 공식 상단 머리말 및 학습 목표 체제 ================= */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--u1-main);
+      color: #FFFFFF;
+      padding: 5px 11px;
+      border-radius: 5px 5px 0 0;
+    }
+
+    .top-bar.u2 { background: var(--u2-main); }
+    .top-bar.u3 { background: var(--u3-main); }
+    .top-bar.u4 { background: var(--u4-main); }
+    .top-bar.u5 { background: var(--u5-main); }
+    .top-bar.dark { background: #2C3E50; }
+
+    .unit-crumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 9pt;
+      font-weight: 800;
+    }
+
+    .stage-label {
+      background: #FFFFFF;
+      color: var(--u1-main);
+      padding: 1px 7px;
+      border-radius: 10px;
+      font-size: 7.8pt;
+      font-weight: 800;
+    }
+
+    .top-bar.u2 .stage-label { color: var(--u2-main); }
+    .top-bar.u3 .stage-label { color: var(--u3-main); }
+    .top-bar.u4 .stage-label { color: var(--u4-main); }
+    .top-bar.u5 .stage-label { color: var(--u5-main); }
+    .top-bar.dark .stage-label { color: #2C3E50; }
+
+    .lesson-meta {
+      font-size: 7.8pt;
+      font-weight: 600;
+      color: #FDFEFE;
+    }
+
+    .goal-banner {
+      background: var(--u1-bg);
+      border: 1pt solid var(--u1-line);
+      border-top: none;
+      padding: 6px 11px;
+      border-radius: 0 0 5px 5px;
+      margin-bottom: 7px;
+    }
+
+    .goal-banner.u2 { background: var(--u2-bg); border-color: var(--u2-line); }
+    .goal-banner.u3 { background: var(--u3-bg); border-color: var(--u3-line); }
+    .goal-banner.u4 { background: var(--u4-bg); border-color: var(--u4-line); }
+    .goal-banner.u5 { background: var(--u5-bg); border-color: var(--u5-line); }
+    .goal-banner.dark { background: #F2F4F4; border-color: #B0BEC5; }
+
+    .lesson-heading {
+      font-size: 11.5pt;
+      font-weight: 800;
+      color: #17202A;
+      margin-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .goal-text {
+      font-size: 8.6pt;
+      font-weight: 600;
+      color: #2C3E50;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .goal-badge {
+      background: var(--u1-main);
+      color: #FFFFFF;
+      font-size: 7.3pt;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .goal-banner.u2 .goal-badge { background: var(--u2-main); }
+    .goal-banner.u3 .goal-badge { background: var(--u3-main); }
+    .goal-banner.u4 .goal-badge { background: var(--u4-main); }
+    .goal-banner.u5 .goal-badge { background: var(--u5-main); }
+    .goal-banner.dark .goal-badge { background: #2C3E50; }
+
+    /* ================= 표시하며 읽기 안내 막대 ================= */
+    .marking-guide-bar {
+      background: #F8F9F9;
+      border: 0.8pt solid #BDC3C7;
+      border-left: 3.5pt solid var(--u1-main);
+      border-radius: 4px;
+      padding: 4.5px 9px;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 7.8pt;
+    }
+
+    .marking-guide-bar.u3 { border-left-color: var(--u3-main); }
+    .marking-guide-bar.u4 { border-left-color: var(--u4-main); }
+    .marking-guide-bar.u5 { border-left-color: var(--u5-main); }
+
+    /* ================= 본문 내 표시 기호 스타일 ================= */
+    .p-num {
+      font-family: var(--font-sans);
+      font-size: 8.2pt;
+      font-weight: 800;
+      color: var(--u1-main);
+      margin-right: 2px;
+    }
+
+    .q-num {
+      font-family: var(--font-sans);
+      font-size: 7.2pt;
+      font-weight: 800;
+      background: var(--u1-main);
+      color: #fff;
+      padding: 0 4px;
+      border-radius: 7px;
+      margin-right: 2px;
+      vertical-align: text-top;
+    }
+
+    .mk-person {
+      border: 1.1pt solid var(--mark-blue);
+      background: var(--mark-blue-bg);
+      border-radius: 10px;
+      padding: 0 4px;
+      font-weight: 700;
+      color: var(--mark-blue);
+    }
+
+    .mk-bg {
+      border: 1.1pt solid var(--mark-green);
+      background: var(--mark-green-bg);
+      padding: 0 3px;
+      font-weight: 700;
+      color: var(--mark-green);
+    }
+
+    .mk-line-red {
+      text-decoration: underline;
+      text-decoration-color: var(--mark-red);
+      text-decoration-thickness: 1.6pt;
+      text-underline-offset: 3px;
+      background: rgba(192, 57, 43, 0.07);
+    }
+
+    .mk-line-blue {
+      text-decoration: underline;
+      text-decoration-color: var(--mark-blue);
+      text-decoration-thickness: 1.6pt;
+      text-underline-offset: 3px;
+      background: rgba(41, 128, 185, 0.07);
+    }
+
+    .mk-dotted {
+      border-bottom: 1.4pt dashed #7F8C8D;
+      padding-bottom: 1px;
+    }
+
+    .mk-highlight {
+      background: #FEF9E7;
+      border-bottom: 1.5pt solid #F39C12;
+      font-weight: 700;
+    }
+
+    .mk-double {
+      border-bottom: 2.8pt double var(--mark-red);
+      background: var(--mark-red-bg);
+      font-weight: 700;
+    }
+
+    /* ================= 레이아웃 형태 1: 좌우 2단 날개형 본문 표 ================= */
+    .wing-reading-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .wing-reading-table th {
+      font-size: 7.8pt;
+      font-weight: 800;
+      padding: 4px 7px;
+      text-align: left;
+      background: #F8F9F9;
+      border-top: 0.8pt solid #BDC3C7;
+      border-bottom: 1.4pt solid var(--u1-main);
+      color: var(--u1-main);
+    }
+
+    .wing-reading-table th.wing-head {
+      width: 32%;
+      border-left: 0.8pt dashed #BDC3C7;
+      color: #2C3E50;
+    }
+
+    .wing-reading-table td {
+      vertical-align: top;
+      padding: 6.5px 7px;
+      border-bottom: 0.75pt dashed #D5D8DC;
+    }
+
+    .wing-reading-table tr:last-child td {
+      border-bottom: 1pt solid #BDC3C7;
+    }
+
+    .wing-reading-table td.text-col {
+      width: 68%;
+      font-family: var(--font-serif);
+      font-size: 9.5pt;
+      line-height: 1.66;
+      color: #111111;
+      text-align: justify;
+      padding-right: 9px;
+    }
+
+    .wing-reading-table td.text-col p {
+      text-indent: 8pt;
+      margin-bottom: 3.5px;
+    }
+
+    .wing-reading-table td.wing-col {
+      width: 32%;
+      border-left: 0.8pt dashed #BDC3C7;
+      padding-left: 7px;
+      padding-right: 2px;
+    }
+
+    /* ================= 날개 단 상자 (생각하며 읽기 / 날개 질문 / 낱말 풀이) ================= */
+    .wing-box {
+      border-radius: 5px;
+      padding: 5.5px 6.5px;
+      margin-bottom: 5px;
+      font-size: 7.6pt;
+      line-height: 1.38;
+    }
+
+    .wing-box:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 읽기 방법 시범 (색 배경 = 눈으로 읽는 도움말) */
+    .wing-box.guide {
+      background: var(--u1-bg);
+      border: 0.6pt solid var(--u1-line);
+      border-left: 2.8pt solid var(--u1-main);
+    }
+
+    /* 학생 활동 (흰색 배경 = 연필로 쓰는 칸) */
+    .wing-box.question {
+      background: #FFFFFF;
+      border: 0.8pt solid #5DADE2;
+      border-left: 2.8pt solid #2874A6;
+    }
+
+    .wing-box.vocab {
+      background: #F8F9F9;
+      border: 0.6pt solid #D5D8DC;
+      font-size: 7.3pt;
+      color: #34495E;
+    }
+
+    .wing-box-title {
+      font-weight: 800;
+      font-size: 7.8pt;
+      color: var(--u1-main);
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .wing-box.question .wing-box-title {
+      color: #1B4F72;
+    }
+
+    .role-chip {
+      font-size: 6.5pt;
+      font-weight: 700;
+      background: rgba(0,0,0,0.07);
+      color: #2C3E50;
+      padding: 0.5px 4px;
+      border-radius: 3px;
+    }
+
+    .think-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 3px;
+      margin-bottom: 2px;
+    }
+
+    .think-tag {
+      font-weight: 800;
+      font-size: 6.8pt;
+      color: var(--u1-main);
+      white-space: nowrap;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 44px;
+      border-bottom: 1pt solid #2874A6;
+      background: #EBF5FB;
+      color: #1B4F72;
+      font-weight: 700;
+      text-align: center;
+      padding: 0 3px;
+    }
+
+    .pencil-line {
+      display: block;
+      width: 100%;
+      border-bottom: 0.75pt solid #95A5A6;
+      height: 6mm;
+      line-height: 6mm;
+      font-size: 7.4pt;
+      color: #7F8C8D;
+      padding-left: 2px;
+      margin-top: 1.5px;
+    }
+
+    /* ================= 레이아웃 형태 2: 문단 끊어 읽기 (가로 100% 인라인 삽입형) ================= */
+    .inline-segment-box {
+      border: 0.8pt solid #D5D8DC;
+      border-radius: 5px;
+      background: #FFFFFF;
+      padding: 7px 10px;
+      margin-bottom: 5px;
+      font-family: var(--font-serif);
+      font-size: 9.5pt;
+      line-height: 1.65;
+      color: #111;
+    }
+
+    .inline-segment-box p {
+      text-indent: 8pt;
+      margin-bottom: 3px;
+    }
+
+    .inline-bridge-box {
+      border-radius: 5px;
+      padding: 6px 10px;
+      margin-bottom: 6px;
+      font-size: 7.8pt;
+      line-height: 1.4;
+      display: grid;
+      grid-template-columns: 115px 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .inline-bridge-box.model {
+      background: var(--u1-bg);
+      border: 0.8pt solid var(--u1-line);
+      border-left: 3.5pt solid var(--u1-main);
+    }
+
+    .inline-bridge-box.practice {
+      background: #FFFFFF;
+      border: 0.9pt solid #5DADE2;
+      border-left: 3.5pt solid #2874A6;
+    }
+
+    /* ================= 교과서 본 활동 상자 (활동 1 ➔ 활동 2 ➔ 활동 3) ================= */
+    .activity-card {
+      border: 0.9pt solid #BDC3C7;
+      border-radius: 6px;
+      background: #FFFFFF;
+      padding: 6.5px 9px;
+      margin-bottom: 4px;
+    }
+
+    .activity-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      padding-bottom: 3px;
+      border-bottom: 0.75pt solid #EAEDED;
+    }
+
+    .activity-title {
+      font-size: 8.8pt;
+      font-weight: 800;
+      color: #17202A;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .act-num {
+      background: var(--u1-main);
+      color: #FFFFFF;
+      font-size: 7.6pt;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .act-num.u2 { background: var(--u2-main); }
+    .act-num.u3 { background: var(--u3-main); }
+    .act-num.u4 { background: var(--u4-main); }
+    .act-num.u5 { background: var(--u5-main); }
+    .act-num.dark { background: #2C3E50; }
+
+    .flow-arrow {
+      text-align: center;
+      font-size: 7.4pt;
+      font-weight: 800;
+      color: var(--u1-main);
+      margin: 2px 0;
+    }
+
+    /* ================= 이야기의 짜임 (발단-전개-절정-결말) 구조도 ================= */
+    .plot-diagram {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 5px;
+      padding: 6px;
+      background: #FAFAFA;
+      border: 0.75pt dashed #BDC3C7;
+      border-radius: 5px;
+    }
+
+    .plot-step {
+      background: #FFFFFF;
+      border: 0.9pt solid var(--u1-line);
+      border-radius: 5px;
+      padding: 5px 7px;
+      font-size: 7.6pt;
+    }
+
+    .plot-step.climax {
+      grid-column: 2 / 3;
+      grid-row: 1 / 2;
+      border: 1.4pt solid var(--mark-red);
+      background: #FFF9F8;
+    }
+
+    .plot-step.develop {
+      grid-column: 1 / 2;
+      grid-row: 1 / 2;
+      margin-top: 14px;
+    }
+
+    .plot-step.ending {
+      grid-column: 3 / 4;
+      grid-row: 1 / 2;
+      margin-top: 14px;
+    }
+
+    .plot-step.start {
+      grid-column: 1 / 4;
+      grid-row: 2 / 3;
+      background: var(--u1-bg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .plot-step-head {
+      font-weight: 800;
+      color: var(--u1-main);
+      margin-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* ================= 쓰기 공책에 글감 메모하기 & 스스로 점검하기 ================= */
+    .writing-note-dock {
+      background: #EEF9F3;
+      border: 0.9pt solid #82E0AA;
+      border-left: 3.5pt solid #1E8449;
+      border-radius: 5px;
+      padding: 5px 9px;
+      margin-top: 5px;
+      font-size: 7.7pt;
+    }
+
+    .writing-note-head {
+      font-weight: 800;
+      color: #145A32;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 2px;
+    }
+
+    .reflection-bar {
+      background: #F8F9F9;
+      border: 0.75pt solid #BDC3C7;
+      border-radius: 5px;
+      padding: 4.5px 9px;
+      margin-top: 4px;
+      font-size: 7.5pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ================= 추론·평가·비문학용 공통 그리드 ================= */
+    .std-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.7pt;
+    }
+
+    .std-table th {
+      background: var(--u1-bg);
+      color: var(--u1-main);
+      border: 0.75pt solid var(--u1-line);
+      padding: 4px 6px;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .std-table td {
+      border: 0.75pt solid #BDC3C7;
+      padding: 4.5px 6px;
+      vertical-align: top;
+      background: #FFFFFF;
+    }
+
+    .inference-row {
+      display: grid;
+      grid-template-columns: 1fr 20px 1fr 20px 1.1fr;
+      gap: 3px;
+      align-items: stretch;
+      margin-bottom: 5px;
+    }
+
+    .inf-card {
+      border: 0.8pt solid #BDC3C7;
+      border-radius: 5px;
+      padding: 5px 6px;
+      font-size: 7.6pt;
+      background: #FFFFFF;
+    }
+
+    .inf-card.c1 { border-top: 2.5pt solid var(--mark-blue); }
+    .inf-card.c2 { border-top: 2.5pt solid var(--mark-green); }
+    .inf-card.c3 { border-top: 2.5pt solid var(--u1-main); background: #FFFDFB; }
+
+    .inf-symbol {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 11pt;
+      color: var(--u1-main);
+    }
+
+    /* ================= 고쳐쓰기 원고지/줄공책 레이아웃 ================= */
+    .draft-revision-grid {
+      display: grid;
+      grid-template-columns: 68% 32%;
+      border: 0.9pt solid #7F8C8D;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .notebook-pane {
+      background: #FFFFFF;
+      border-right: 0.9pt dashed #95A5A6;
+    }
+
+    .nb-para-block {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      border-bottom: 0.8pt solid #BDC3C7;
+    }
+
+    .nb-para-block:last-child {
+      border-bottom: none;
+    }
+
+    .nb-para-tag {
+      background: var(--u1-bg);
+      border-right: 0.8pt solid var(--u1-line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 7.4pt;
+      font-weight: 800;
+      color: var(--u1-main);
+      text-align: center;
+    }
+
+    .nb-double-line {
+      height: 10.8mm;
+      display: flex;
+      flex-direction: column;
+      border-bottom: 0.7pt solid #BDC3C7;
+      padding: 0 6px;
+    }
+
+    .nb-double-line:last-child {
+      border-bottom: none;
+    }
+
+    .nb-upper-edit {
+      height: 4mm;
+      border-bottom: 0.5pt dotted #E5E7E9;
+      font-size: 6.9pt;
+      color: #C0392B;
+      font-weight: 700;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .nb-lower-write {
+      height: 6.8mm;
+      font-family: var(--font-serif);
+      font-size: 8.8pt;
+      color: #1C2833;
+      display: flex;
+      align-items: center;
+    }
+
+    /* ================= 추가 형태(H~M) 전용 스타일: 스텝퍼, 계단식 이야기산, 오감 팔레트, 다단 데크, 원고지 등 ================= */
+    .stepper-track {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      margin-bottom: 6px;
+    }
+
+    .stepper-node {
+      background: #FFFFFF;
+      border: 0.8pt solid var(--u1-line);
+      border-top: 2.5pt solid var(--u1-main);
+      border-radius: 4px;
+      padding: 4px 3px;
+      text-align: center;
+      font-size: 6.8pt;
+      line-height: 1.25;
+    }
+
+    .stepper-node.active {
+      background: var(--u1-main);
+      color: #FFFFFF;
+      border-color: var(--u1-main);
+    }
+
+    .stair-mountain {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      align-items: end;
+      background: linear-gradient(180deg, #FFFDF9 0%, #FDF2E9 100%);
+      border: 0.9pt solid var(--u1-line);
+      border-radius: 6px;
+      padding: 8px 6px 6px 6px;
+    }
+
+    .stair-col {
+      background: #FFFFFF;
+      border: 0.9pt solid #D5D8DC;
+      border-radius: 5px;
+      padding: 5px;
+      font-size: 7.3pt;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stair-col.s1 { min-height: 78px; border-top: 3pt solid #5DADE2; }
+    .stair-col.s2 { min-height: 102px; border-top: 3pt solid #F5B041; }
+    .stair-col.s3 { min-height: 128px; border: 1.3pt solid var(--mark-red); border-top: 3.5pt solid var(--mark-red); background: #FFF9F8; }
+    .stair-col.s4 { min-height: 88px; border-top: 3pt solid #27AE60; }
+
+    .tension-meter {
+      height: 5px;
+      background: #EAEDED;
+      border-radius: 3px;
+      overflow: hidden;
+      margin: 3px 0;
+    }
+
+    .tension-fill {
+      height: 100%;
+      border-radius: 3px;
+    }
+
+    .pipeline-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 7.3pt;
+      font-weight: 800;
+      color: var(--u1-main);
+      margin: 2px 0;
+    }
+
+    .pipeline-connector .arrow-pill {
+      background: var(--u1-main);
+      color: #fff;
+      padding: 0.5px 8px;
+      border-radius: 10px;
+      font-size: 7pt;
+    }
+
+    .balance-scale-grid {
+      display: grid;
+      grid-template-columns: 1fr 28px 1fr;
+      gap: 4px;
+      align-items: stretch;
+    }
+
+    .scale-pan {
+      border-radius: 5px;
+      padding: 5.5px 7px;
+      font-size: 7.5pt;
+    }
+
+    .scale-pan.pro {
+      background: #F4F9FD;
+      border: 0.9pt solid #5DADE2;
+      border-top: 2.5pt solid #2874A6;
+    }
+
+    .scale-pan.con {
+      background: #FFF9F8;
+      border: 0.9pt solid #EC7063;
+      border-top: 2.5pt solid #C0392B;
+    }
+
+    .senses-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .sense-card {
+      background: #FFFFFF;
+      border: 0.8pt solid var(--u2-line);
+      border-top: 2.5pt solid var(--u2-main);
+      border-radius: 5px;
+      padding: 4.5px;
+      text-align: center;
+      font-size: 7.1pt;
+    }
+
+    .seed-recall-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .seed-ticket {
+      background: #FFFFFF;
+      border: 0.9pt dashed #27AE60;
+      border-top: 2.5pt solid #1E8449;
+      border-radius: 5px;
+      padding: 5px 6px;
+      font-size: 7.3pt;
+    }
+
+    /* 상하 분할 데크형 (신문·잡지식 2단 본문) */
+    .newspaper-2col {
+      column-count: 2;
+      column-gap: 14px;
+      column-rule: 0.8pt dashed #BDC3C7;
+      font-family: var(--font-serif);
+      font-size: 9.1pt;
+      line-height: 1.58;
+      text-align: justify;
+      background: #FFFDF9;
+      border: 0.9pt solid var(--u1-line);
+      border-radius: 5px;
+      padding: 7px 10px;
+    }
+
+    .newspaper-2col p {
+      text-indent: 7pt;
+      margin-bottom: 4px;
+      break-inside: avoid-column;
+    }
+
+    .domino-chain {
+      display: grid;
+      grid-template-columns: 1fr 16px 1fr 16px 1fr 16px 1fr;
+      gap: 2px;
+      align-items: stretch;
+    }
+
+    .domino-box {
+      background: #FFFFFF;
+      border: 0.85pt solid var(--u1-line);
+      border-top: 2.5pt solid var(--u1-main);
+      border-radius: 5px;
+      padding: 5px;
+      font-size: 7.3pt;
+    }
+
+    /* 200자 원고지 격자 */
+    .wongoji-wrap {
+      border: 1.1pt solid #C0392B;
+      background: #FFFDFD;
+      padding: 4px;
+      border-radius: 3px;
+    }
+
+    .wongoji-row {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      border-top: 0.6pt solid #E6B0AA;
+      border-left: 0.6pt solid #E6B0AA;
+      margin-bottom: 3px;
+    }
+
+    .wongoji-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .wg-cell {
+      height: 6.8mm;
+      border-right: 0.6pt solid #E6B0AA;
+      border-bottom: 0.6pt solid #E6B0AA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 8.6pt;
+      color: #1C2833;
+      position: relative;
+    }
+
+    .wg-cell.edit-mark {
+      color: #C0392B;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      background: #FDEDEC;
+    }
+
+    /* 인쇄 전용 설정 */
+    @media print {
+      body { background: none; padding: 0; }
+      .top-nav, .spread-caption { display: none !important; }
+      .workspace { margin: 0; padding: 0; gap: 0; }
+      .spread-wrapper { display: block !important; }
+      .spread-book { box-shadow: none; display: block; }
+      .page {
+        page-break-after: always;
+        break-after: page;
+        border: none !important;
+        background-image: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 탐색 및 레이아웃 전환 제어 막대 -->
+  <header class="top-nav">
+    <div class="top-nav-row1">
+      <div class="brand-area">
+        <span class="spec-badge">누적 확장판 · 총 13개 형태 (26쪽)</span>
+        <h1>초등 6학년 문해력 교과서 「읽고 생각하고 표현하고」 — 레이아웃 & 활동 조합 종합 카탈로그 (형태 A ~ 형태 M)</h1>
+      </div>
+      <div class="ctrl-btns">
+        <button class="ctrl-btn gray" onclick="showAllSpreads()">📚 전체(26쪽) 한꺼번에 보기</button>
+        <button class="ctrl-btn blue" onclick="togglePageMode()" id="modeToggleBtn">📄 1쪽씩 세로보기로 전환</button>
+        <button class="ctrl-btn" onclick="window.print()">🖨️ PDF 저장 / 인쇄 미리보기</button>
+      </div>
+    </div>
+    <nav class="tab-bar">
+      <button class="tab-btn active" onclick="filterSpread('all', this)">전체 보기 (1~26쪽)</button>
+      <button class="tab-btn" onclick="filterSpread('sp-1', this)">형태 A: 단원 도입 & 2단 날개형 (1~2쪽)</button>
+      <button class="tab-btn" onclick="filterSpread('sp-2', this)">형태 B: 문단 끊어 읽기 & 짜임 구조도 (3~4쪽)</button>
+      <button class="tab-btn" onclick="filterSpread('sp-3', this)">형태 C: 부분 자세히 읽기 & 관점 평가 (5~6쪽)</button>
+      <button class="tab-btn" onclick="filterSpread('sp-4', this)">형태 D: 스스로 읽기 & 개요 대조표 (7~8쪽)</button>
+      <button class="tab-btn" onclick="filterSpread('sp-5', this)">형태 E: 2층 줄공책 고쳐쓰기 & 마무리 (9~10쪽)</button>
+      <button class="tab-btn" onclick="filterSpread('sp-6', this)">형태 F: [문학] 시 주석형 vs 수필 대조형 (11~12쪽)</button>
+      <button class="tab-btn" onclick="filterSpread('sp-7', this)">형태 G: [비문학] 설명문 vs 논설문 (13~14쪽)</button>
+      <button class="tab-btn" style="border-color:#F5B041; color:#FDEBD0;" onclick="filterSpread('sp-8', this)">★형태 H: [초기시안 복원①] 스텝퍼 도입 & 계단식 이야기산 (15~16쪽)</button>
+      <button class="tab-btn" style="border-color:#F5B041; color:#FDEBD0;" onclick="filterSpread('sp-9', this)">★형태 I: [초기시안 복원②] 양팔 저울 판결 & 시 오감 팔레트·씨앗 조립 (17~18쪽)</button>
+      <button class="tab-btn" style="border-color:#82E0AA; color:#EAFAF1;" onclick="filterSpread('sp-10', this)">✚형태 J: [조합①] 상하 2단 다단 데크형 vs 문단별 미니정리 매립형 (19~20쪽)</button>
+      <button class="tab-btn" style="border-color:#82E0AA; color:#EAFAF1;" onclick="filterSpread('sp-11', this)">✚형태 K: [조합②] (가)-(나) 두 글 비교형 vs 그래프·뉴스 매체 결합형 (21~22쪽)</button>
+      <button class="tab-btn" style="border-color:#82E0AA; color:#EAFAF1;" onclick="filterSpread('sp-12', this)">✚형태 L: [조합③] 말풍선 대화·관용어 카드형 vs 대사 고쳐쓰기·200자 원고지형 (23~24쪽)</button>
+      <button class="tab-btn" style="border-color:#82E0AA; color:#EAFAF1;" onclick="filterSpread('sp-13', this)">✚형태 M: [조합④] 코넬식 3단 구조독해 노트형 vs 모둠 토의·프로젝트 발표형 (25~26쪽)</button>
+    </nav>
+  </header>
+
+  <main class="workspace">
+
+    <!-- ==========================================================================================
+         펼침면 1 (Page 1~2) — [형태 A: 단원 도입 마스터 & 정통 좌우 2단 날개형 읽기]
+         ========================================================================================== -->
+    <section class="spread-wrapper" id="sp-1">
+      <div class="spread-caption">
+        <span class="type-badge">형태 A · 1~2쪽</span>
+        <strong>[좌측] 대단원 도입·학습 안내·배경지식 활성화 레이아웃 ↔ [우측] 정통 국어 교과서식 '좌우 2단 날개형' 사실적 읽기 레이아웃</strong>
+      </div>
+
+      <div class="spread-book">
+        <!-- [1쪽: 대단원 도입 및 배경지식 떠올리기] -->
+        <article class="page even-page">
+          <div>
+            <div class="top-bar">
+              <div class="unit-crumb">
+                <span>1단원 · 이야기</span>
+                <span class="stage-label">단원 열기</span>
+              </div>
+              <div class="lesson-meta">1 / 14차시 · 인물의 마음을 읽다</div>
+            </div>
+
+            <!-- 대단원 표지 및 단원 핵심 질문 배너 -->
+            <div style="background:linear-gradient(135deg, #FDF2E9 0%, #FAE5D3 100%); border:1.2pt solid var(--u1-main); border-radius:6px; padding:10px 12px; margin:7px 0;">
+              <div style="font-size:8pt; font-weight:800; color:var(--u1-main); margin-bottom:2px;">1단원을 관통하는 큰 물음</div>
+              <div style="font-size:12pt; font-weight:800; color:#17202A; line-height:1.35; margin-bottom:5px;">
+                “이야기 속 인물들은 왜 ‘꼴뚜기’라는 별명을 두려워하며 그런 선택을 했을까요?”
+              </div>
+              <div style="font-size:7.8pt; color:#34495E; line-height:1.45;">
+                우리는 친구들과 어울리며 크고 작은 갈등을 겪습니다. 이번 단원에서는 진형민 작가의 동화 『꼴뚜기』를 깊이 읽으며 사건의 흐름과 인물의 마음을 파악하고, 내 경험을 바탕으로 이야기를 써 봅시다.
+              </div>
+            </div>
+
+            <!-- 2열 안내: [배울 개념 알기] vs [단원 학습 흐름도] -->
+            <div style="display:grid; grid-template-columns: 48% 52%; gap:7px; margin-bottom:7px;">
+              <div class="activity-card" style="margin:0; background:#FFFDF9; border-color:var(--u1-line);">
+                <div class="activity-header">
+                  <div class="activity-title"><span class="act-num">배울 개념</span><span>이야기의 구성 요소와 짜임</span></div>
+                </div>
+                <div style="font-size:7.6pt; line-height:1.5; color:#2C3E50;">
+                  • <strong style="color:var(--mark-blue);">인물(동그라미):</strong> 이야기 속에서 사건을 겪는 사람<br>
+                  • <strong style="color:var(--mark-green);">배경(네모):</strong> 사건이 일어나는 시간과 장소<br>
+                  • <strong style="color:var(--mark-red);">사건(밑줄):</strong> 인물에게 벌어지는 중심 일과 갈등<br>
+                  • <strong>이야기의 짜임:</strong> 발단 ➔ 전개 ➔ 절정 ➔ 결말
+                </div>
+              </div>
+
+              <div class="activity-card" style="margin:0;">
+                <div class="activity-header">
+                  <div class="activity-title"><span class="act-num">학습 안내</span><span>이 단원에서 공부할 순서</span></div>
+                </div>
+                <div style="font-size:7.4pt; line-height:1.48; color:#2C3E50;">
+                  <strong>① 사실적 읽기 (2~5차시):</strong> 인물·사건·배경 찾고 글의 짜임 요약하기<br>
+                  <strong>② 추론적 읽기 (6~8차시):</strong> 인물의 마음·성격과 생략된 내용 짐작하기<br>
+                  <strong>③ 평가적 읽기 (9~11차시):</strong> 인물의 선택을 평가하고 스스로 읽기<br>
+                  <strong>④ 이야기 쓰기 (12~14차시):</strong> 계획·개요 짜기 ➔ 글쓰기 ➔ 고쳐쓰기
+                </div>
+              </div>
+            </div>
+
+            <!-- 활동 1: 배경지식 활성화 (생각 그물 만들기) -->
+            <div class="activity-card">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 1</span>
+                  <span>경험 떠올리기 — 교실에서 겪은 ‘별명’이나 ‘소문’에 대한 생각 그물 만들기</span>
+                </div>
+                <span style="font-size:7.2pt; color:#7F8C8D;">[6국02-01] 배경지식 활성화</span>
+              </div>
+              <div style="font-size:7.7pt; color:#34495E; margin-bottom:5px;">
+                장난삼아 부른 별명이나 말 한마디 때문에 친구의 마음이 상했던 경험을 떠올려 빈칸을 채워 봅시다.
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 110px 1fr; gap:6px; align-items:center; background:#F8F9F9; padding:7px; border-radius:5px; border:0.75pt dashed #BDC3C7;">
+                <div style="background:#fff; border:0.8pt solid #BDC3C7; border-radius:5px; padding:5px 7px; font-size:7.5pt;">
+                  <strong style="color:var(--mark-blue);">① 기억에 남는 별명이나 말</strong>
+                  <span class="pencil-line">예: 실수한 친구를 놀리던 별명</span>
+                  <span class="pencil-line">내 경험: ___________________</span>
+                </div>
+                <div style="background:var(--u1-main); color:#fff; border-radius:50px; padding:10px 6px; text-align:center; font-size:8pt; font-weight:800;">
+                  교실 속<br>별명과 소문
+                </div>
+                <div style="background:#fff; border:0.8pt solid #BDC3C7; border-radius:5px; padding:5px 7px; font-size:7.5pt;">
+                  <strong style="color:var(--mark-red);">② 그때 들었던 기분과 분위기</strong>
+                  <span class="pencil-line">기분: ______________________</span>
+                  <span class="pencil-line">교실 분위기: _______________</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 활동 2: 짝과 대화하기 -->
+            <div class="activity-card" style="margin-bottom:0;">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 2</span>
+                  <span>짝과 생각 나누기 — 제목과 삽화를 보고 이야기 내용 짐작하기</span>
+                </div>
+              </div>
+              <div style="font-size:7.7pt; line-height:1.5; background:var(--u1-bg); padding:5px 8px; border-radius:4px;">
+                💬 <strong>대화 도움말:</strong> “내가 겪었던 <strong>[ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</strong> 경험을 떠올려 보니, 『꼴뚜기』라는 제목은 교실에서 <strong>[ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</strong> 일이 벌어지는 이야기일 것 같아.”
+              </div>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>1단원 · 인물의 마음을 읽다</span>
+            <span class="folio-num">10</span>
+          </footer>
+        </article>
+
+        <!-- [2쪽: 정통 좌우 2단 날개형 읽기 레이아웃 (형태 A-2)] -->
+        <article class="page odd-page">
+          <div>
+            <div class="top-bar">
+              <div class="unit-crumb">
+                <span>1단원 · 이야기</span>
+                <span class="stage-label">사실적 읽기 ①</span>
+              </div>
+              <div class="lesson-meta">2 / 14차시 · 인물, 사건, 배경 파악하며 읽기</div>
+            </div>
+
+            <div class="goal-banner">
+              <div class="lesson-heading">
+                <span>1. 인물, 사건, 배경을 찾으며 『꼴뚜기』의 시작 장면 읽기</span>
+                <span style="font-size:7.5pt; color:var(--u1-main); font-weight:700;">[6국05-03]</span>
+              </div>
+              <div class="goal-text">
+                <span class="goal-badge">학습 목표</span>
+                <span>이야기에 등장하는 인물, 시간적·공간적 배경, 중심 사건에 표시하며 글을 읽을 수 있다.</span>
+              </div>
+            </div>
+
+            <div class="marking-guide-bar">
+              <div style="font-weight:800; color:#1C2833;">✏️ 표시하며 읽기 약속</div>
+              <div style="display:flex; gap:10px; font-weight:600;">
+                <span><span class="mk-person">동그라미</span> 등장인물</span>
+                <span><span class="mk-bg">네모</span> 시간과 장소(배경)</span>
+                <span><span class="mk-line-red">밑줄</span> 벌어진 중심 사건</span>
+              </div>
+            </div>
+
+            <!-- 정통 좌우 2단 날개형 표 (본문 68% : 날개 단 32%) -->
+            <table class="wing-reading-table">
+              <thead>
+                <tr>
+                  <th>📖 본문 읽기 — 『꼴뚜기』 (진형민 글)</th>
+                  <th class="wing-head">💡 날개 단 (생각하며 읽기 · 낱말 풀이)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="text-col">
+                    <p><span class="p-num">➊</span>하필 <span class="mk-bg">급식 시간</span> 반찬으로 꼴뚜기조림이 나왔다. 물엿을 잔뜩 넣고 조렸는지 <span class="mk-bg">교실 안</span>에 달큰한 냄새가 진동했다. <span class="mk-person">길이찬</span>은 자기도 모르게 입에 침이 고였지만 끝끝내 식판에 꼴뚜기를 담지 않고 자리로 돌아왔다. 반 아이들이 다 그랬다.</p>
+                    <p><span class="p-num">➋</span><span class="mk-person">담임 선생님</span>은 마침 앞에 서 있던 <span class="mk-person">김소정</span>한테 꼴뚜기를 한 국자 덜어 주었다. <span class="q-num">①</span>하지만 김소정은 <span class="mk-line-red">화들짝 놀란 얼굴로 식판을 잽싸게 잡아 뺐고, 꼴뚜기 한 덩어리가 교실 바닥으로 톡 떨어졌다.</span></p>
+                  </td>
+                  <td class="wing-col">
+                    <div class="wing-box vocab">
+                      <strong>📖 낱말 풀이</strong><br>
+                      • <strong>달큰하다:</strong> 조금 달콤한 맛이 있다.
+                    </div>
+                    <div class="wing-box guide">
+                      <div class="wing-box-title">
+                        <span>💭 생각하며 읽기 ①</span>
+                        <span class="role-chip">시범</span>
+                      </div>
+                      <div class="think-row"><span class="think-tag">[질문]</span><span>왜 아이들은 모두 급식 반찬인 꼴뚜기를 피했을까?</span></div>
+                      <div class="think-row"><span class="think-tag">[단서]</span><span>인물(길이찬·김소정)과 배경(급식 시간 교실)에 표시하고 <span class="q-num">①</span>번 사건을 보니, 단순한 편식이 아닌 특별한 이유가 있어 보여.</span></div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="text-col">
+                    <p><span class="p-num">➌</span>선생님이 어이없단 얼굴로 배식대에 쌓인 꼴뚜기를 푹 뜨더니 자기 식판에 옮겨 담았다. 그러더니 애들 보란 듯이 꼴뚜기를 한 숟가락 크게 떠서 천천히 입으로 가져갔다. 반 아이들이 다 같이 숨죽여 그 모습을 지켜보았다. ‘제발, 제발…….’ 길이찬은 두 손을 꼭 부둥켜잡고 마른침을 삼켰다.</p>
+                    <p><span class="p-num">➍</span>“짭짭!” 선생님은 기어이 꼴뚜기를 입속에 넣었고, <span class="q-num">②</span><span class="mk-dotted">그와 동시에 5학년 3반의 다섯 번째 꼴뚜기가 되고 말았다.</span></p>
+                  </td>
+                  <td class="wing-col">
+                    <div class="wing-box question">
+                      <div class="wing-box-title">
+                        <span>🔍 날개 질문 ②</span>
+                        <span class="role-chip">함께하기</span>
+                      </div>
+                      <div>선생님이 꼴뚜기를 드시자마자 어떤 일이 벌어졌나요? <span class="q-num">②</span>번 문장에 밑줄을 긋고 빈칸을 채워 봅시다.</div>
+                      <div style="margin-top:3px; font-weight:700; color:#1B4F72;">
+                        ➔ 5학년 3반의 <span class="blank-slot">다섯 번째</span> 꼴뚜기가 되었다.
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="text-col">
+                    <p><span class="p-num">➎</span>꼴뚜기 사건이 시작된 건 <span class="q-num">③</span><strong>그때로부터 한 달쯤 전</strong> 국어 시간이었다. 속담을 조사해 발표하는 숙제 시간에 길이찬은 ‘어물전 망신은 꼴뚜기가 시킨다’를 발표했다. 적당한 예가 떠오르지 않아 안절부절못하던 길이찬은 한동네 사는 김소정과 눈이 마주쳤다.</p>
+                    <p><span class="p-num">➏</span>“김소정네 집이 수유시장에서 생선 가게를 하는데요, 지난번 과학 시험에서 물고기를 물에 뜨게 하는 기관인 ‘부레’를 ‘아가미’라고 써서 틀렸거든요. 그러니까 김소정이 꼴뚜기인 거죠!”</p>
+                  </td>
+                  <td class="wing-col">
+                    <div class="wing-box question">
+                      <div class="wing-box-title">
+                        <span>✍️ 스스로 찾아 표시하기 ③</span>
+                        <span class="role-chip">스스로</span>
+                      </div>
+                      <div>1. <span class="q-num">③</span>에서 시간적 배경이 언제, 어떤 시간으로 바뀌었는지 본문에 <strong>네모(🟩)</strong> 표시를 해 봅시다.</div>
+                      <div style="margin-top:3px;">2. 김소정이 첫 번째 꼴뚜기가 된 사건에 <strong>밑줄(〰️)</strong>을 그어 봅시다.</div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- 하단 확인 활동 -->
+            <div class="activity-card" style="margin-top:6px; margin-bottom:0;">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">정리하기</span>
+                  <span>본문에서 표시한 인물, 배경, 사건을 장면별로 정리해 봅시다.</span>
+                </div>
+              </div>
+              <table class="std-table">
+                <tr>
+                  <th style="width:22%;">구분</th>
+                  <th style="width:26%;">시간·공간적 배경 (🟩)</th>
+                  <th style="width:22%;">주요 인물 (🔵)</th>
+                  <th style="width:30%;">벌어진 중심 사건 (〰️)</th>
+                </tr>
+                <tr>
+                  <td style="font-weight:700; background:#FAFAFA;">현재 장면 (➊~➍문단)</td>
+                  <td>급식 시간, 교실 안</td>
+                  <td>길이찬, 김소정, 선생님</td>
+                  <td>선생님이 꼴뚜기를 드시고 5대 꼴뚜기가 됨</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:700; background:#FAFAFA;">과거 장면 (➎~➏문단)</td>
+                  <td style="color:#7F8C8D;">✏️ ____________________</td>
+                  <td style="color:#7F8C8D;">✏️ _______________</td>
+                  <td style="color:#7F8C8D;">✏️ 길이찬이 속담 발표 때 _________________</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>2차시 · 인물, 사건, 배경 파악하며 읽기</span>
+            <span class="folio-num">11</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================================
+         펼침면 2 (Page 3~4) — [형태 B: '문단 끊어 읽기(세그먼트 인라인형)' vs '글의 짜임 구조도 & 요약']
+         ========================================================================================== -->
+    <section class="spread-wrapper" id="sp-2">
+      <div class="spread-caption">
+        <span class="type-badge">형태 B · 3~4쪽</span>
+        <strong>[좌측] 가로 100% 폭 '문단 끊어 읽기(본문 사이 생각 상자 삽입형)' ↔ [우측] '활동 1(인과) ➔ 활동 2(이야기의 짜임 구조도) ➔ 활동 3(요약)'</strong>
+      </div>
+
+      <div class="spread-book">
+        <!-- [3쪽: 형태 B-1 문단 끊어 읽기 (인라인 삽입형 레이아웃)] -->
+        <article class="page even-page">
+          <div>
+            <div class="top-bar">
+              <div class="unit-crumb">
+                <span>1단원 · 이야기</span>
+                <span class="stage-label">사실적 읽기 ②</span>
+              </div>
+              <div class="lesson-meta">3 / 14차시 · 이야기의 짜임을 생각하며 요약하기</div>
+            </div>
+
+            <div class="goal-banner">
+              <div class="lesson-heading">
+                <span>2. 사건의 원인과 결과를 생각하며 『꼴뚜기』의 전개 장면 읽기</span>
+                <span style="font-size:7.5pt; color:var(--u1-main); font-weight:700;">[6국02-02]</span>
+              </div>
+              <div class="goal-text">
+                <span class="goal-badge">학습 목표</span>
+                <span>사건이 일어난 원인과 결과에 유의하며 글을 읽고, 이야기의 짜임(발단-전개-절정-결말)에 따라 내용을 요약할 수 있다.</span>
+              </div>
+            </div>
+
+            <div class="marking-guide-bar">
+              <div style="font-weight:800;">✏️ 표시하며 읽기 약속</div>
+              <div style="display:flex; gap:10px; font-weight:600;">
+                <span><span class="mk-person">동그라미</span> 인물</span>
+                <span><span class="mk-line-blue">파란 밑줄</span> 사건의 원인(까닭)</span>
+                <span><span class="mk-line-red">빨간 밑줄</span> 사건의 결과(바뀐 일)</span>
+              </div>
+            </div>
+
+            <!-- [구간 1: 본문 100% 폭] -->
+            <div class="inline-segment-box">
+              <p><span class="p-num">➊</span>길이찬의 발표가 끝나자 잠깐 침묵이 흐르던 교실에 크크크큭 웃음보가 터졌다. <span class="mk-person">김소정</span>은 아랫입술을 꽉 깨물고 책상 밑에서 발을 굴렀다. <span class="q-num">①</span><span class="mk-line-red">이튿날부터 아이들은 김소정이 지나가기만 해도 코를 쥐고 “아, 비린내!” 하며 도망쳤다.</span></p>
+              <p><span class="p-num">➋</span>며칠 뒤 종례 시간이었다. 담임 선생님이 <span class="mk-person">박용주</span>를 보며 말씀하셨다. “용주야, 어제 할머니가 갖다주신 반찬 다 맛있더라. <span class="q-num">②</span><span class="mk-line-blue">특히 그 꼴뚜기젓도 아주 맛나더라.</span>” 선생님이 나가자마자 김소정이 벌떡 일어나 소리쳤다. <span class="q-num">③</span><span class="mk-line-red">“너네도 들었지? 박용주네 할머니가 꼴뚜기젓 담갔다잖아. 그러니까 이제부턴 박용주가 꼴뚜기야!”</span></p>
+            </div>
+
+            <!-- [구간 1 직후 인라인 생각하며 읽기 상자 (시범)] -->
+            <div class="inline-bridge-box model">
+              <div style="font-weight:800; color:var(--u1-main); text-align:center; border-right:0.8pt dashed var(--u1-line); padding-right:6px;">
+                💭 생각하며 읽기<br><span style="font-size:6.8pt; background:#fff; padding:1px 5px; border-radius:8px;">읽기 방법 시범</span>
+              </div>
+              <div>
+                <strong>• [질문하기]</strong> 김소정에게 붙었던 ‘꼴뚜기’ 별명이 어떻게 박용주에게 넘어가게 되었을까?<br>
+                <strong>• [단서 연결하기]</strong> 선생님이 우연히 꺼내신 ‘꼴뚜기젓’ 말씀(<span class="q-num">②</span> 원인)을 빌미로 삼아, 김소정이 박용주를 두 번째 꼴뚜기로 지목했어(<span class="q-num">③</span> 결과). 원인과 결과를 화살표로 연결하며 읽으니 사건의 흐름이 한눈에 보이는구나!
+              </div>
+            </div>
+
+            <!-- [구간 2: 본문 100% 폭] -->
+            <div class="inline-segment-box">
+              <p><span class="p-num">➌</span>일주일 뒤 음악 시간이었다. ‘독도는 우리 땅’을 부르는데 아이들은 ‘오징어 꼴뚜기 대구 명태 거북이’ 가사가 나오는 3절에서 모두 입을 꾹 다물었다. 자칫 ‘꼴뚜기’ 소리를 냈다가 세 번째 꼴뚜기가 될까 봐 겁이 난 것이다.</p>
+              <p><span class="p-num">➍</span>그런데 <span class="q-num">④</span><span class="mk-dotted">악보만 보던 반장 오선재가 혼자 우렁차게 “오징어 꼴뚜기!” 하고 노래를 부르고 말았다.</span> 박용주가 그 틈을 놓치지 않고 외쳤다. “오선재가 꼴뚜기래요!” 설상가상으로 미술 시간에는 <span class="q-num">⑤</span><span class="mk-dotted">오선재의 바다 그림에 새끼 오징어를 그려 준 길이찬이 “길이찬이 꼴뚜기를 그렸다!”는 선재의 외침 때문에 네 번째 꼴뚜기가 되고 말았다.</span></p>
+            </div>
+
+            <!-- [구간 2 직후 인라인 함께 확인하기 상자] -->
+            <div class="inline-bridge-box practice" style="margin-bottom:0;">
+              <div style="font-weight:800; color:#1B4F72; text-align:center; border-right:0.8pt dashed #AED6F1; padding-right:6px;">
+                🔍 잠깐! 확인하기<br><span style="font-size:6.8pt; background:#EBF5FB; padding:1px 5px; border-radius:8px;">함께 연습하기</span>
+              </div>
+              <div>
+                1. ➍문단 <span class="q-num">④</span>, <span class="q-num">⑤</span>에서 오선재와 길이찬이 차례대로 꼴뚜기가 된 <strong>원인(파란 밑줄)</strong>과 <strong>결과(빨간 밑줄)</strong>를 구분하여 직접 그어 봅시다.<br>
+                2. 지시어 찾기: ➌문단의 <strong>‘그 틈’</strong>이 가리키는 앞 문장의 내용은 무엇인가요? ➔ ✏️ ___________________________________
+              </div>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>1단원 · 인물의 마음을 읽다</span>
+            <span class="folio-num">14</span>
+          </footer>
+        </article>
+
+        <!-- [4쪽: 활동 1 ➔ 활동 2(이야기의 짜임 구조도) ➔ 활동 3(요약하기)] -->
+        <article class="page odd-page">
+          <div>
+            <!-- 상단 활동 연결 안내 배너 -->
+            <div style="background:#2C3E50; color:#fff; padding:5px 10px; border-radius:5px; font-size:8.2pt; font-weight:700; display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span>📝 읽은 내용 갈무리하기 (단서 찾기 ➔ 글의 짜임 정리하기 ➔ 요약하기)</span>
+              <span style="background:#F5B041; color:#17202A; font-size:7.2pt; font-weight:800; padding:1px 7px; border-radius:8px;">14쪽 본문과 연결</span>
+            </div>
+
+            <!-- 활동 1: 원인과 결과 정리표 -->
+            <div class="activity-card">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 1</span>
+                  <span>본문에서 밑줄 친 단서를 바탕으로 ‘꼴뚜기’ 별명이 옮겨 간 원인과 결과를 정리해 봅시다.</span>
+                </div>
+              </div>
+              <table class="std-table">
+                <tr>
+                  <th style="width:22%;">순서 (인물)</th>
+                  <th style="width:43%;">원인 (왜 꼴뚜기로 지목되었나요?)</th>
+                  <th style="width:35%;">결과 (다른 친구에게 어떻게 넘겼나요?)</th>
+                </tr>
+                <tr>
+                  <td style="font-weight:700; background:#FAFAFA;">첫째: 김소정</td>
+                  <td>길이찬이 속담 발표 때 생선 가게와 과학 시험을 예로 듦</td>
+                  <td>선생님의 꼴뚜기젓 말씀을 틈타 박용주를 지목함</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:700; background:#FAFAFA;">둘째: 박용주</td>
+                  <td style="color:#7F8C8D;">✏️ 할머니께서 선생님께 _________________을 드림</td>
+                  <td style="color:#7F8C8D;">✏️ 음악 시간에 노래 부른 ____________를 지목함</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:700; background:#FAFAFA;">셋째: 오선재</td>
+                  <td style="color:#7F8C8D;">✏️ ‘독도는 우리 땅’ 3절에서 ____________________</td>
+                  <td style="color:#7F8C8D;">✏️ 미술 시간에 그림을 도와준 ________을 지목함</td>
+                </tr>
+              </table>
+            </div>
+
+            <div class="flow-arrow">▼ [활동 1]에서 정리한 사건들을 이야기의 짜임(발단-전개-절정-결말)에 따라 구조도로 나타내기 ▼</div>
+
+            <!-- 활동 2: 이야기의 짜임 구조도 -->
+            <div class="activity-card">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 2</span>
+                  <span>이야기의 짜임(발단 - 전개 - 절정 - 결말) 구조도를 완성해 봅시다.</span>
+                </div>
+                <span style="font-size:7.2pt; color:#7F8C8D;">[6국02-02] 글의 구조 고려</span>
+              </div>
+
+              <div class="plot-diagram">
+                <div class="plot-step develop">
+                  <div class="plot-step-head"><span>[전개] 갈등이 커짐</span><span>↗</span></div>
+                  <div>김소정 ➔ 박용주 ➔ 오선재로 별명이 옮겨 가며 교실에 침묵과 두려움이 번짐.</div>
+                </div>
+                <div class="plot-step climax">
+                  <div class="plot-step-head"><span style="color:var(--mark-red);">[절정] 갈등의 최고조</span><span>▲</span></div>
+                  <div>선재 그림에 <span class="blank-slot">새끼 오징어</span>를 그려 준 주인공 <strong>길이찬</strong>이 네 번째 꼴뚜기가 됨.</div>
+                </div>
+                <div class="plot-step ending">
+                  <div class="plot-step-head"><span>[전환] 새로운 사건</span><span>↘</span></div>
+                  <div>급식 시간에 나온 꼴뚜기조림을 <span class="blank-slot">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>께서 드시며 다섯 번째 꼴뚜기가 됨.</div>
+                </div>
+                <div class="plot-step start">
+                  <strong style="color:var(--u1-main); white-space:nowrap;">[발단] 사건의 시작 ⬆️</strong>
+                  <span>국어 속담 발표 시간에 길이찬의 말 한마디로 김소정이 첫 번째 꼴뚜기가 되어 따돌림이 시작됨.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flow-arrow">▼ [활동 2]의 구조도에서 문장의 중심 골격(누가·무엇을·어찌하다)을 뽑아 요약하기 ▼</div>
+
+            <!-- 활동 3: 요약하기 및 제목 붙이기 -->
+            <div class="activity-card">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 3</span>
+                  <span>이야기의 짜임을 바탕으로 글 전체 내용을 요약하고, 어울리는 제목을 새로 붙여 봅시다.</span>
+                </div>
+              </div>
+              <div style="font-size:7.8pt; line-height:1.7; background:#FAFAFA; padding:5px 8px; border-radius:4px; border:0.6pt solid #D5D8DC;">
+                <strong>• 요약문 완성하기:</strong> 5학년 3반의 ‘꼴뚜기’ 소동은 <strong style="color:var(--u1-main);">[발단]</strong> _________________의 속담 발표로 시작되어, <strong style="color:var(--u1-main);">[전개·절정]</strong> 아이들이 따돌림을 피하려고 친구에게 _____________________을(를) 차례차례 떠넘기다가, 마침내 <strong style="color:var(--u1-main);">[전환]</strong> ___________________________________________ 이야기로 이어졌다.
+              </div>
+              <div style="display:flex; gap:8px; margin-top:4px; font-size:7.7pt;">
+                <strong style="color:var(--u1-main);">• 새로 붙인 제목:</strong>
+                <span style="flex:1; border-bottom:0.8pt solid #34495E;"></span>
+                <strong>• 그렇게 붙인 까닭:</strong>
+                <span style="flex:1.4; border-bottom:0.8pt solid #7F8C8D;"></span>
+              </div>
+            </div>
+
+            <!-- 쓰기 공책에 글감 메모하기 -->
+            <div class="writing-note-dock">
+              <div class="writing-note-head">
+                <span>📓 쓰기 공책에 글감 메모하기 ① (12차시 이야기 쓰기 준비)</span>
+                <span style="font-size:6.8pt; background:#1E8449; color:#fff; padding:1px 6px; border-radius:8px;">내용 생성하기 연계</span>
+              </div>
+              <div>
+                내가 겪거나 본 일 가운데 사소한 오해나 장난으로 시작해 일이 점점 커졌던 경험을 한 줄로 메모해 두세요.<br>
+                ✏️ <strong>내가 겪은 사건 글감:</strong> _______________________________________________________________________________
+              </div>
+            </div>
+
+            <!-- 스스로 점검하기 -->
+            <div class="reflection-bar">
+              <strong>☑️ 스스로 점검하기</strong>
+              <span>□ 사건의 원인과 결과를 찾았나요? &nbsp; □ 이야기의 짜임 구조도를 완성했나요? &nbsp; □ 글 내용을 요약했나요?</span>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>3차시 · 이야기의 짜임을 생각하며 요약하기</span>
+            <span class="folio-num">15</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================================
+         펼침면 3 (Page 5~6) — [형태 C: 추론적 읽기(부분 자세히 읽기) & 평가적 읽기(판단·토의하기)]
+         ========================================================================================== -->
+    <section class="spread-wrapper" id="sp-3">
+      <div class="spread-caption">
+        <span class="type-badge">형태 C · 5~6쪽</span>
+        <strong>[좌측] 추론적 읽기: '부분 자세히 읽기 + 단서와 배경지식 결합 표' ↔ [우측] 평가적 읽기: '인물의 선택 판단하기 + 삶과 비교·토의하기'</strong>
+      </div>
+
+      <div class="spread-book">
+        <!-- [5쪽: 추론적 읽기 레이아웃] -->
+        <article class="page even-page">
+          <div>
+            <div class="top-bar">
+              <div class="unit-crumb">
+                <span>1단원 · 이야기</span>
+                <span class="stage-label">추론적 읽기</span>
+              </div>
+              <div class="lesson-meta">8 / 14차시 · 인물의 마음과 함축된 표현 추론하기</div>
+            </div>
+
+            <div class="goal-banner">
+              <div class="lesson-heading">
+                <span>3. 글의 단서와 나의 경험을 연결하여 인물의 마음과 표현의 뜻 짐작하기</span>
+                <span style="font-size:7.5pt; color:var(--u1-main); font-weight:700;">[6국02-02] [6국04-03]</span>
+              </div>
+              <div class="goal-text">
+                <span class="goal-badge">학습 목표</span>
+                <span>인물의 말과 행동 단서에 나의 경험을 더하여 생략된 인물의 마음과 관용·비유적 표현의 의미를 추론할 수 있다.</span>
+              </div>
+            </div>
+
+            <!-- 부분 자세히 읽기 상자 (핵심 장면 발췌 + 생각하며 읽기 시범) -->
+            <div style="font-size:7.8pt; font-weight:800; color:var(--u1-main); margin-bottom:3px;">
+              🔎 부분 자세히 읽기 — 앞선 본문에서 인물의 마음이 드러나는 장면을 다시 읽고 생각 과정을 살펴봅시다.
+            </div>
+            <div style="display:grid; grid-template-columns:63% 37%; border:1pt solid var(--u1-main); border-radius:5px; overflow:hidden; margin-bottom:7px;">
+              <div style="background:#FFFDF9; padding:7px 9px; font-family:var(--font-serif); font-size:9.3pt; line-height:1.62; border-right:0.8pt dashed var(--u1-line);">
+                <p style="margin-bottom:4px;"><span class="p-num">➊</span>“짭짭!” 선생님은 기어이 꼴뚜기를 입속에 넣고 맛있다는 표정을 지었고, 그와 동시에 다섯 번째 꼴뚜기가 되고 말았다. <span class="q-num">①</span>길이찬은 나흘 만에 마침내 꼴뚜기에서 탈출했다.</p>
+                <p><span class="p-num">➋</span>하지만 길이찬은 웬일인지 기쁘지가 않았다. 오히려 <span class="q-num">②</span><span class="mk-highlight">목구멍 어디쯤에 가시가 박힌 것처럼 속이 뜨끔거렸다.</span> 뒤편에서 아이들이 선생님을 보며 키득거릴 때마다 길이찬은 <span class="q-num">③</span><span class="mk-dotted">고개를 푹 숙인 채 선생님 얼굴을 똑바로 쳐다볼 수 없었다.</span></p>
+              </div>
+              <div style="background:var(--u1-bg); padding:7px 8px; font-size:7.6pt; line-height:1.38;">
+                <div style="font-weight:800; color:var(--u1-main); margin-bottom:3px;">💭 생각하며 읽기 (추론 시범)</div>
+                <div class="think-row"><span class="think-tag">[질문]</span><span>별명에서 벗어났는데 왜 ‘목구멍에 가시가 박힌 듯 뜨끔거렸다(<span class="q-num">②</span>)’고 했을까?</span></div>
+                <div class="think-row"><span class="think-tag">[연결]</span><span>[선생님이 대신 먹기를 빌었던 단서] + [내가 잘못을 남에게 넘겼을 때 마음이 불편했던 경험]을 연결해 보자.</span></div>
+                <div class="think-row"><span class="think-tag">[정리]</span><span>선생님을 희생양 삼아 위기를 모면했다는 <strong>‘양심의 가책(미안함)’</strong>을 비유한 표현이구나!</span></div>
+              </div>
+            </div>
+
+            <!-- 활동 1: 단서 + 배경지식 = 추론 구조표 -->
+            <div class="activity-card">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 1</span>
+                  <span>글에서 찾은 단서와 나의 경험을 연결하여 인물의 숨겨진 마음을 짐작해 봅시다.</span>
+                </div>
+              </div>
+
+              <div style="font-size:7.5pt; font-weight:700; color:#2C3E50; margin-bottom:2px;">
+                (1) 급식 시간에 선생님이 꼴뚜기를 집어 들었을 때, 길이찬이 두 손을 꼭 부둥켜잡고 마른침을 삼킨 장면
+              </div>
+              <div class="inference-row">
+                <div class="inf-card c1">
+                  <strong style="color:var(--mark-blue);">① 글에서 찾은 단서</strong>
+                  <div style="margin-top:2px;">‘제발, 제발……’ 속으로 빌며 두 손을 꼭 잡고 마른침을 삼킴.</div>
+                </div>
+                <div class="inf-symbol">+</div>
+                <div class="inf-card c2">
+                  <strong style="color:var(--mark-green);">② 나의 경험과 배경지식</strong>
+                  <div style="margin-top:2px;">괴로운 일에서 빨리 벗어나고 싶을 때 간절히 바랐던 적이 있음.</div>
+                </div>
+                <div class="inf-symbol">➔</div>
+                <div class="inf-card c3">
+                  <strong style="color:var(--u1-main);">③ 짐작한 인물의 마음</strong>
+                  <div style="margin-top:2px; color:#7F8C8D;">✏️ 선생님이 꼴뚜기를 드셔서 내 대신 _______________가 되어 주길 바라는 마음.</div>
+                </div>
+              </div>
+
+              <div style="font-size:7.5pt; font-weight:700; color:#2C3E50; margin-bottom:2px;">
+                (2) <span class="q-num">③</span>번에서 길이찬이 고개를 푹 숙인 채 선생님 얼굴을 똑바로 쳐다보지 못한 장면
+              </div>
+              <div class="inference-row" style="margin-bottom:0;">
+                <div class="inf-card c1">
+                  <strong style="color:var(--mark-blue);">① 글에서 찾은 단서</strong>
+                  <span class="pencil-line">✏️ ________________________</span>
+                </div>
+                <div class="inf-symbol">+</div>
+                <div class="inf-card c2">
+                  <strong style="color:var(--mark-green);">② 나의 경험과 배경지식</strong>
+                  <span class="pencil-line">✏️ 누군가에게 미안한 일을 했을 때</span>
+                </div>
+                <div class="inf-symbol">➔</div>
+                <div class="inf-card c3">
+                  <strong style="color:var(--u1-main);">③ 짐작한 인물의 마음</strong>
+                  <span class="pencil-line">✏️ ________________________</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 활동 2: 문맥을 통해 관용 표현 뜻 짐작하기 -->
+            <div class="activity-card">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 2</span>
+                  <span>앞뒤 문맥을 고려하여 이야기에 쓰인 관용 표현의 뜻을 추론해 봅시다. ([6국04-03])</span>
+                </div>
+              </div>
+              <table class="std-table">
+                <tr>
+                  <th style="width:28%;">본문에 쓰인 관용 표현</th>
+                  <th style="width:36%;">앞뒤 문맥 단서</th>
+                  <th style="width:36%;">문맥을 통해 짐작한 뜻</th>
+                </tr>
+                <tr>
+                  <td style="font-weight:700;">• 입을 꾹 다물다 (3절 노래 장면)</td>
+                  <td>‘꼴뚜기’ 가사를 부르면 놀림받을까 봐 겁이 남</td>
+                  <td>두려움 때문에 아무 말도 하지 않고 침묵하다</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:700;">• 마른침을 삼키다 (급식실 장면)</td>
+                  <td>선생님이 꼴뚜기를 드실까 봐 조마조마하며 지켜봄</td>
+                  <td style="color:#7F8C8D;">✏️ _______________________________________</td>
+                </tr>
+              </table>
+            </div>
+
+            <div class="writing-note-dock">
+              <div class="writing-note-head">
+                <span>📓 쓰기 공책에 글감 메모하기 ② (인물의 마음을 드러내는 표현 모으기)</span>
+              </div>
+              <div>
+                내가 쓸 이야기에서 인물의 긴장감이나 미안한 마음을 나타낼 때 쓰고 싶은 <strong>행동 표현이나 관용 표현</strong>을 적어 두세요.<br>
+                ✏️ <strong>내가 쓰고 싶은 표현:</strong> _____________________________________________________________________________
+              </div>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>1단원 · 인물의 마음을 읽다</span>
+            <span class="folio-num">24</span>
+          </footer>
+        </article>
+
+        <!-- [6쪽: 평가적 읽기 레이아웃] -->
+        <article class="page odd-page">
+          <div>
+            <div class="top-bar">
+              <div class="unit-crumb">
+                <span>1단원 · 이야기</span>
+                <span class="stage-label">평가적 읽기</span>
+              </div>
+              <div class="lesson-meta">9 / 14차시 · 인물의 행동을 평가하고 삶과 연결하기</div>
+            </div>
+
+            <div class="goal-banner">
+              <div class="lesson-heading">
+                <span>4. 인물의 선택에 대한 나의 의견을 세우고 현실의 삶과 비교하며 읽기</span>
+                <span style="font-size:7.5pt; color:var(--u1-main); font-weight:700;">[6국05-04] [6국01-03]</span>
+              </div>
+              <div class="goal-text">
+                <span class="goal-badge">학습 목표</span>
+                <span>갈등 상황에서 인물이 한 행동을 타당한 근거를 들어 평가하고, 작품 속 세계를 나의 삶과 비교하여 의견을 나눌 수 있다.</span>
+              </div>
+            </div>
+
+            <!-- 판단 대상 장면 제시 -->
+            <div style="background:var(--u1-bg); border:0.9pt solid var(--u1-line); border-radius:5px; padding:6px 10px; margin-bottom:6px; font-size:7.8pt;">
+              <strong style="color:var(--u1-main);">⚖️ [판단할 장면]</strong> 미술 시간에 길이찬은 바다 그림을 망쳐 울상인 반장 오선재를 도와주려고 도화지 구석에 귀여운 ‘새끼 오징어’를 그려 주었습니다. 그런데 그림을 본 아이들이 “꼴뚜기다!”라고 수군거리자, <strong>오선재는 따돌림에서 벗어나려고 “그 꼴뚜기, 길이찬이 그린 건데요!”라고 소리쳤습니다.</strong>
+            </div>
+
+            <!-- 활동 1: 양면 준거로 인물 행동 살펴보기 -->
+            <div class="activity-card">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 1</span>
+                  <span>오선재의 행동을 두 가지 관점(처지 공감 vs 도덕적 책임)에서 살펴보고 판단 근거를 찾아봅시다.</span>
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:7.6pt;">
+                <div style="border:0.8pt solid #5DADE2; border-radius:5px; padding:5px 7px; background:#F8FBFE;">
+                  <strong style="color:#1B4F72;">🔵 관점 1 : 오선재의 처지에서 이해되는 점</strong>
+                  <div style="margin-top:3px; color:#2C3E50;">• 일주일 내내 반 아이들에게 따돌림을 당하며 겪은 두려움과 스트레스가 너무 컸기 때문이다.</div>
+                  <span class="pencil-line">✏️ 글에서 찾은 단서: _________________________</span>
+                </div>
+                <div style="border:0.8pt solid #EC7063; border-radius:5px; padding:5px 7px; background:#FFF9F8;">
+                  <strong style="color:#922B21;">🔴 관점 2 : 공동체와 우정 기준에서 잘못된 점</strong>
+                  <div style="margin-top:3px; color:#2C3E50;">• 좋은 마음으로 도와준 친구를 배신하고, 폭력의 사슬을 다른 친구에게 떠넘겼기 때문이다.</div>
+                  <span class="pencil-line">✏️ 글에서 찾은 단서: _________________________</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 활동 2: 나의 의견과 대안 제시하기 -->
+            <div class="activity-card">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 2</span>
+                  <span>오선재의 행동에 대한 나의 입장을 정하고, 내가 오선재였다면 어떻게 행동했을지 대안을 써 봅시다.</span>
+                </div>
+              </div>
+              <div style="font-size:7.8pt; line-height:1.6;">
+                • <strong>나의 판단:</strong> 나는 오선재의 행동이 ( □ 이해할 수 있다고 / □ 잘못되었다고 ) 생각한다.<br>
+                • <strong>판단 근거:</strong> 왜냐하면 ________________________________________________________________________기 때문이다.<br>
+                • <strong>나의 대안:</strong> 만약 내가 그 상황의 오선재였다면, “______________________________________________________”라고 말하며 문제를 해결했을 것이다.
+              </div>
+            </div>
+
+            <!-- 활동 3: 작품 속 세계와 나의 삶 비교하기 -->
+            <div class="activity-card">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 3</span>
+                  <span>작품 속 인물들이 겪은 갈등 상황과 우리 교실(나의 삶)의 경험을 비교해 봅시다. ([6국05-02])</span>
+                </div>
+              </div>
+              <table class="std-table">
+                <tr>
+                  <th style="width:20%;">비교 기준</th>
+                  <th style="width:40%;">작품 속 세계 (『꼴뚜기』 5학년 3반)</th>
+                  <th style="width:40%;">현실 속 나의 삶 (우리 교실·내 경험)</th>
+                </tr>
+                <tr>
+                  <td style="font-weight:700; background:#FAFAFA;">갈등 상황</td>
+                  <td>‘꼴뚜기’ 별명이 붙은 친구를 다 같이 피하고 놀림</td>
+                  <td style="color:#7F8C8D;">✏️ ________________________________________</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:700; background:#FAFAFA;">대처한 행동과 결과</td>
+                  <td>자기가 당하기 싫어 다른 친구에게 별명을 떠넘김</td>
+                  <td style="color:#7F8C8D;">✏️ ________________________________________</td>
+                </tr>
+              </table>
+            </div>
+
+            <div class="reflection-bar">
+              <strong>🗣️ 모둠 토의 도움말</strong>
+              <span>“나는 [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]라는 근거를 들어 선재의 행동이 [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]하다고 판단했어. 우리 반에서도...”</span>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>9차시 · 인물의 행동을 평가하고 삶과 연결하기</span>
+            <span class="folio-num">27</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================================
+         펼침면 4 (Page 7~8) — [형태 D: 스스로 해 보기(독립 읽기) & 과정중심 쓰기 ① 계획·조직하기]
+         ========================================================================================== -->
+    <section class="spread-wrapper" id="sp-4">
+      <div class="spread-caption">
+        <span class="type-badge">형태 D · 7~8쪽</span>
+        <strong>[좌측] 단원 마지막 읽기 '스스로 해 보기(도움말 없이 읽고 점검하기)' ↔ [우측] 과정중심 쓰기 ① '계획하기·내용 생성하기·내용 조직하기(개요 짜기)'</strong>
+      </div>
+
+      <div class="spread-book">
+        <!-- [7쪽: 스스로 해 보기 (독립적 읽기)] -->
+        <article class="page even-page">
+          <div>
+            <div class="top-bar dark">
+              <div class="unit-crumb">
+                <span>1단원 · 이야기</span>
+                <span class="stage-label">스스로 해 보기</span>
+              </div>
+              <div class="lesson-meta">11 / 14차시 · 배운 읽기 방법을 활용하여 스스로 읽기</div>
+            </div>
+
+            <div class="goal-banner dark">
+              <div class="lesson-heading">
+                <span>5. 배운 읽기 방법을 스스로 적용하며 『꼴뚜기』의 결말 장면 읽기</span>
+                <span style="font-size:7.2pt; background:#C0392B; color:#fff; padding:1.5px 6px; border-radius:4px;">스스로 읽기 차시</span>
+              </div>
+              <div class="goal-text">
+                <span class="goal-badge">학습 목표</span>
+                <span>선생님의 도움말 없이 스스로 밑줄을 긋고 질문하며 글을 읽은 뒤, 사실·추론·평가 활동을 종합하여 정리할 수 있다.</span>
+              </div>
+            </div>
+
+            <!-- 도움말 소거 원문 + 우측 스스로 읽기 점검표 -->
+            <table class="wing-reading-table" style="margin-bottom:7px;">
+              <thead>
+                <tr>
+                  <th style="color:#2C3E50; border-bottom-color:#2C3E50;">📖 본문 스스로 읽기 (배운 표시 약속 ○, □, 밑줄을 직접 사용하며 읽으세요)</th>
+                  <th class="wing-head" style="border-bottom-color:#2C3E50;">☑️ 스스로 읽기 점검표</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="text-col">
+                    <p><span class="p-num">➊</span>실과 시간 국수 삶기 실습 날이었다. 선생님은 모둠마다 멸치 대신 꼴뚜기로 우려낸 육수 냄비와 삶은 꼴뚜기 접시를 나누어 주었다. 아이들은 행여나 꼴뚜기 국물이 튈세라 젓가락만 만지작거렸다.</p>
+                    <p><span class="p-num">➋</span>길이찬은 혼자 신바람이 난 선생님을 물끄러미 쳐다보았다. ‘그래, 난 아침부터 밤까지 쭉 용감하지는 않아. 하지만 딱 한 번쯤은 용감할 수도 있잖아.’ 길이찬이 다시 꼴뚜기 접시를 노려보았다.</p>
+                  </td>
+                  <td class="wing-col">
+                    <div class="wing-box question" style="border-color:#7F8C8D; border-left-color:#2C3E50;">
+                      <div class="wing-box-title" style="color:#2C3E50;"><span>[➊~➋문단 스스로 점검]</span></div>
+                      <div>□ 시간·공간적 배경과 인물이 처한 갈등 상황에 표시했나요?</div>
+                      <span class="pencil-line">💭 읽으며 떠오른 질문:</span>
+                      <span class="pencil-line"></span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="text-col">
+                    <p><span class="p-num">➌</span>길이찬은 눈을 질끈 감고 꼴뚜기 한 마리를 집어 입에 넣었다. 바로 그때였다. 짝꿍 구주호도 기다렸다는 듯이 꼴뚜기를 입안에 밀어 넣고 우물우물 씹기 시작했다. “야, 이거 생각보다 엄청 고소한데?” 주호의 말에 여기저기서 한 명씩 꼴뚜기를 집어 들었다. 교실 가득 비로소 구수한 꼴뚜기 냄새가 코끝에 달라붙었다.</p>
+                  </td>
+                  <td class="wing-col">
+                    <div class="wing-box question" style="border-color:#7F8C8D; border-left-color:#2C3E50;">
+                      <div class="wing-box-title" style="color:#2C3E50;"><span>[➌문단 스스로 점검]</span></div>
+                      <div>□ 갈등이 해결되는 결정적 행동에 밑줄을 그었나요?</div>
+                      <span class="pencil-line">💡 내가 찾은 중심 문장:</span>
+                      <span class="pencil-line"></span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- 읽은 내용 종합 정리하기 -->
+            <div class="activity-card" style="border-color:#2C3E50;">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num dark">종합 활동</span>
+                  <span>스스로 읽은 내용을 바탕으로 [사실 확인 ➔ 의미 추론 ➔ 가치 평가]를 정리해 봅시다.</span>
+                </div>
+              </div>
+              <div style="font-size:7.8pt; display:flex; flex-direction:column; gap:5px;">
+                <div>
+                  <strong style="color:#1F618D;">1. [사실적 이해 · 요약하기]</strong> 결말 장면에서 일어난 중심 사건을 한 문장으로 요약해 보세요.
+                  <span class="pencil-line">✏️ ___________________________________________________________________________________________</span>
+                </div>
+                <div>
+                  <strong style="color:#C85A17;">2. [추론적 이해 · 의미 짐작하기]</strong> 처음엔 ‘비린내’로 느껴지던 꼴뚜기가 마지막에 <strong>‘구수한 냄새’</strong>로 바뀐 것은 아이들의 마음이 어떻게 달라졌음을 뜻하나요?
+                  <span class="pencil-line">✏️ ___________________________________________________________________________________________</span>
+                </div>
+                <div>
+                  <strong style="color:#1E8449;">3. [평가적 이해 · 의견 쓰기]</strong> 길이찬과 구주호의 용기 있는 행동이 교실을 어떻게 바꾸었는지 나의 생각을 써 보세요.
+                  <span class="pencil-line">✏️ ___________________________________________________________________________________________</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>1단원 · 인물의 마음을 읽다</span>
+            <span class="folio-num">30</span>
+          </footer>
+        </article>
+
+        <!-- [8쪽: 과정중심 쓰기 ① 계획하기 · 내용 생성하기 · 내용 조직하기(개요 짜기)] -->
+        <article class="page odd-page">
+          <div>
+            <div class="top-bar">
+              <div class="unit-crumb">
+                <span>1단원 · 이야기</span>
+                <span class="stage-label">과정중심 쓰기 ①</span>
+              </div>
+              <div class="lesson-meta">12 / 14차시 · 계획하기 · 내용 생성하기 · 내용 조직하기</div>
+            </div>
+
+            <div class="goal-banner">
+              <div class="lesson-heading">
+                <span>6. 읽은 글의 짜임을 참고하여 나만의 이야기 계획 세우고 개요 짜기</span>
+                <span style="font-size:7.5pt; color:var(--u1-main); font-weight:700;">[6국03-01] [6국05-05]</span>
+              </div>
+              <div class="goal-text">
+                <span class="goal-badge">학습 목표</span>
+                <span>글을 쓸 목적과 독자를 고려하여 글감을 고르고, 이야기의 짜임(발단-전개-절정-결말)에 맞게 개요를 조직할 수 있다.</span>
+              </div>
+            </div>
+
+            <!-- 1단계: 계획하기 & 2단계: 내용 생성하기 -->
+            <div class="activity-card" style="background:#EEF9F3; border-color:#82E0AA;">
+              <div class="activity-header" style="border-bottom-color:#A9DFBF;">
+                <div class="activity-title">
+                  <span class="act-num u3">1단계 계획 · 2단계 생성</span>
+                  <span>앞선 읽기 시간에 메모한 ‘쓰기 공책 글감’을 살펴보고 이야기 계획을 세워 봅시다.</span>
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:48% 52%; gap:6px; font-size:7.6pt;">
+                <div style="background:#fff; padding:5px 7px; border-radius:4px; border:0.6pt solid #82E0AA;">
+                  <strong>• 예상 독자:</strong> □ 우리 반 친구들 &nbsp; □ 가족 &nbsp; □ 나 자신<br>
+                  <strong>• 글 쓰는 목적:</strong> 갈등을 해결한 경험과 감동을 나누기 위해<br>
+                  <strong>• 나타낼 주제:</strong> ___________________________________
+                </div>
+                <div style="background:#fff; padding:5px 7px; border-radius:4px; border:0.6pt solid #82E0AA;">
+                  <strong>📓 앞에서 모은 나의 글감 살펴보기 (15쪽·24쪽 메모):</strong><br>
+                  • 중심 사건 글감: ________________________________<br>
+                  • 활용할 인물 표현: ______________________________
+                </div>
+              </div>
+            </div>
+
+            <!-- 글쓰기 생각 과정 시범 -->
+            <div class="wing-box guide" style="margin-bottom:6px;">
+              <div class="wing-box-title">
+                <span>💭 생각하며 쓰기 (내용 조직하기 시범)</span>
+                <span class="role-chip">글쓰기 방법 시범</span>
+              </div>
+              <div>
+                “어떤 순서로 이야기를 쓰면 독자가 흥미롭게 읽을까? 우리가 읽었던 <strong>『꼴뚜기』의 짜임(발단-전개-절정-결말)</strong>을 옆에 놓고 내 이야기의 기둥을 세워 보자. <strong>[발단]</strong>에는 갈등이 시작된 배경과 사건을, <strong>[절정]</strong>에는 인물이 내린 가장 중요한 선택을 배치하면 이야기의 짜임이 탄탄해질 거야!”
+              </div>
+            </div>
+
+            <!-- 3단계: 내용 조직하기 (읽은 글의 짜임 ↔ 내가 쓸 이야기의 개요 대조표) -->
+            <div style="font-size:8pt; font-weight:800; color:#17202A; margin-bottom:3px;">
+              📋 [3단계: 내용 조직하기] 왼쪽에 정리된 『꼴뚜기』의 짜임을 참고하여 오른쪽에 내가 쓸 이야기의 개요를 짜 봅시다.
+            </div>
+            <table class="std-table">
+              <thead>
+                <tr>
+                  <th style="width:34%; background:#EAEDED; color:#2C3E50; border-color:#BDC3C7;">📖 [참고 자료] 우리가 읽은 『꼴뚜기』의 짜임</th>
+                  <th style="width:66%; background:var(--u1-main); color:#FFFFFF; border-color:var(--u1-main);">✍️ [나의 개요표] 내가 쓸 이야기의 짜임 (개요 짜기)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="background:#F8F9F9; color:#34495E;">
+                    <strong>• 인물·배경 설정</strong><br>
+                    - 인물: 길이찬, 김소정, 선생님<br>
+                    - 배경: 5학년 3반 교실, 급식실
+                  </td>
+                  <td>
+                    <strong style="color:var(--u1-main);">• 이야기의 제목(가제): 「 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 」</strong><br>
+                    <span>- 등장인물: _________________ &nbsp; - 시간·장소 배경: ____________________</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="background:#F8F9F9; color:#34495E;">
+                    <strong>[발단] 갈등의 시작</strong><br>
+                    속담 발표 시간에 길이찬이 김소정을 지목하며 놀림이 시작됨.
+                  </td>
+                  <td>
+                    <strong style="color:var(--u1-main);">➔ [발단] 언제, 어디서, 어떤 일로 갈등이 시작되었나요?</strong>
+                    <span class="pencil-line">✏️ __________________________________________________________________</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="background:#F8F9F9; color:#34495E;">
+                    <strong>[전개] 갈등의 확대</strong><br>
+                    별명을 피하려고 친구에게 차례차례 꼴뚜기를 떠넘기며 침묵이 흐름.
+                  </td>
+                  <td>
+                    <strong style="color:var(--u1-main);">➔ [전개] 사건이 어떻게 커지고 인물의 마음이 힘들어졌나요?</strong>
+                    <span class="pencil-line">✏️ __________________________________________________________________</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="background:#F8F9F9; color:#34495E;">
+                    <strong>[절정] 결정적 선택</strong><br>
+                    국수 실습 날, 길이찬과 주호가 용기 내어 꼴뚜기를 먹음.
+                  </td>
+                  <td>
+                    <strong style="color:var(--mark-red);">➔ [절정] 가장 긴장되는 순간, 인물은 어떤 말이나 행동을 선택했나요?</strong>
+                    <span class="pencil-line">✏️ __________________________________________________________________</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="background:#F8F9F9; color:#34495E;">
+                    <strong>[결말] 문제 해결과 깨달음</strong><br>
+                    두려움에서 벗어나 다 함께 구수한 냄새를 맡으며 웃음.
+                  </td>
+                  <td>
+                    <strong style="color:var(--u1-main);">➔ [결말] 갈등이 어떻게 해결되었고, 무엇을 깨달았나요?</strong>
+                    <span class="pencil-line">✏️ __________________________________________________________________</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <footer class="page-footer">
+            <span>12차시 · 이야기 계획 세우고 개요 짜기</span>
+            <span class="folio-num">31</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================================
+         펼침면 5 (Page 9~10) — [형태 E: 과정중심 쓰기 ② 표현하기·고쳐쓰기 & 단원 마무리]
+         ========================================================================================== -->
+    <section class="spread-wrapper" id="sp-5">
+      <div class="spread-caption">
+        <span class="type-badge">형태 E · 9~10쪽</span>
+        <strong>[좌측] 과정중심 쓰기 ② '표현하기(초고 쓰기) & 점검하며 고쳐쓰기(2층 줄공책 + 교정 부호)' ↔ [우측] '짝 조언 나누기 & 단원 되돌아보기'</strong>
+      </div>
+
+      <div class="spread-book">
+        <!-- [9쪽: 표현하기 및 점검하며 고쳐쓰기 활동지] -->
+        <article class="page even-page">
+          <div>
+            <div class="top-bar">
+              <div class="unit-crumb">
+                <span>1단원 · 이야기</span>
+                <span class="stage-label">과정중심 쓰기 ②</span>
+              </div>
+              <div class="lesson-meta">13 / 14차시 · 표현하기(글쓰기) · 점검하며 고쳐쓰기</div>
+            </div>
+
+            <!-- 표현 도움말 상자 -->
+            <div style="background:var(--u1-bg); border:0.9pt solid var(--u1-line); border-radius:5px; padding:5px 9px; margin:6px 0; font-size:7.6pt;">
+              <div style="font-weight:800; color:var(--u1-main); margin-bottom:2px;">
+                💡 [도움말 상자] 인물의 마음을 직접 설명하기보다 ‘행동·표정·대화’로 실감 나게 표현해 보세요!
+              </div>
+              <div style="display:flex; justify-content:space-between; color:#2C3E50;">
+                <span>• <strong>긴장·두려움:</strong> 마른침을 삼키다 / 손바닥에 땀이 배다</span>
+                <span>• <strong>미안함·후회:</strong> 고개를 푹 숙이다 / 속이 뜨끔거리다</span>
+                <span>• <strong>이어 주는 말:</strong> 하필 그때 / 설상가상으로 / 마침내</span>
+              </div>
+            </div>
+
+            <!-- 4단계 표현하기 & 5단계 고쳐쓰기 통합 활동지 -->
+            <div class="draft-revision-grid">
+              <!-- 좌측 68%: 고쳐쓰기 여백이 있는 2층 줄공책 -->
+              <div class="notebook-pane">
+                <div style="background:#2C3E50; color:#fff; font-size:7.7pt; font-weight:700; padding:4px 8px; display:flex; justify-content:space-between;">
+                  <span>✍️ 이야기 글쓰기 및 고쳐쓰기 공책 (아랫줄: 초고 쓰기 / 윗줄: 색펜으로 고쳐쓰기)</span>
+                </div>
+
+                <!-- 발단 (교정 부호 첨삭 시범 포함) -->
+                <div class="nb-para-block">
+                  <div class="nb-para-tag">발단</div>
+                  <div>
+                    <div class="nb-double-line" style="background:#FFFDF9;">
+                      <div class="nb-upper-edit">
+                        <span style="margin-left:92px;">⋀ 손바닥에 식은땀이 배어났고 입술이 바짝 말랐다. (행동 묘사 넣기 시범)</span>
+                      </div>
+                      <div class="nb-lower-write">
+                        <span>체육 시간 피구 시합에서 내 실수로 공을 놓쳤다. 나는 <del style="color:#C0392B; text-decoration-thickness:1.4pt;">너무 긴장되고 미안했다.</del></span>
+                      </div>
+                    </div>
+                    <div class="nb-double-line"><div class="nb-upper-edit"></div><div class="nb-lower-write"></div></div>
+                  </div>
+                </div>
+
+                <!-- 전개 -->
+                <div class="nb-para-block">
+                  <div class="nb-para-tag">전개</div>
+                  <div>
+                    <div class="nb-double-line"><div class="nb-upper-edit"></div><div class="nb-lower-write"></div></div>
+                    <div class="nb-double-line"><div class="nb-upper-edit"></div><div class="nb-lower-write"></div></div>
+                    <div class="nb-double-line"><div class="nb-upper-edit"></div><div class="nb-lower-write"></div></div>
+                  </div>
+                </div>
+
+                <!-- 절정 -->
+                <div class="nb-para-block">
+                  <div class="nb-para-tag" style="color:var(--mark-red);">절정</div>
+                  <div>
+                    <div class="nb-double-line"><div class="nb-upper-edit"></div><div class="nb-lower-write"></div></div>
+                    <div class="nb-double-line"><div class="nb-upper-edit"></div><div class="nb-lower-write"></div></div>
+                    <div class="nb-double-line"><div class="nb-upper-edit"></div><div class="nb-lower-write"></div></div>
+                  </div>
+                </div>
+
+                <!-- 결말 -->
+                <div class="nb-para-block">
+                  <div class="nb-para-tag">결말</div>
+                  <div>
+                    <div class="nb-double-line"><div class="nb-upper-edit"></div><div class="nb-lower-write"></div></div>
+                    <div class="nb-double-line"><div class="nb-upper-edit"></div><div class="nb-lower-write"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 우측 32%: 점검하며 고쳐쓰기 3수준 기준표 -->
+              <div style="background:#FAFAFA; padding:6px; display:flex; flex-direction:column; gap:5px; font-size:7.4pt;">
+                <div class="wing-box guide" style="margin:0;">
+                  <div class="wing-box-title"><span>💭 고쳐쓰기 생각 과정</span></div>
+                  <div>“내가 쓴 글을 소리 내어 읽어 보니 ‘너무 미안했다’가 밋밋하네. 두 줄(<code>══</code>)을 그어 지우고, 윗줄에 <code>⋀</code> 기호로 행동 표현을 넣어야지!”</div>
+                </div>
+
+                <div style="background:#fff; border:0.7pt solid #BDC3C7; border-radius:4px; padding:4.5px 6px;">
+                  <div style="font-weight:800; color:#1B4F72; margin-bottom:2px;">☑️ ① 글 전체 수준 점검</div>
+                  <div>□ 주제에서 벗어난 내용은 없나요?</div>
+                  <div>□ 인물의 행동과 마음이 충분히 드러났나요?</div>
+                </div>
+
+                <div style="background:#fff; border:0.7pt solid #BDC3C7; border-radius:4px; padding:4.5px 6px;">
+                  <div style="font-weight:800; color:#196F3D; margin-bottom:2px;">☑️ ② 문단 수준 점검</div>
+                  <div>□ 이야기의 짜임에 맞게 문단을 나누었나요? (<code>¶</code>)</div>
+                  <div>□ 앞뒤 사건의 연결이 자연스러운가요?</div>
+                </div>
+
+                <div style="background:#fff; border:0.7pt solid #BDC3C7; border-radius:4px; padding:4.5px 6px;">
+                  <div style="font-weight:800; color:#922B21; margin-bottom:2px;">☑️ ③ 문장·낱말 수준 점검</div>
+                  <div>□ <strong>주어와 서술어의 호응</strong>([6국04-04])이 올바른가요?</div>
+                  <div>□ 맞춤법과 띄어쓰기(<code>∨</code>)가 정확한가요?</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 교정 부호 사용법 안내 -->
+            <div style="background:#FFF9F5; border:0.8pt solid var(--u1-line); border-radius:4px; padding:4.5px 9px; margin-top:5px; font-size:7.5pt; display:flex; justify-content:space-between;">
+              <strong style="color:var(--u1-main);">🖍️ 교정 부호 사용법:</strong>
+              <span>① 고치기: <code>══▶</code></span>
+              <span>② 글자 넣기: <code>⋀</code></span>
+              <span>③ 글자 빼기: <code>══</code></span>
+              <span>④ 띄어쓰기: <code>∨</code></span>
+              <span>⑤ 줄 바꾸기: <code>¶</code></span>
+              <span>⑥ 이어 붙이기: <code>⏝</code></span>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>1단원 · 인물의 마음을 읽다</span>
+            <span class="folio-num">32</span>
+          </footer>
+        </article>
+
+        <!-- [10쪽: 짝과 조언 주고받기 & 단원 마무리·되돌아보기] -->
+        <article class="page odd-page">
+          <div>
+            <div class="top-bar">
+              <div class="unit-crumb">
+                <span>1단원 · 이야기</span>
+                <span class="stage-label">단원 마무리</span>
+              </div>
+              <div class="lesson-meta">14 / 14차시 · 이야기 나누기 및 단원 되돌아보기</div>
+            </div>
+
+            <div class="goal-banner">
+              <div class="lesson-heading">
+                <span>7. 완성한 이야기를 친구들과 나누고 1단원 공부 되돌아보기</span>
+              </div>
+              <div class="goal-text">
+                <span class="goal-badge">학습 목표</span>
+                <span>친구의 글을 읽고 격려와 조언을 나눈 뒤, 단원 핵심 질문에 대한 나의 답과 성장을 정리할 수 있다.</span>
+              </div>
+            </div>
+
+            <!-- 활동 1: 짝과 바꾸어 읽고 조언하기 -->
+            <div class="activity-card">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 1</span>
+                  <span>짝과 글을 바꾸어 읽고, 잘된 점과 더 보완하면 좋을 점을 조언해 줍시다.</span>
+                </div>
+              </div>
+              <table class="std-table">
+                <tr>
+                  <th style="width:25%;">점검 기준</th>
+                  <th style="width:75%;">친구의 글을 읽고 남기는 조언 (글을 읽은 친구 이름: _______________)</th>
+                </tr>
+                <tr>
+                  <td style="font-weight:700; background:#FAFAFA;">🌟 인상 깊었던 표현</td>
+                  <td style="color:#7F8C8D;">✏️ 인물의 행동이나 마음이 가장 생생하게 느껴졌던 문장은: ________________________________</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:700; background:#FAFAFA;">💡 보완하면 좋을 점</td>
+                  <td style="color:#7F8C8D;">✏️ 사건의 흐름이나 문장 호응에서 고치면 더 좋아질 부분은: ______________________________</td>
+                </tr>
+              </table>
+            </div>
+
+            <!-- 활동 2: 단원 큰 물음에 답하기 -->
+            <div class="activity-card" style="background:var(--u1-bg); border-color:var(--u1-line);">
+              <div class="activity-header" style="border-bottom-color:var(--u1-line);">
+                <div class="activity-title">
+                  <span class="act-num">활동 2</span>
+                  <span>단원을 시작하며 만났던 ‘큰 물음’에 대해 이제 나만의 답을 써 봅시다.</span>
+                </div>
+              </div>
+              <div style="font-size:8pt; font-weight:800; color:var(--u1-main); margin-bottom:3px;">
+                🔑 큰 물음: “이야기 속 인물들은 왜 ‘꼴뚜기’라는 별명을 두려워하며 그런 선택을 했을까요?”
+              </div>
+              <div style="background:#fff; border:0.8pt solid var(--u1-line); border-radius:4px; padding:6px 8px;">
+                <span class="pencil-line">✏️ 단원을 공부한 뒤 나의 생각: __________________________________________________________________</span>
+                <span class="pencil-line">________________________________________________________________________________________________</span>
+              </div>
+            </div>
+
+            <!-- 활동 3: 단원 종합 자기 평가표 -->
+            <div class="activity-card" style="margin-bottom:0;">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">되돌아보기</span>
+                  <span>1단원에서 배운 읽기·쓰기 능력을 스스로 점검해 봅시다.</span>
+                </div>
+              </div>
+              <table class="std-table">
+                <tr>
+                  <th style="width:18%;">영역</th>
+                  <th style="width:58%;">점검 내용 (성취기준 도달 확인)</th>
+                  <th style="width:24%; text-align:center;">나의 성취도</th>
+                </tr>
+                <tr>
+                  <td style="font-weight:700; text-align:center;">사실적 읽기</td>
+                  <td>인물, 사건, 배경을 파악하고 이야기의 짜임에 따라 요약할 수 있다.</td>
+                  <td style="text-align:center;">□ 매우 잘함 &nbsp; □ 잘함 &nbsp; □ 노력</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:700; text-align:center;">추론적 읽기</td>
+                  <td>글의 단서와 배경지식을 연결하여 인물의 마음과 관용 표현의 뜻을 추론할 수 있다.</td>
+                  <td style="text-align:center;">□ 매우 잘함 &nbsp; □ 잘함 &nbsp; □ 노력</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:700; text-align:center;">평가적 읽기</td>
+                  <td>인물의 선택을 타당한 근거를 들어 평가하고 나의 삶과 비교할 수 있다.</td>
+                  <td style="text-align:center;">□ 매우 잘함 &nbsp; □ 잘함 &nbsp; □ 노력</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:700; text-align:center;">과정중심 쓰기</td>
+                  <td>개요를 조직하여 이야기를 쓰고, 문장 호응과 표현을 점검하며 고쳐 쓸 수 있다.</td>
+                  <td style="text-align:center;">□ 매우 잘함 &nbsp; □ 잘함 &nbsp; □ 노력</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>14차시 · 단원 마무리 및 되돌아보기</span>
+            <span class="folio-num">33</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================================
+         펼침면 6 (Page 11~12) — [형태 F: 문학 갈래별 특화 레이아웃 — 2단원 시(Poetry) vs 3단원 수필(Essay)]
+         ========================================================================================== -->
+    <section class="spread-wrapper" id="sp-6">
+      <div class="spread-caption">
+        <span class="type-badge">형태 F · 11~12쪽 (문학 갈래별 특화)</span>
+        <strong>[좌측] 2단원 시(Poetry) 전용 '중앙 시 감상 및 주석 연결형' 레이아웃 ↔ [우측] 3단원 수필(Essay) 전용 '경험과 생각(감상) 2단 대조형' 레이아웃</strong>
+      </div>
+
+      <div class="spread-book">
+        <!-- [11쪽: 2단원 시 전용 레이아웃] -->
+        <article class="page even-page">
+          <div>
+            <div class="top-bar u2">
+              <div class="unit-crumb">
+                <span>2단원 · 시</span>
+                <span class="stage-label">사실·추론적 읽기</span>
+              </div>
+              <div class="lesson-meta">2단원 3 / 12차시 · 비유적 표현과 시어의 의미 파악하기</div>
+            </div>
+
+            <div class="goal-banner u2">
+              <div class="lesson-heading">
+                <span>1. 비유적 표현과 시어의 함축적 의미를 생각하며 시 읽기</span>
+                <span style="font-size:7.5pt; color:var(--u2-main); font-weight:700;">[6국05-02] [6국02-02]</span>
+              </div>
+              <div class="goal-text">
+                <span class="goal-badge">학습 목표</span>
+                <span>시의 운율과 비유하는 표현(원관념·보조관념)을 찾고, 문맥을 고려하여 시어의 숨은 뜻을 추론할 수 있다.</span>
+              </div>
+            </div>
+
+            <!-- 중앙 시 감상 마당 + 좌우 주석 상자 -->
+            <div style="display:grid; grid-template-columns:28% 44% 28%; gap:6px; align-items:center; background:#FBF8FC; border:1pt solid var(--u2-line); border-radius:6px; padding:9px 7px; margin-bottom:7px;">
+              <!-- 좌측 주석: 운율과 반복 -->
+              <div style="display:flex; flex-direction:column; gap:5px;">
+                <div class="wing-box guide" style="background:var(--u2-bg); border-color:var(--u2-line); border-left-color:var(--u2-main); margin:0;">
+                  <div class="wing-box-title" style="color:var(--u2-main);"><span>🎵 운율 살피기 ①</span></div>
+                  <div>‘~보아야 ~다’가 나란히 반복되면서 차분하고 따뜻한 리듬감이 느껴져요. ──●</div>
+                </div>
+                <div class="wing-box question" style="margin:0;">
+                  <div class="wing-box-title"><span>🔍 말하는 이의 태도 ②</span></div>
+                  <div>대상을 스쳐 지나가지 않고 <strong>[자세히]</strong>, <strong>[오래]</strong> 바라보는 다정한 태도! ──●</div>
+                </div>
+              </div>
+
+              <!-- 중앙 시 본문 -->
+              <div style="background:#FFFFFF; border:1.3pt solid var(--u2-main); border-radius:7px; padding:10px 12px; text-align:center;">
+                <div style="font-size:10.5pt; font-weight:800; color:var(--u2-main);">풀꽃</div>
+                <div style="font-size:7.2pt; color:#7F8C8D; margin-bottom:6px;">나태주</div>
+                <div style="font-family:var(--font-serif); font-size:9.6pt; line-height:1.95; color:#111;">
+                  <span style="background:var(--u2-bg); padding:0 3px;">자세히 보아야</span> 예쁘다<br>
+                  <span style="background:var(--u2-bg); padding:0 3px;">오래 보아야</span> 사랑스럽다<br>
+                  <span class="mk-person">너</span>도 그렇다.
+                </div>
+                <hr style="margin:7px 0; border:none; border-top:0.6pt dashed #D5D8DC;">
+                <div style="font-size:9.5pt; font-weight:800; color:var(--u2-main); margin-bottom:2px;">새로운 길 <span style="font-size:7.2pt; font-weight:400; color:#7F8C8D;">(윤동주)</span></div>
+                <div style="font-family:var(--font-serif); font-size:8.8pt; line-height:1.8; color:#111;">
+                  내를 건너서 숲으로<br>
+                  고개를 넘어서 마을로<br>
+                  어제도 가고 오늘도 갈<br>
+                  나의 <span style="border:1.1pt solid var(--mark-red); background:var(--mark-red-bg); padding:0 3px; font-weight:700;">길</span> 새로운 길
+                </div>
+              </div>
+
+              <!-- 우측 주석: 비유와 함축적 의미 -->
+              <div style="display:flex; flex-direction:column; gap:5px;">
+                <div class="wing-box guide" style="background:var(--u2-bg); border-color:var(--u2-line); border-left-color:var(--u2-main); margin:0;">
+                  <div class="wing-box-title" style="color:var(--u2-main);"><span>💭 생각하며 읽기 ③</span></div>
+                  <div>●── 마지막 행의 <strong>‘너(원관념)’</strong>를 들판의 <strong>‘풀꽃(보조관념)’</strong>에 빗대어 소중한 가치를 일깨우고 있어!</div>
+                </div>
+                <div class="wing-box question" style="margin:0;">
+                  <div class="wing-box-title"><span>💡 시어의 의미 짐작 ④</span></div>
+                  <div>●── 「새로운 길」에서 ‘길’이 뜻하는 바는 무엇일까요?</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 활동 1: 비유하는 표현 분석표 (원관념 - 공통점 - 보조관념) -->
+            <div class="activity-card" style="border-color:var(--u2-line);">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num u2">활동 1</span>
+                  <span>「풀꽃」에서 비유하는 표현의 원관념과 보조관념을 찾고, 두 대상의 공통점을 정리해 봅시다.</span>
+                </div>
+              </div>
+              <div class="inference-row" style="grid-template-columns:1fr 24px 1.2fr 24px 1fr; margin-bottom:0;">
+                <div class="inf-card" style="border-top:2.5pt solid var(--mark-blue); text-align:center;">
+                  <strong style="color:var(--mark-blue);">표현하려는 대상 (원관념)</strong>
+                  <div style="margin-top:3px; font-weight:700;">‘너’ (내 곁의 친구·나 자신)</div>
+                </div>
+                <div class="inf-symbol" style="color:var(--u2-main);">⟷</div>
+                <div class="inf-card" style="border-top:2.5pt solid var(--u2-main); background:var(--u2-bg);">
+                  <strong style="color:var(--u2-main); display:block; text-align:center;">두 대상의 공통점</strong>
+                  <span class="pencil-line">✏️ 처음엔 평범해 보이지만 관심을</span>
+                  <span class="pencil-line">기울여 오래 보면 ________________</span>
+                </div>
+                <div class="inf-symbol" style="color:var(--u2-main);">⟷</div>
+                <div class="inf-card" style="border-top:2.5pt solid var(--mark-red); text-align:center;">
+                  <strong style="color:var(--mark-red);">빗댄 대상 (보조관념)</strong>
+                  <div style="margin-top:3px; font-weight:700;">들판의 ‘풀꽃’</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 활동 2: 사전적 의미 vs 시 속 함축적 의미 -->
+            <div class="activity-card" style="border-color:var(--u2-line); margin-bottom:0;">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num u2">활동 2</span>
+                  <span>시어의 사전적 의미와 시 속에서 새롭게 만들어진 함축적 의미를 비교해 봅시다. ([6국04-03])</span>
+                </div>
+              </div>
+              <table class="std-table">
+                <tr>
+                  <th style="width:20%; background:var(--u2-bg); color:var(--u2-main); border-color:var(--u2-line);">시어</th>
+                  <th style="width:38%; background:var(--u2-bg); color:var(--u2-main); border-color:var(--u2-line);">사전적 의미 (원래의 기본 뜻)</th>
+                  <th style="width:42%; background:var(--u2-bg); color:var(--u2-main); border-color:var(--u2-line);">시 속 함축적 의미 (문맥을 고려해 추론한 뜻)</th>
+                </tr>
+                <tr>
+                  <td style="font-weight:700; text-align:center;">「새로운 길」의<br>‘길’</td>
+                  <td>사람이나 차가 지나다니도록 땅 위에 낸 일정한 공간.</td>
+                  <td style="color:#7F8C8D;">✏️ 어려움을 이겨 내며 앞으로 살아가야 할 나의 ________________과 희망찬 다짐</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>2단원 · 말의 그림을 그리다 (시)</span>
+            <span class="folio-num">48</span>
+          </footer>
+        </article>
+
+        <!-- [12쪽: 3단원 수필 전용 레이아웃 (경험과 생각·감상 2단 대조형)] -->
+        <article class="page odd-page">
+          <div>
+            <div class="top-bar u3">
+              <div class="unit-crumb">
+                <span>3단원 · 수필</span>
+                <span class="stage-label">사실·추론적 읽기</span>
+              </div>
+              <div class="lesson-meta">3단원 2 / 12차시 · 글쓴이의 경험과 생각 구분하며 읽기</div>
+            </div>
+
+            <div class="goal-banner u3">
+              <div class="lesson-heading">
+                <span>2. 글쓴이가 겪은 일(경험)과 마음속 생각(감상)을 구분하며 수필 읽기</span>
+                <span style="font-size:7.5pt; color:var(--u3-main); font-weight:700;">[6국02-01] [6국03-03]</span>
+              </div>
+              <div class="goal-text">
+                <span class="goal-badge">학습 목표</span>
+                <span>수필에서 글쓴이가 직접 겪은 사실(경험)과 그 일을 통해 느낀 생각(감상·성찰)을 구분하여 요약할 수 있다.</span>
+              </div>
+            </div>
+
+            <div class="marking-guide-bar u3">
+              <div style="font-weight:800;">✏️ 표시하며 읽기 약속</div>
+              <div style="display:flex; gap:14px; font-weight:600;">
+                <span><span class="mk-line-blue">파란 밑줄</span> 글쓴이가 겪은 일 (경험·사실)</span>
+                <span><span class="mk-line-red">빨간 밑줄</span> 글쓴이의 생각과 느낌 (감상·깨달음)</span>
+              </div>
+            </div>
+
+            <!-- 수필 본문 + 날개 단 -->
+            <table class="wing-reading-table" style="margin-bottom:6px;">
+              <thead>
+                <tr>
+                  <th style="color:var(--u3-main); border-bottom-color:var(--u3-main);">📖 본문 읽기 — 『인연』 (피천득 글, 재구성)</th>
+                  <th class="wing-head" style="border-bottom-color:var(--u3-main);">💡 생각하며 읽기</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="text-col">
+                    <p><span class="p-num" style="color:var(--u3-main);">➊</span><span class="mk-line-blue">열일곱 살 되던 봄, 나는 도쿄의 어느 집에서 해맑은 소녀 아사코를 처음 만났다.</span> 아사코는 하얀 손수건을 흔들며 내게 인사했고, 우리는 남매처럼 정겹게 이야기를 나누었다.</p>
+                    <p><span class="p-num" style="color:var(--u3-main);">➋</span><span class="mk-line-blue">세월이 흘러 세 번째로 만났을 때, 우리는 말없이 절을 하고 헤어졌다.</span> <span class="q-num" style="background:var(--u3-main);">①</span><span class="mk-line-red">그리워하는데도 한 번 만나고는 못 만나게 되기도 하고, 일생을 못 잊으면서도 아니 만나고 살기도 한다.</span> 아사코와 나는 세 번 만났다. 세 번째는 아니 만났어야 좋았을 것이다.</p>
+                  </td>
+                  <td class="wing-col">
+                    <div class="wing-box guide" style="background:var(--u3-bg); border-color:var(--u3-line); border-left-color:var(--u3-main);">
+                      <div class="wing-box-title" style="color:var(--u3-main);"><span>💭 생각하며 읽기 ①</span></div>
+                      <div>수필은 <strong>[겪은 일(파란 밑줄)]</strong> 뒤에 그 일을 돌아보며 얻은 <strong>[삶의 깨달음(빨간 밑줄)]</strong>이 이어질 때 깊은 여운을 주는구나!</div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- 활동 1: 수필 특화 [경험(사실) ➔ 생각(감상)] 2단 대조 구조도 -->
+            <div class="activity-card" style="border-color:var(--u3-line);">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num u3">활동 1</span>
+                  <span>글쓴이가 겪은 일(경험)과 그에 따른 생각(감상)을 짝지어 정리하고 한 문장으로 요약해 봅시다.</span>
+                </div>
+              </div>
+              <table class="std-table">
+                <tr>
+                  <th style="width:46%; background:var(--mark-blue-bg); color:var(--mark-blue); border-color:#AED6F1;">🔵 글쓴이가 겪은 일 (외적 경험·사실)</th>
+                  <th style="width:8%; text-align:center; background:#FAFAFA; color:#2C3E50; border-color:#BDC3C7;">연결</th>
+                  <th style="width:46%; background:var(--mark-red-bg); color:var(--mark-red); border-color:#F5B7B1;">🔴 글쓴이의 생각과 느낌 (내적 감상·성찰)</th>
+                </tr>
+                <tr>
+                  <td>어린 시절 도쿄에서 아사코를 만나 정겹게 지냈으나 세월이 흐른 뒤 세 번째 만남에서 쓸쓸히 헤어짐.</td>
+                  <td style="text-align:center; font-weight:800; color:var(--u3-main);">➔</td>
+                  <td>아름다운 기억으로 남도록 세 번째는 만나지 않았어야 좋았을 것이라고 아쉬워하며 인연의 소중함을 성찰함.</td>
+                </tr>
+                <tr>
+                  <td colspan="3" style="background:#FAFAFA;">
+                    <strong>• 한 문장 요약:</strong> 글쓴이는 <strong style="color:var(--mark-blue);">[경험]</strong> ___________________________을(를) 돌아보며, <strong style="color:var(--mark-red);">[생각]</strong> ______________________________________을(를) 깨달았다.
+                  </td>
+                </tr>
+              </table>
+            </div>
+
+            <!-- 활동 2: 나의 경험과 연결하기 -->
+            <div class="activity-card" style="border-color:var(--u3-line); margin-bottom:0;">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num u3">활동 2</span>
+                  <span>글쓴이의 생각에 얼마나 공감하는지 말하고, 내 삶에서 오래 기억에 남는 만남이나 경험을 떠올려 봅시다.</span>
+                </div>
+              </div>
+              <span class="pencil-line">✏️ 내가 오래 기억하는 경험과 그때의 깨달음: ________________________________________________________</span>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>3단원 · 나의 경험, 나의 이야기 (수필)</span>
+            <span class="folio-num">62</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================================
+         펼침면 7 (Page 13~14) — [형태 G: 비문학 갈래별 특화 — 4단원 설명문 vs 5단원 논설문]
+         ========================================================================================== -->
+    <section class="spread-wrapper" id="sp-7">
+      <div class="spread-caption">
+        <span class="type-badge">형태 G · 13~14쪽 (비문학 갈래별 특화)</span>
+        <strong>[좌측] 4단원 설명문 전용 '문단 구조·중심문장 분석 & 비교·대조 구조도' ↔ [우측] 5단원 논설문 전용 '서론-본론-결론 3단 분석 & 자료 타당성 평가표'</strong>
+      </div>
+
+      <div class="spread-book">
+        <!-- [13쪽: 4단원 설명문 전용 레이아웃] -->
+        <article class="page even-page">
+          <div>
+            <div class="top-bar u4">
+              <div class="unit-crumb">
+                <span>4단원 · 설명문</span>
+                <span class="stage-label">사실·평가적 읽기</span>
+              </div>
+              <div class="lesson-meta">4단원 4 / 16차시 · 글의 구조를 고려하여 요약하고 적절성 판단하기</div>
+            </div>
+
+            <div class="goal-banner u4">
+              <div class="lesson-heading">
+                <span>1. 중심 문장과 뒷받침 문장을 구분하고 글의 구조에 맞게 요약하기</span>
+                <span style="font-size:7.5pt; color:var(--u4-main); font-weight:700;">[6국02-01] [6국02-03]</span>
+              </div>
+              <div class="goal-text">
+                <span class="goal-badge">학습 목표</span>
+                <span>문단의 중심 문장과 구조를 나타내는 말을 찾아 구조도로 요약하고, 설명 표현의 적절성을 판단할 수 있다.</span>
+              </div>
+            </div>
+
+            <!-- 3영역 비문학 지문 분석 표 (좌측: 문단 짜임 | 중앙: 본문 | 우측: 읽기 방법) -->
+            <table class="std-table" style="margin-bottom:6px;">
+              <thead>
+                <tr>
+                  <th style="width:18%; background:var(--u4-bg); color:var(--u4-main); border-color:var(--u4-line);">📌 문단 짜임</th>
+                  <th style="width:54%; background:var(--u4-bg); color:var(--u4-main); border-color:var(--u4-line);">📖 본문 — 「인공지능과 인간의 학습 방법」</th>
+                  <th style="width:28%; background:var(--u4-bg); color:var(--u4-main); border-color:var(--u4-line);">💭 생각하며 읽기</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="background:#F8FBFE; font-weight:700;">
+                    <span style="color:var(--u4-main);">[➊문단]</span><br>
+                    • 중심 문장<br>
+                    • 비교·대조
+                  </td>
+                  <td style="font-family:var(--font-serif); font-size:9pt; line-height:1.58;">
+                    <span class="p-num" style="color:var(--u4-main);">➊</span><span class="mk-highlight">인공지능과 인간의 학습 방법에는 공통점과 차이점이 있다.</span> 둘 다 경험이나 데이터에서 규칙을 찾아 문제를 해결한다는 점은 같다. <span class="mk-person">반면에</span> 인공지능은 수만 장의 고양이 사진 데이터를 입력해야 구별할 수 있지만, 인간은 몇 번만 보고도 직관적으로 특징을 파악한다.
+                  </td>
+                  <td style="font-size:7.4pt; background:#FFFDF9;">
+                    <strong style="color:var(--u4-main);">[구조 파악 시범]</strong><br>
+                    첫 문장이 문단 전체를 대표하는 <strong>[중심 문장]</strong>이야! ‘반면에’라는 말을 보니 <strong>[비교와 대조]</strong> 구조로 설명하고 있네.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="background:#F8FBFE; font-weight:700;">
+                    <span style="color:var(--u4-main);">[➋문단]</span><br>
+                    • 표현 점검
+                  </td>
+                  <td style="font-family:var(--font-serif); font-size:9pt; line-height:1.58;">
+                    <span class="p-num" style="color:var(--u4-main);">➋</span>또한 에너지 효율에서도 차이가 난다. 인간의 뇌는 전구 하나 정도의 적은 에너지를 쓰지만, 초대형 인공지능 컴퓨터는 엄청난 전기를 소모한다. <span class="q-num" style="background:var(--u4-main);">①</span><span class="mk-line-red">따라서 인공지능은 환경을 파괴하는 나쁘고 쓸모없는 기술임이 틀림없다.</span>
+                  </td>
+                  <td style="font-size:7.4pt; background:var(--mark-red-bg);">
+                    <strong style="color:var(--mark-red);">[표현의 적절성 점검]</strong><br>
+                    <span class="q-num" style="background:var(--u4-main);">①</span>번 문장은 객관적 정보를 전달하는 설명문에 어울리는 표현일까요?
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- 활동 1: 비교와 대조 구조도 -->
+            <div class="activity-card" style="border-color:var(--u4-line);">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num u4">활동 1</span>
+                  <span>‘비교와 대조’ 구조도를 활용하여 윗글의 핵심 내용을 요약해 봅시다.</span>
+                </div>
+              </div>
+              <table class="std-table" style="text-align:center;">
+                <tr>
+                  <th style="width:34%; background:var(--u4-bg); color:var(--u4-main); text-align:center;">인공지능의 학습 (차이점)</th>
+                  <th style="width:32%; background:#EAFAF1; color:#196F3D; text-align:center;">공통점 (비교)</th>
+                  <th style="width:34%; background:var(--u4-bg); color:var(--u4-main); text-align:center;">인간의 학습 (차이점)</th>
+                </tr>
+                <tr>
+                  <td>• 수만 장의 방대한 데이터가 필요함<br>• 전력 소모량이 매우 큼</td>
+                  <td style="background:#F9FEFB; font-weight:700;">데이터나 경험에서<br>[ ____________ ]을 찾아<br>문제를 해결함</td>
+                  <td>• 몇 번만 보고도 직관적으로 파악함<br>• 적은 에너지를 효율적으로 씀</td>
+                </tr>
+              </table>
+            </div>
+
+            <!-- 활동 2: 설명의 공정성과 표현의 적절성 평가 -->
+            <div class="activity-card" style="border-color:var(--u4-line); margin-bottom:0;">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num u4">활동 2</span>
+                  <span>본문 <span class="q-num" style="background:var(--u4-main);">①</span>번 문장이 설명문으로 적절하지 않은 까닭을 쓰고, 객관적인 표현으로 고쳐 써 봅시다. ([6국02-03])</span>
+                </div>
+              </div>
+              <div style="font-size:7.6pt; line-height:1.55;">
+                • <strong>문제점:</strong> 글쓴이의 주관적인 감정과 무조건 단정하는 표현이 섞여 있어 설명의 공정성이 떨어진다.<br>
+                • <strong>객관적인 문장으로 고쳐 쓰기:</strong> ✏️ ____________________________________________________________________
+              </div>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>4단원 · 세상을 설명하는 힘 (설명문)</span>
+            <span class="folio-num">78</span>
+          </footer>
+        </article>
+
+        <!-- [14쪽: 5단원 논설문 전용 레이아웃] -->
+        <article class="page odd-page">
+          <div>
+            <div class="top-bar u5">
+              <div class="unit-crumb">
+                <span>5단원 · 논설문</span>
+                <span class="stage-label">사실·평가적 읽기</span>
+              </div>
+              <div class="lesson-meta">5단원 10 / 16차시 · 주장의 타당성과 근거 자료의 적절성 평가하기</div>
+            </div>
+
+            <div class="goal-banner u5">
+              <div class="lesson-heading">
+                <span>2. 서론-본론-결론의 짜임을 파악하고 근거 자료의 적절성 평가하기</span>
+                <span style="font-size:7.5pt; color:var(--u5-main); font-weight:700;">[6국02-03] [6국06-02]</span>
+              </div>
+              <div class="goal-text">
+                <span class="goal-badge">학습 목표</span>
+                <span>논설문에서 글쓴이의 주장과 근거를 찾고, 근거를 뒷받침하는 자료가 타당하고 신뢰할 만한지 평가할 수 있다.</span>
+              </div>
+            </div>
+
+            <!-- 3영역 논설문 분석 표 -->
+            <table class="std-table" style="margin-bottom:6px;">
+              <thead>
+                <tr>
+                  <th style="width:18%; background:var(--u5-bg); color:var(--u5-main); border-color:var(--u5-line);">📌 논설문 짜임</th>
+                  <th style="width:54%; background:var(--u5-bg); color:var(--u5-main); border-color:var(--u5-line);">📖 본문 — 「스마트폰 자율 조절 교육이 필요하다」</th>
+                  <th style="width:28%; background:var(--u5-bg); color:var(--u5-main); border-color:var(--u5-line);">⚖️ 타당성 점검하며 읽기</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="background:#FFF9F8; font-weight:700;">
+                    <span style="color:var(--u5-main);">[서론 · ➊문단]</span><br>
+                    • 문제 상황<br>
+                    • 글쓴이의 주장
+                  </td>
+                  <td style="font-family:var(--font-serif); font-size:8.9pt; line-height:1.55;">
+                    <span class="p-num" style="color:var(--u5-main);">➊</span>최근 스마트폰 사용 시간 문제로 갈등이 깊어지고 있다. 무조건 사용을 금지하기보다, <span class="mk-double">초등학생 스스로 스마트폰 사용 시간을 조절하는 자율 교육을 실시해야 한다.</span>
+                  </td>
+                  <td style="font-size:7.4pt;">
+                    <strong style="color:var(--u5-main);">[주장 찾기]</strong><br>
+                    ‘~해야 한다’는 표현이 쓰인 마지막 문장이 이 글의 <strong>[중심 주장]</strong>입니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="background:#FAFAFA; font-weight:700;">
+                    <span style="color:#1F618D;">[본론 1 · ➋문단]</span><br>
+                    • 근거 1<br>
+                    • 근거 자료 ㉠
+                  </td>
+                  <td style="font-family:var(--font-serif); font-size:8.9pt; line-height:1.55;">
+                    <span class="p-num" style="color:var(--u5-main);">➋</span><span class="mk-line-blue">첫째, 스스로 계획을 세울 때 자기 조절 능력이 길러진다.</span> <span class="q-num" style="background:var(--u5-main);">자료 ㉠</span>한국청소년정책연구원의 2025년 전국 초등학생 5,000명 조사에 따르면, 스스로 규칙을 정한 집단의 약속 실천율이 78%로 강제 제한 집단(41%)보다 두 배 가까이 높았다.
+                  </td>
+                  <td style="font-size:7.4pt;">
+                    <strong style="color:#196F3D;">[자료 ㉠ 점검]</strong><br>
+                    공식 연구 기관의 출처와 조사 대상(5,000명)이 명확하여 믿을 수 있습니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="background:#FAFAFA; font-weight:700;">
+                    <span style="color:#1F618D;">[본론 2 · ➌문단]</span><br>
+                    • 근거 2<br>
+                    • 근거 자료 ㉡
+                  </td>
+                  <td style="font-family:var(--font-serif); font-size:8.9pt; line-height:1.55;">
+                    <span class="p-num" style="color:var(--u5-main);">➌</span><span class="mk-line-blue">둘째, 스마트폰으로 유익한 학습 정보를 얻을 수 있다.</span> <span class="q-num" style="background:var(--u5-main);">자료 ㉡</span>어제 우리 반 친한 친구 3명에게 물어본 결과, 3명 모두 스마트폰 게임이 아주 재미있다고 답했다.
+                  </td>
+                  <td style="font-size:7.4pt; background:var(--mark-red-bg);">
+                    <strong style="color:var(--mark-red);">[자료 ㉡ 문제점 발견]</strong><br>
+                    ‘학습 정보’ 근거와 ‘게임 재미’ 자료가 서로 관련이 있나요?
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- 활동 1: 근거 자료의 적절성 평가표 -->
+            <div class="activity-card" style="border-color:var(--u5-line); margin-bottom:0;">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num u5">활동 1</span>
+                  <span>근거 자료의 평가 기준(관련성 · 신뢰성 · 정확성 및 대표성)에 따라 [자료 ㉠]과 [자료 ㉡]을 평가해 봅시다.</span>
+                </div>
+              </div>
+              <table class="std-table" style="text-align:center;">
+                <tr>
+                  <th style="width:17%; background:var(--u5-bg); color:var(--u5-main); text-align:center;">평가 대상</th>
+                  <th style="width:23%; background:var(--u5-bg); color:var(--u5-main); text-align:center;">① 관련성<br><span style="font-weight:400; font-size:6.8pt;">(근거와 알맞게 연결되나?)</span></th>
+                  <th style="width:22%; background:var(--u5-bg); color:var(--u5-main); text-align:center;">② 신뢰성<br><span style="font-weight:400; font-size:6.8pt;">(출처가 믿을 만한가?)</span></th>
+                  <th style="width:22%; background:var(--u5-bg); color:var(--u5-main); text-align:center;">③ 대표성·충분성<br><span style="font-weight:400; font-size:6.8pt;">(조사 대상이 충분한가?)</span></th>
+                  <th style="width:16%; background:var(--u5-bg); color:var(--u5-main); text-align:center;">종합 판단</th>
+                </tr>
+                <tr>
+                  <td style="font-weight:700;">[자료 ㉠]<br>연구원 통계</td>
+                  <td>○ 알맞음<br>(자율 실천율 증명)</td>
+                  <td>○ 높음<br>(공신력 있는 연구원)</td>
+                  <td>○ 충분함<br>(전국 초등생 5,000명)</td>
+                  <td style="font-weight:800; color:#196F3D;">적절함</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:700;">[자료 ㉡]<br>친구 3명 응답</td>
+                  <td style="color:#B03A2E; font-weight:700;">✕ 어긋남<br>(학습 정보 ≠ 게임 재미)</td>
+                  <td style="color:#C85A17;">△ 부족함<br>(개인적인 질문)</td>
+                  <td style="color:#B03A2E; font-weight:700;">✕ 부족함<br>(친한 친구 3명뿐)</td>
+                  <td style="font-weight:800; color:#B03A2E;">부적절함<br>(교체 필요)</td>
+                </tr>
+              </table>
+              <div style="margin-top:4px; font-size:7.6pt;">
+                <strong>• 대안 자료 제안하기:</strong> 부적절한 <strong>[자료 ㉡]</strong> 대신 ‘근거 2(유익한 학습 정보 활용)’를 뒷받침하려면 어떤 자료를 넣어야 할까요?<br>
+                <span class="pencil-line">✏️ ___________________________________________________________________________________________</span>
+              </div>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>5단원 · 내 주장에 힘을 싣다 (논설문)</span>
+            <span class="folio-num">95</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================================
+         펼침면 8 (Page 15~16) — [★형태 H: 초기 시안 복원 ① — 14차시 스텝퍼·방사형 그물 도입 & 계단식 이야기 산 파이프라인]
+         ========================================================================================== -->
+    <section class="spread-wrapper" id="sp-8">
+      <div class="spread-caption">
+        <span class="type-badge" style="background:#F39C12; color:#fff;">★형태 H · 15~16쪽 (초기 샘플 시안 복원 ①)</span>
+        <strong>[좌측] 14차시 스텝퍼 로드맵 & 방사형 거미줄 생각 그물 도입면 ↔ [우측] 갈등 고조도 막대가 있는 '계단식 이야기 산' & 수직 화살표(▼) 활동 사슬</strong>
+      </div>
+
+      <div class="spread-book">
+        <!-- [15쪽: 초기 시안 복원 — 스텝퍼 로드맵 & 거미줄 생각 그물 단원 도입] -->
+        <article class="page even-page">
+          <div>
+            <div class="top-bar">
+              <div class="unit-crumb">
+                <span>1단원 · 이야기</span>
+                <span class="stage-label">단원 열기 (시각 인포그래픽형)</span>
+              </div>
+              <div class="lesson-meta">1 / 14차시 · 단원 길잡이 및 경험 깨우기</div>
+            </div>
+
+            <!-- 다크 배너 큰 물음 -->
+            <div style="background:linear-gradient(135deg, #1C2833 0%, #2E4053 100%); color:#fff; border-radius:6px; padding:8px 11px; margin:6px 0; border-left:4pt solid var(--u1-sub);">
+              <div style="font-size:7.3pt; color:#F8C471; font-weight:800; margin-bottom:2px;">💭 단원을 관통하는 큰 물음 (핵심 질문)</div>
+              <div style="font-size:10pt; font-weight:800; line-height:1.35;">“이야기 속 인물들은 왜 그런 말과 행동을 선택했을까요? 그 선택은 관계와 교실을 어떻게 바꾸었을까요?”</div>
+            </div>
+
+            <!-- 3대 읽기 렌즈 카드 -->
+            <div style="font-size:7.8pt; font-weight:800; color:var(--u1-main); margin-bottom:3px;">🧭 이 단원에서 기를 3가지 문해력 시선</div>
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:5px; margin-bottom:6px;">
+              <div style="background:#FFFDF9; border:0.85pt solid var(--u1-line); border-top:2.5pt solid var(--mark-blue); border-radius:5px; padding:5px 6px; font-size:7.3pt;">
+                <strong style="color:var(--mark-blue);">① 사실적 읽기 (구조)</strong>
+                <div style="margin-top:2px; color:#2C3E50;">시간·공간 배경과 사건의 원인과 결과를 찾아 <strong>이야기 산(발단-전개-절정-결말)</strong>으로 요약해요.</div>
+              </div>
+              <div style="background:#FFFDF9; border:0.85pt solid var(--u1-line); border-top:2.5pt solid var(--u1-main); border-radius:5px; padding:5px 6px; font-size:7.3pt;">
+                <strong style="color:var(--u1-main);">② 추론적 읽기 (마음)</strong>
+                <div style="margin-top:2px; color:#2C3E50;">인물의 행동·표정 단서에 나의 경험을 더하여 <strong>생략된 속마음과 관용 표현의 뜻</strong>을 짐작해요.</div>
+              </div>
+              <div style="background:#FFFDF9; border:0.85pt solid var(--u1-line); border-top:2.5pt solid var(--mark-green); border-radius:5px; padding:5px 6px; font-size:7.3pt;">
+                <strong style="color:var(--mark-green);">③ 평가적 읽기 (판단)</strong>
+                <div style="margin-top:2px; color:#2C3E50;">갈등 상황에서 인물이 내린 선택을 <strong>공감과 책임의 두 저울</strong>로 판단하고 대안을 세워요.</div>
+              </div>
+            </div>
+
+            <!-- 14차시 가로형 스텝퍼 로드맵 -->
+            <div style="font-size:7.8pt; font-weight:800; color:var(--u1-main); margin-bottom:3px;">🗺️ 한눈에 보는 1단원 14차시 징검다리 학습 흐름</div>
+            <div class="stepper-track">
+              <div class="stepper-node active">
+                <strong>1차시</strong><br>단원 열기<br><span style="font-size:6pt;">★ 오늘 수업</span>
+              </div>
+              <div class="stepper-node">
+                <strong style="color:var(--mark-blue);">2~5차시</strong><br>사실적 읽기<br><span style="font-size:6pt; color:#7F8C8D;">사건·이야기 산</span>
+              </div>
+              <div class="stepper-node">
+                <strong style="color:var(--u1-main);">6~8차시</strong><br>추론적 읽기<br><span style="font-size:6pt; color:#7F8C8D;">속마음·관용어</span>
+              </div>
+              <div class="stepper-node">
+                <strong style="color:var(--mark-green);">9~10차시</strong><br>평가적 읽기<br><span style="font-size:6pt; color:#7F8C8D;">선택 판단·토의</span>
+              </div>
+              <div class="stepper-node">
+                <strong style="color:#2C3E50;">11차시</strong><br>스스로 읽기<br><span style="font-size:6pt; color:#7F8C8D;">혼자 읽고 정리</span>
+              </div>
+              <div class="stepper-node">
+                <strong style="color:#8E44AD;">12~13차시</strong><br>과정중심 쓰기<br><span style="font-size:6pt; color:#7F8C8D;">개요·초고·퇴고</span>
+              </div>
+              <div class="stepper-node">
+                <strong style="color:#C0392B;">14차시</strong><br>단원 마무리<br><span style="font-size:6pt; color:#7F8C8D;">이야기 나눔터</span>
+              </div>
+            </div>
+
+            <!-- 방사형 거미줄 생각 그물 (SVG 연결선 포함) -->
+            <div class="activity-card" style="margin-bottom:5px;">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">배경지식 깨우기</span>
+                  <span>‘별명’이나 ‘사소한 장난’ 때문에 마음이 불편했던 경험을 거미줄 생각 그물에 적어 봅시다.</span>
+                </div>
+              </div>
+              <div style="position:relative; height:128px; background:#FFFDF9; border:0.8pt dashed var(--u1-line); border-radius:6px; padding:6px;">
+                <svg style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;">
+                  <line x1="50%" y1="50%" x2="20%" y2="23%" stroke="#E67E22" stroke-width="1.3" stroke-dasharray="3,3" />
+                  <line x1="50%" y1="50%" x2="80%" y2="23%" stroke="#E67E22" stroke-width="1.3" stroke-dasharray="3,3" />
+                  <line x1="50%" y1="50%" x2="20%" y2="78%" stroke="#E67E22" stroke-width="1.3" stroke-dasharray="3,3" />
+                  <line x1="50%" y1="50%" x2="80%" y2="78%" stroke="#E67E22" stroke-width="1.3" stroke-dasharray="3,3" />
+                </svg>
+                <!-- 중앙 핵심 원 -->
+                <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); background:var(--u1-main); color:#fff; font-size:7.6pt; font-weight:800; padding:7px 12px; border-radius:20px; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,0.18); z-index:2;">
+                  🕸️ 별명·장난으로<br>생긴 갈등 경험
+                </div>
+                <!-- 4방사형 노드 -->
+                <div style="position:absolute; top:6px; left:6px; width:36%; background:#fff; border:0.8pt solid #5DADE2; border-radius:5px; padding:4px 6px; font-size:7pt;">
+                  <strong style="color:#1F618D;">① 언제·어디서 있었던 일인가요?</strong>
+                  <div style="color:#7F8C8D; margin-top:2px;">✏️ ___________________________</div>
+                </div>
+                <div style="position:absolute; top:6px; right:6px; width:36%; background:#fff; border:0.8pt solid #5DADE2; border-radius:5px; padding:4px 6px; font-size:7pt;">
+                  <strong style="color:#1F618D;">② 친구들의 말과 행동은?</strong>
+                  <div style="color:#7F8C8D; margin-top:2px;">✏️ ___________________________</div>
+                </div>
+                <div style="position:absolute; bottom:6px; left:6px; width:36%; background:#fff; border:0.8pt solid #EC7063; border-radius:5px; padding:4px 6px; font-size:7pt;">
+                  <strong style="color:#C0392B;">③ 그때 나의 속마음은 어땠나요?</strong>
+                  <div style="color:#7F8C8D; margin-top:2px;">✏️ ___________________________</div>
+                </div>
+                <div style="position:absolute; bottom:6px; right:6px; width:36%; background:#fff; border:0.8pt solid #58D68D; border-radius:5px; padding:4px 6px; font-size:7pt;">
+                  <strong style="color:#1E8449;">④ 어떻게 해결되었나요?</strong>
+                  <div style="color:#7F8C8D; margin-top:2px;">✏️ ___________________________</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="reflection-bar">
+              <strong>☑️ 단원 출발 점검</strong>
+              <span>□ 큰 물음을 확인했나요? &nbsp; □ 나의 경험을 떠올렸나요? &nbsp; □ 연필과 색볼펜을 준비했나요?</span>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>1단원 · 인물의 마음을 읽다</span>
+            <span class="folio-num">12</span>
+          </footer>
+        </article>
+
+        <!-- [16쪽: 초기 시안 복원 — 계단식 이야기 산(고조도 그래프) & 수직 화살표 활동 사슬] -->
+        <article class="page odd-page">
+          <div>
+            <div class="top-bar">
+              <div class="unit-crumb">
+                <span>1단원 · 이야기</span>
+                <span class="stage-label">읽은 내용 갈무리 (계단식 이야기 산)</span>
+              </div>
+              <div class="lesson-meta">3 / 14차시 · 사건의 흐름을 계단식 이야기 산으로 구조화하기</div>
+            </div>
+
+            <!-- 활동 1: 본문 단서 추출 -->
+            <div class="activity-card" style="margin-top:6px;">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 1</span>
+                  <span>앞쪽 본문에서 표시한 사건의 원인과 결과를 먼저 정리해 봅시다.</span>
+                </div>
+              </div>
+              <table class="std-table">
+                <tr>
+                  <th style="width:22%;">중심 사건</th>
+                  <th style="width:39%;">원인 (왜 그런 행동을 했나요?)</th>
+                  <th style="width:39%;">결과 (어떤 일이 일어났나요?)</th>
+                </tr>
+                <tr>
+                  <td style="font-weight:700;">급식실 꼴뚜기 소동</td>
+                  <td>김소정이 ‘꼴뚜기’ 별명으로 놀림받을까 봐 두려워서</td>
+                  <td style="color:#7F8C8D;">✏️ 식판을 잡아 빼다가 ________________________</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:700;">선생님의 꼴뚜기 시식</td>
+                  <td style="color:#7F8C8D;">✏️ 반 아이들이 꼴뚜기를 피하는 모습을 보고 _____</td>
+                  <td>선생님이 다섯 번째 꼴뚜기가 되고 길이찬은 탈출함</td>
+                </tr>
+              </table>
+            </div>
+
+            <div class="pipeline-connector">
+              <span>▼</span>
+              <span class="arrow-pill">활동 1에서 찾은 사건들을 갈등의 높이에 맞춰 아래 ‘계단식 이야기 산’에 배치해 보세요!</span>
+              <span>▼</span>
+            </div>
+
+            <!-- 활동 2: 계단식 이야기 산 (고조도 막대그래프 포함) -->
+            <div class="activity-card">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 2</span>
+                  <span>갈등이 고조되는 높이를 살피며 『꼴뚜기』의 계단식 이야기 산을 완성해 봅시다.</span>
+                </div>
+              </div>
+              <div class="stair-mountain">
+                <!-- 발단 -->
+                <div class="stair-col s1">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-weight:800; color:#1F618D;">
+                      <span>① 발단</span><span>25%</span>
+                    </div>
+                    <div class="tension-meter"><div class="tension-fill" style="width:25%; background:#5DADE2;"></div></div>
+                    <div style="margin-top:2px; color:#2C3E50;">속담 발표 시간에 길이찬이 소정이를 지목해 ‘꼴뚜기’ 놀림이 시작됨.</div>
+                  </div>
+                  <div style="font-size:6.5pt; color:#7F8C8D;">[갈등의 씨앗]</div>
+                </div>
+
+                <!-- 전개 -->
+                <div class="stair-col s2">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-weight:800; color:#D35400;">
+                      <span>② 전개</span><span>60% ↗</span>
+                    </div>
+                    <div class="tension-meter"><div class="tension-fill" style="width:60%; background:#F5B041;"></div></div>
+                    <div style="margin-top:2px; color:#7F8C8D;">✏️ 별명을 피하려고 친구에게 차례로 떠넘기며 ____________________</div>
+                  </div>
+                  <div style="font-size:6.5pt; color:#D35400;">[갈등의 확대]</div>
+                </div>
+
+                <!-- 절정 -->
+                <div class="stair-col s3">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-weight:800; color:var(--mark-red);">
+                      <span>🏔️ ③ 절정</span><span>100% 최고조!</span>
+                    </div>
+                    <div class="tension-meter"><div class="tension-fill" style="width:100%; background:var(--mark-red);"></div></div>
+                    <div style="margin-top:2px; color:#7F8C8D;">✏️ 급식 시간에 선생님이 꼴뚜기를 집어 들자, 길이찬은 ____________<br>________________</div>
+                  </div>
+                  <div style="font-size:6.5pt; color:var(--mark-red); font-weight:700;">[결정적 전환점]</div>
+                </div>
+
+                <!-- 결말 -->
+                <div class="stair-col s4">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-weight:800; color:#1E8449;">
+                      <span>④ 결말</span><span>35% ↘</span>
+                    </div>
+                    <div class="tension-meter"><div class="tension-fill" style="width:35%; background:#27AE60;"></div></div>
+                    <div style="margin-top:2px; color:#7F8C8D;">✏️ 별명은 벗어났지만 선생님께 ______ 마음을 느낌.</div>
+                  </div>
+                  <div style="font-size:6.5pt; color:#1E8449;">[해결과 여운]</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pipeline-connector">
+              <span>▼</span>
+              <span class="arrow-pill">활동 2의 이야기 산에서 가장 중요한 줄기만 뽑아 한 문장으로 요약해 보세요!</span>
+              <span>▼</span>
+            </div>
+
+            <!-- 활동 3: 문장 골격 요약 & 새 제목 붙이기 -->
+            <div class="activity-card">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 3</span>
+                  <span>문장의 핵심 골격(누가 + 왜 + 어떻게 했는지)을 맞추어 요약하고 새로운 제목을 붙여 봅시다.</span>
+                </div>
+              </div>
+              <div style="font-size:7.6pt; line-height:1.55;">
+                • <strong>한 문장 요약:</strong> <strong style="color:var(--mark-blue);">[누가: 길이찬과 반 아이들은]</strong> + <strong style="color:var(--mark-green);">[왜: _______________________ 때문에]</strong> + <strong style="color:var(--mark-red);">[어떻게: ___________________________ 했다.]</strong><br>
+                • <strong>내가 붙인 새 제목:</strong> 「 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 」 <span style="color:#7F8C8D;">(까닭: __________________________________________)</span>
+              </div>
+            </div>
+
+            <div class="writing-note-dock">
+              <div class="writing-note-head">
+                <span>🌱 쓰기 공책 글감 씨앗 카드 ① (12차시 이야기 쓰기 재료)</span>
+              </div>
+              <div>✏️ 내가 쓸 이야기의 <strong>[절정(가장 긴장되는 순간)]</strong>에 넣을 사건 씨앗: __________________________________________</div>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>3차시 · 계단식 이야기 산으로 사건 요약하기</span>
+            <span class="folio-num">15</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================================
+         펼침면 9 (Page 17~18) — [★형태 I: 초기 시안 복원 ② — 양팔 저울 판결·짝 말풍선 & 시 오감 심상 팔레트·씨앗 조립]
+         ========================================================================================== -->
+    <section class="spread-wrapper" id="sp-9">
+      <div class="spread-caption">
+        <span class="type-badge" style="background:#F39C12; color:#fff;">★형태 I · 17~18쪽 (초기 샘플 시안 복원 ②)</span>
+        <strong>[좌측] 추론·평가 통합 '핵심 장면 돋보기 + 양팔 저울 판결문 + 말풍선 토의' ↔ [우측] 2단원 시 '오감 심상 팔레트' & 쓰기 '글감 씨앗 3장 소환 조립 데크'</strong>
+      </div>
+
+      <div class="spread-book">
+        <!-- [17쪽: 초기 시안 복원 — 돋보기 추론 + 양팔 저울 판결 + 짝 말풍선 토의 통합형] -->
+        <article class="page even-page">
+          <div>
+            <div class="top-bar">
+              <div class="unit-crumb">
+                <span>1단원 · 이야기</span>
+                <span class="stage-label">추론·평가 통합 심화</span>
+              </div>
+              <div class="lesson-meta">6~9차시 통합형 · 인물의 속마음 추론 및 양팔 저울 가치 판단</div>
+            </div>
+
+            <!-- 상단: 핵심 장면 돋보기 -->
+            <div style="display:grid; grid-template-columns:62% 38%; border:1pt solid var(--u1-main); border-radius:5px; overflow:hidden; margin:6px 0;">
+              <div style="background:#FFFDF9; padding:6px 8px; font-family:var(--font-serif); font-size:9pt; line-height:1.58; border-right:0.8pt dashed var(--u1-line);">
+                <div style="font-family:var(--font-sans); font-size:7.3pt; font-weight:800; color:var(--u1-main); margin-bottom:2px;">🔎 핵심 장면 돋보기 (본문 발췌)</div>
+                <p><span class="p-num">➊</span>미술 시간에 길이찬은 바다 그림을 망쳐 울상인 반장 오선재를 도와주려고 도화지 구석에 귀여운 ‘새끼 오징어’를 그려 주었다.</p>
+                <p><span class="p-num">➋</span>그런데 아이들이 “꼴뚜기다!”라고 수군거리자, <span class="q-num">①</span><span class="mk-line-red">오선재는 얼굴이 새빨개진 채 “그 꼴뚜기, 길이찬이 그린 건데요!”라고 소리쳤다.</span> <span class="q-num">②</span><span class="mk-highlight">길이찬은 뒤통수를 망치로 얻어맞은 듯 멍해졌다.</span></p>
+              </div>
+              <div style="background:var(--u1-bg); padding:6px 7px; font-size:7.4pt; line-height:1.35;">
+                <div style="font-weight:800; color:var(--u1-main); margin-bottom:2px;">💭 생각하며 읽기 (3단계 시범)</div>
+                <div class="think-row"><span class="think-tag">[질문]</span><span>왜 ‘뒤통수를 망치로 맞은 듯 멍해졌다(<span class="q-num">②</span>)’고 표현했을까?</span></div>
+                <div class="think-row"><span class="think-tag">[연결]</span><span>도와주려고 한 행동인데 친구가 나를 팔아넘겼을 때의 내 경험을 떠올려 보자.</span></div>
+                <div class="think-row"><span class="think-tag">[정리]</span><span>믿었던 친구에게 배신당해 <strong>큰 충격과 억울함</strong>을 느꼈다는 뜻이구나!</span></div>
+              </div>
+            </div>
+
+            <!-- 중단 1: 3단 추론 수식 -->
+            <div class="activity-card">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 1 (추론)</span>
+                  <span>글 속 단서와 나의 경험을 더하여 <span class="q-num">①</span>번 장면에서 오선재가 느꼈을 속마음을 짐작해 봅시다.</span>
+                </div>
+              </div>
+              <div class="inference-row" style="margin-bottom:0;">
+                <div class="inf-card c1">
+                  <strong style="color:var(--mark-blue);">🔍 글 속 단서</strong>
+                  <div>아이들이 꼴뚜기라고 수군거리자 얼굴이 새빨개지며 소리침.</div>
+                </div>
+                <div class="inf-symbol">➕</div>
+                <div class="inf-card c2">
+                  <strong style="color:var(--mark-green);">🧠 나의 경험</strong>
+                  <div>따돌림에서 겨우 벗어났는데 다시 놀림받을 위기에 처함.</div>
+                </div>
+                <div class="inf-symbol">＝</div>
+                <div class="inf-card c3">
+                  <strong style="color:var(--u1-main);">💡 오선재의 속마음</strong>
+                  <span class="pencil-line">✏️ 다시 꼴뚜기가 될까 봐 ______</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 중단 2: 양팔 저울 판단 & 나의 판결문 -->
+            <div class="activity-card">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 2 (평가)</span>
+                  <span>오선재의 선택을 ‘양팔 저울’에 올려 비교한 뒤, 나의 최종 판결문과 대안을 써 봅시다.</span>
+                </div>
+              </div>
+              <div class="balance-scale-grid">
+                <div class="scale-pan pro">
+                  <strong style="color:#1B4F72;">🟦 [공감 저울] 이해할 수 있는 까닭</strong>
+                  <div style="margin-top:2px;">일주일 내내 반 아이들에게 따돌림을 당한 두려움이 너무 커서 순간적으로 피하고 싶었을 것이다.</div>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:center; font-size:13pt;">⚖️</div>
+                <div class="scale-pan con">
+                  <strong style="color:#922B21;">🟥 [책임 저울] 잘못되었다고 보는 까닭</strong>
+                  <div style="margin-top:2px;">선의로 도와준 친구에게 책임을 떠넘겨 또 다른 피해자를 만들었기 때문이다.</div>
+                </div>
+              </div>
+              <div style="margin-top:5px; background:#FFFDF9; border:0.8pt solid var(--u1-line); border-radius:4px; padding:4.5px 7px; font-size:7.5pt;">
+                <strong>👩‍⚖️ 나의 판결과 대안:</strong> 나는 <strong>[ □ 공감 / □ 책임 ]</strong> 쪽 저울이 더 무겁다고 판단한다. 만약 내가 오선재였다면 “<span style="color:#7F8C8D;">✏️ __________________________________________________</span>”라고 말하며 친구와 함께 맞섰을 것이다.
+              </div>
+            </div>
+
+            <!-- 하단: 짝 토의 말풍선 대화 틀 -->
+            <div class="activity-card" style="margin-bottom:0; background:#F8F9F9;">
+              <div style="font-size:7.6pt; font-weight:800; color:#2C3E50; margin-bottom:3px;">💬 활동 3 (토의) — 말풍선 문장 틀을 활용하여 짝과 서로의 판결을 비교해 봅시다.</div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:7.3pt;">
+                <div style="background:#EBF5FB; border:0.8pt solid #85C1E9; border-radius:8px 8px 8px 0; padding:5px 7px;">
+                  <strong style="color:#1B4F72;">🗣️ 나의 발언 말풍선:</strong><br>
+                  “나는 [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ] 단서를 근거로 선재의 행동이 [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]하다고 생각했어. 네 생각은 어떠니?”
+                </div>
+                <div style="background:#EAFAF1; border:0.8pt solid #82E0AA; border-radius:8px 8px 0 8px; padding:5px 7px;">
+                  <strong style="color:#196F3D;">👂 친구의 의견을 듣고 느낀 점:</strong><br>
+                  “친구 [ &nbsp;&nbsp;&nbsp;&nbsp; ]의 말을 들어 보니 [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]라는 점도 중요하다는 것을 새롭게 알게 되었어.”
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>1단원 · 인물의 마음을 읽다</span>
+            <span class="folio-num">26</span>
+          </footer>
+        </article>
+
+        <!-- [18쪽: 초기 시안 복원 — 상단: 2단원 시 오감 심상 팔레트 / 하단: 쓰기 글감 씨앗 3장 소환 조립 데크] -->
+        <article class="page odd-page">
+          <div>
+            <!-- [모듈 1: 2단원 시 오감 심상 팔레트 & 시화 스케치] -->
+            <div class="top-bar u2">
+              <div class="unit-crumb">
+                <span>모듈형 컴포넌트 ① · 2단원 시</span>
+                <span class="stage-label">오감 심상 팔레트 & 시화 창작</span>
+              </div>
+              <div class="lesson-meta">감각적 표현(심상) 분류 및 시각화</div>
+            </div>
+
+            <div class="activity-card" style="border-color:var(--u2-line); margin-top:5px; margin-bottom:8px;">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num u2">시 감상 모듈</span>
+                  <span>시에서 느껴지는 감각적 표현(심상)을 ‘오감 심상 팔레트’에 분류하고, 떠오르는 장면을 그려 봅시다.</span>
+                </div>
+              </div>
+              <div class="senses-grid" style="margin-bottom:6px;">
+                <div class="sense-card">
+                  <div style="font-size:10pt;">👁️</div>
+                  <strong style="color:var(--u2-main);">시각적 심상</strong>
+                  <div style="font-size:6.5pt; color:#7F8C8D;">(모양·빛깔·움직임)</div>
+                  <div style="margin-top:3px; font-weight:700; color:#2C3E50;">• 보랏빛 제비꽃<br>• 내를 건너 숲으로</div>
+                </div>
+                <div class="sense-card">
+                  <div style="font-size:10pt;">👂</div>
+                  <strong style="color:var(--u2-main);">청각적 심상</strong>
+                  <div style="font-size:6.5pt; color:#7F8C8D;">(소리·울림)</div>
+                  <div style="margin-top:3px; color:#7F8C8D;">✏️ 사각사각<br>_______________</div>
+                </div>
+                <div class="sense-card">
+                  <div style="font-size:10pt;">👃</div>
+                  <strong style="color:var(--u2-main);">후각적 심상</strong>
+                  <div style="font-size:6.5pt; color:#7F8C8D;">(향기·냄새)</div>
+                  <div style="margin-top:3px; font-weight:700; color:#2C3E50;">• 구수한 꼴뚜기 냄새</div>
+                </div>
+                <div class="sense-card">
+                  <div style="font-size:10pt;">👅</div>
+                  <strong style="color:var(--u2-main);">미각적 심상</strong>
+                  <div style="font-size:6.5pt; color:#7F8C8D;">(맛의 느낌)</div>
+                  <div style="margin-top:3px; color:#7F8C8D;">✏️ 달큰하고 고소한 맛</div>
+                </div>
+                <div class="sense-card">
+                  <div style="font-size:10pt;">✋</div>
+                  <strong style="color:var(--u2-main);">촉각적 심상</strong>
+                  <div style="font-size:6.5pt; color:#7F8C8D;">(차갑고 따뜻함)</div>
+                  <div style="margin-top:3px; color:#7F8C8D;">✏️ 봄바람의 따스함</div>
+                </div>
+              </div>
+
+              <!-- 시화 스케치 캔버스 + 한 줄 시 쓰기 -->
+              <div style="display:grid; grid-template-columns:42% 58%; gap:6px; align-items:stretch;">
+                <div style="border:0.9pt dashed var(--u2-line); border-radius:5px; background:#FBF8FC; padding:5px; text-align:center; font-size:7.2pt; color:var(--u2-main); display:flex; flex-direction:column; justify-content:center; min-height:58px;">
+                  <strong>🖼️ [시화(詩畫) 스케치 칸]</strong>
+                  <span style="color:#7F8C8D; font-size:6.8pt; margin-top:2px;">시를 읽으며 머릿속에 떠오른 장면을 간단히 그려 보세요.</span>
+                </div>
+                <div style="border:0.8pt solid var(--u2-line); border-radius:5px; padding:5px 7px; font-size:7.4pt;">
+                  <strong style="color:var(--u2-main);">✍️ 감각적 표현을 살려 나만의 2행 시 짓기</strong>
+                  <span class="pencil-line">✏️ 1행(보조관념 빗대기): ____________________________________</span>
+                  <span class="pencil-line">✏️ 2행(마음 표현하기): ______________________________________</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- [모듈 2: 앞선 읽기 차시에서 모은 '글감 씨앗 카드 3장' 소환 조립 데크] -->
+            <div class="top-bar u3">
+              <div class="unit-crumb">
+                <span>모듈형 컴포넌트 ② · 읽기-쓰기 통합</span>
+                <span class="stage-label">모아 둔 글감 씨앗 3장 소환 조립 데크</span>
+              </div>
+              <div class="lesson-meta">읽기 차시 메모 ➔ 쓰기 개요 직결</div>
+            </div>
+
+            <div class="activity-card" style="border-color:var(--u3-line); margin-top:5px; margin-bottom:0;">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num u3">씨앗 조립하기</span>
+                  <span>사실·추론·평가 읽기 시간마다 하단에 모아 둔 ‘글감 씨앗 3장’을 꺼내어 내 글의 뼈대로 조립해 봅시다.</span>
+                </div>
+              </div>
+              <div class="seed-recall-grid" style="margin-bottom:6px;">
+                <div class="seed-ticket">
+                  <strong style="color:#1E8449;">🌱 씨앗 1 [사실 읽기 15쪽]</strong>
+                  <div style="font-weight:700; margin:2px 0; color:#2C3E50;">중심 사건·배경 글감</div>
+                  <div style="color:#7F8C8D;">✏️ _________________________<br>____________________________</div>
+                </div>
+                <div class="seed-ticket">
+                  <strong style="color:#1E8449;">🌱 씨앗 2 [추론 읽기 24쪽]</strong>
+                  <div style="font-weight:700; margin:2px 0; color:#2C3E50;">인물 행동·관용 표현</div>
+                  <div style="color:#7F8C8D;">✏️ _________________________<br>____________________________</div>
+                </div>
+                <div class="seed-ticket">
+                  <strong style="color:#1E8449;">🌱 씨앗 3 [평가 읽기 27쪽]</strong>
+                  <div style="font-weight:700; margin:2px 0; color:#2C3E50;">갈등 해결 방법·주제</div>
+                  <div style="color:#7F8C8D;">✏️ _________________________<br>____________________________</div>
+                </div>
+              </div>
+              <div style="background:var(--u3-bg); border:0.8pt solid var(--u3-line); border-radius:5px; padding:5.5px 8px; font-size:7.5pt;">
+                <strong style="color:var(--u3-main);">🔗 씨앗 3장을 합쳐 완성한 나의 글쓰기 설계 한 문장:</strong><br>
+                “나는 <strong style="color:#1F618D;">[씨앗 1 사건]</strong> ______________________을(를) 소재로 삼아, <strong style="color:#C85A17;">[씨앗 2 표현]</strong> ______________________을(를) 활용해 인물의 마음을 생생하게 보여 주고, <strong style="color:#1E8449;">[씨앗 3 주제]</strong> ______________________을(를) 전하는 글을 쓰겠다.”
+              </div>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>모듈 카탈로그 · 오감 심상 팔레트 & 글감 씨앗 조립 데크</span>
+            <span class="folio-num">51</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================================
+         펼침면 10 (Page 19~20) — [✚형태 J: 신규 조합 ① — 상하 분할 2단 다단 데크형 vs 문단별 미니 정리함 매립형]
+         ========================================================================================== -->
+    <section class="spread-wrapper" id="sp-10">
+      <div class="spread-caption">
+        <span class="type-badge" style="background:#27AE60; color:#fff;">✚형태 J · 19~20쪽 (신규 조합 ①)</span>
+        <strong>[좌측] '상하 분할 데크형(상단 2단 다단 지문 + 하단 도미노 인과 사슬 1쪽 완결)' ↔ [우측] '문단별 미니 정리함 매립형 + 다의어·관용어 뜻 갈래 나무'</strong>
+      </div>
+
+      <div class="spread-book">
+        <!-- [19쪽: 상하 분할 데크형 (Split-Deck: 상단 2단 다단 지문 / 하단 활동)] -->
+        <article class="page even-page">
+          <div>
+            <div class="top-bar">
+              <div class="unit-crumb">
+                <span>1단원 · 이야기</span>
+                <span class="stage-label">상하 분할 1쪽 완결형</span>
+              </div>
+              <div class="lesson-meta">조합 J-1 · 상단 2단 지문 + 하단 도미노 인과 사슬</div>
+            </div>
+
+            <div class="goal-banner">
+              <div class="lesson-heading">
+                <span>[조합 J-1] 페이지를 넘기지 않고 한 쪽 안에서 본문 읽기와 구조 정리를 완결하는 형태</span>
+              </div>
+              <div class="goal-text">
+                <span class="goal-badge">학습 목표</span>
+                <span>상단의 2단 본문을 읽으며 사건의 흐름에 표시하고, 바로 아래의 ‘도미노 인과 사슬’에 원인과 결과를 정리할 수 있다.</span>
+              </div>
+            </div>
+
+            <!-- 상단 데크: 신문·잡지식 2단 다단 본문 + 하단 낱말 풀이 바 -->
+            <div class="newspaper-2col" style="margin-bottom:4px;">
+              <p><span class="p-num">➊</span>속담 발표 시간이 끝난 뒤, <span class="mk-person">길이찬</span>의 한마디 때문에 <span class="mk-person">김소정</span>은 ‘첫 번째 꼴뚜기’가 되었다. 아이들은 복도에서 소정이가 지나가기만 해도 코를 쥐며 도망쳤다.</p>
+              <p><span class="p-num">➋</span>이틀 뒤 <span class="mk-bg">운동장 체육 시간</span>이었다. 피구 공을 피하던 소정이가 넘어지면서 짝꿍 <span class="mk-person">박준호</span>의 체육복 바지를 붙잡았다. 아이들은 기다렸다는 듯이 “박준호한테 꼴뚜기 옮겼다!”라며 소리쳤다.</p>
+              <p><span class="p-num">➌</span>순식간에 두 번째 꼴뚜기가 된 준호는 억울해서 얼굴이 시뻘게졌다. 준호는 쉬는 시간마다 자기를 대신할 희생양을 찾으려고 교실 이곳저곳을 매처럼 살폈다.</p>
+              <p><span class="p-num">➍</span>결국 반장 <span class="mk-person">오선재</span>를 거쳐 별명을 처음 만들었던 길이찬에게까지 꼴뚜기 차례가 돌아왔다. <span class="mk-line-red">누구 하나 “그만하자!”라고 말하지 못한 채 교실에는 차가운 긴장감만 감돌았다.</span></p>
+            </div>
+            <div style="background:#F8F9F9; border:0.75pt solid #D5D8DC; border-radius:4px; padding:3.5px 8px; margin-bottom:6px; font-size:7.2pt; display:flex; justify-content:space-between;">
+              <span><strong>📕 낱말 풀이</strong></span>
+              <span>• <strong>희생양:</strong> 남의 잘못이나 위기를 대신 뒤집어쓰는 사람</span>
+              <span>• <strong>감돌다:</strong> 어떤 분위기나 기운이 공간에 퍼져 돌다</span>
+            </div>
+
+            <!-- 하단 데크: 가로 4단 도미노 인과 사슬 + 요약 -->
+            <div class="activity-card">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 1</span>
+                  <span>윗글에서 ‘꼴뚜기 별명’이 도미노처럼 번져 나간 원인과 결과를 순서대로 채워 봅시다.</span>
+                </div>
+              </div>
+              <div class="domino-chain">
+                <div class="domino-box">
+                  <strong style="color:var(--u1-main);">[도미노 1 · 시작]</strong>
+                  <div style="margin-top:2px;">길이찬이 속담 시간에 김소정을 지목함.</div>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--u1-main);">➔</div>
+                <div class="domino-box">
+                  <strong style="color:var(--u1-main);">[도미노 2 · 전개]</strong>
+                  <div style="margin-top:2px; color:#7F8C8D;">✏️ 체육 시간에 소정이가 넘어지며 ___________</div>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--u1-main);">➔</div>
+                <div class="domino-box">
+                  <strong style="color:var(--u1-main);">[도미노 3 · 확대]</strong>
+                  <div style="margin-top:2px; color:#7F8C8D;">✏️ 놀림받기 싫은 친구들이 서로 _____________</div>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--u1-main);">➔</div>
+                <div class="domino-box" style="background:#FFF9F8; border-top-color:var(--mark-red);">
+                  <strong style="color:var(--mark-red);">[도미노 4 · 결과]</strong>
+                  <div style="margin-top:2px;">결국 길이찬에게 돌아오고 교실에 긴장감이 감돎.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="activity-card" style="margin-bottom:0;">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 2</span>
+                  <span>도미노 사슬을 멈추려면 어느 순간에 누가 어떤 말을 했어야 할지 나의 생각을 써 봅시다.</span>
+                </div>
+              </div>
+              <span class="pencil-line">✏️ 내가 생각하는 멈춤 순간과 대사: ________________________________________________________________</span>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>조합 J-1 · 상하 분할 2단 다단 데크형 (1쪽 완결형)</span>
+            <span class="folio-num">19</span>
+          </footer>
+        </article>
+
+        <!-- [20쪽: 문단별 미니 정리함 매립형 + 다의어·관용어 어휘 뜻 갈래 나무] -->
+        <article class="page odd-page">
+          <div>
+            <div class="top-bar">
+              <div class="unit-crumb">
+                <span>1단원 · 이야기</span>
+                <span class="stage-label">문단별 미니 정리함 매립형</span>
+              </div>
+              <div class="lesson-meta">조합 J-2 · 문단 직후 미니 요약 + 어휘 뜻 갈래 나무</div>
+            </div>
+
+            <div class="goal-banner">
+              <div class="lesson-heading">
+                <span>[조합 J-2] 문단을 읽자마자 바로 아래 ‘미니 정리함’을 채우고 어휘를 확장하는 형태</span>
+              </div>
+              <div class="goal-text">
+                <span class="goal-badge">학습 목표</span>
+                <span>긴 글의 앞부분을 잊어버리지 않도록 문단마다 중심 내용을 즉시 정리하고, 문맥 속 다의어의 뜻을 구별할 수 있다.</span>
+              </div>
+            </div>
+
+            <!-- 구간 1 본문 + 바로 아래 매립된 미니 정리함 1 -->
+            <div class="inline-segment-box" style="margin-bottom:0; border-radius:5px 5px 0 0; border-bottom:none;">
+              <p><span class="p-num">➊</span>미술 시간에 반장 오선재는 바다 풍경화를 그리다가 파란 물감을 엎질러 도화지를 망치고 말았다. 선재의 눈가에 눈물이 그렁그렁 맺혔다. 옆자리에 앉은 길이찬은 선재를 위로해 주고 싶어서 도화지 한구석에 다리가 짧은 귀여운 ‘새끼 오징어’ 한 마리를 쓱싹 그려 넣었다.</p>
+            </div>
+            <div style="background:#EBF5FB; border:0.9pt solid #5DADE2; border-radius:0 0 5px 5px; padding:4.5px 9px; margin-bottom:6px; font-size:7.5pt; display:flex; justify-content:space-between; align-items:center;">
+              <strong style="color:#1B4F72;">📌 [➊문단 미니 정리함]</strong>
+              <span>• <strong>누가:</strong> 길이찬이 &nbsp; • <strong>왜:</strong> 그림을 망친 선재를 도와주려고 &nbsp; • <strong>한 일:</strong> ✏️ _______________________을(를) 그려 줌.</span>
+            </div>
+
+            <!-- 구간 2 본문 + 바로 아래 매립된 미니 정리함 2 -->
+            <div class="inline-segment-box" style="margin-bottom:0; border-radius:5px 5px 0 0; border-bottom:none;">
+              <p><span class="p-num">➋</span>그런데 쉬는 시간에 선재의 그림을 구경하던 아이들이 “어? 이거 새끼 오징어가 아니라 꼴뚜기잖아!”라며 손가락질을 했다. 순간 선재는 찬이의 호의를 모른 척한 채 “내가 안 그렸어! 길이찬이 내 도화지에 몰래 꼴뚜기를 그린 거야!”라고 소리쳤다. 찬이는 억울함에 <span class="mk-highlight">손을 떼고</span> 자리로 돌아와 입술만 깨물었다.</p>
+            </div>
+            <div style="background:#FEF5E7; border:0.9pt solid #F5B041; border-radius:0 0 5px 5px; padding:4.5px 9px; margin-bottom:7px; font-size:7.5pt; display:flex; justify-content:space-between; align-items:center;">
+              <strong style="color:#B9770E;">📌 [➋문단 미니 정리함]</strong>
+              <span>• <strong>갈등 사건:</strong> 아이들이 꼴뚜기라고 놀리자, 선재는 ✏️ ____________________________________라고 책임을 떠넘김.</span>
+            </div>
+
+            <!-- 어휘 특화 모듈: 다의어·관용어 뜻 갈래 나무 -->
+            <div class="activity-card" style="border-color:var(--u1-line); margin-bottom:0;">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">어휘 확장 나무</span>
+                  <span>본문에 쓰인 ‘손’처럼 여러 가지 뜻(다의어)과 관용 표현으로 뻗어 나가는 낱말 나무를 완성해 봅시다. ([6국04-03])</span>
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:28% 72%; gap:6px; align-items:center; font-size:7.5pt;">
+                <div style="background:var(--u1-bg); border:1.1pt solid var(--u1-main); border-radius:6px; padding:7px; text-align:center;">
+                  <div style="font-size:11pt;">🌳</div>
+                  <strong style="color:var(--u1-main); font-size:8.5pt;">중심 낱말: 「 손 」</strong>
+                  <div style="margin-top:3px; font-size:7.1pt; color:#2C3E50;"><strong>[기본 의미]</strong><br>사람의 팔목 끝에 달린 신체 부분</div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:4px;">
+                  <div style="background:#F8F9F9; border:0.75pt solid #BDC3C7; border-left:3pt solid var(--mark-blue); border-radius:4px; padding:4px 7px;">
+                    <strong>🌿 뜻 갈래 ① (일손·사람):</strong> “바쁜 농사철이라 <strong>손</strong>이 부족하다.”
+                  </div>
+                  <div style="background:#F8F9F9; border:0.75pt solid #BDC3C7; border-left:3pt solid var(--mark-green); border-radius:4px; padding:4px 7px;">
+                    <strong>🌿 관용 표현 ② (손을 떼다):</strong> “하던 일이나 관계를 중간에 그만두다.”
+                  </div>
+                  <div style="background:#FFFFFF; border:0.85pt solid var(--u1-main); border-left:3pt solid var(--u1-main); border-radius:4px; padding:4px 7px;">
+                    <strong>🌿 관용 표현 ③ (손을 잡다):</strong> ✏️ 뜻 짐작하기: ________________________________________<br>
+                    <span style="color:#7F8C8D;">✏️ 짧은 글짓기: 길이찬과 구주호는 두려움을 이겨 내기 위해 서로 <strong>손을 잡았다.</strong></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>조합 J-2 · 문단별 미니 정리함 매립형 & 어휘 뜻 갈래 나무</span>
+            <span class="folio-num">20</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================================
+         펼침면 11 (Page 21~22) — [✚형태 K: 신규 조합 ② — (가)-(나) 두 글 비교 읽기형 vs 도표·그래프·뉴스 결합 비문학형]
+         ========================================================================================== -->
+    <section class="spread-wrapper" id="sp-11">
+      <div class="spread-caption">
+        <span class="type-badge" style="background:#27AE60; color:#fff;">✚형태 K · 21~22쪽 (신규 조합 ②)</span>
+        <strong>[좌측] '(가) 이야기와 (나) 동시를 나란히 읽고 벤 다이어그램으로 비교하기' ↔ [우측] '본문 + 막대그래프·뉴스 기사 다중 매체 결합 읽기 & 신호등 검증표'</strong>
+      </div>
+
+      <div class="spread-book">
+        <!-- [21쪽: (가)-(나) 두 글 나란히 비교·통합 읽기형] -->
+        <article class="page even-page">
+          <div>
+            <div class="top-bar">
+              <div class="unit-crumb">
+                <span>1·2단원 통합</span>
+                <span class="stage-label">(가)-(나) 두 글 비교하며 읽기</span>
+              </div>
+              <div class="lesson-meta">조합 K-1 · 서로 다른 갈래의 두 글을 비교하며 주제 파악하기</div>
+            </div>
+
+            <div class="goal-banner">
+              <div class="lesson-heading">
+                <span>[조합 K-1] 같은 주제를 다룬 이야기(가)와 동시(나)를 나란히 읽고 공통점과 차이점 비교하기</span>
+              </div>
+              <div class="goal-text">
+                <span class="goal-badge">학습 목표</span>
+                <span>이야기와 시에서 대상을 표현하는 방식의 차이점을 찾고, 두 글이 공통으로 전하려는 주제를 통합하여 파악할 수 있다.</span>
+              </div>
+            </div>
+
+            <!-- 상단: (가) 이야기 ↔ (나) 동시 좌우 2열 병렬 배치 -->
+            <div style="display:grid; grid-template-columns:52% 48%; gap:6px; margin-bottom:6px;">
+              <!-- 글 (가) 이야기 -->
+              <div style="border:0.9pt solid var(--u1-line); border-top:3pt solid var(--u1-main); border-radius:5px; padding:6px 8px; background:#FFFDF9;">
+                <div style="font-size:7.6pt; font-weight:800; color:var(--u1-main); margin-bottom:3px; display:flex; justify-content:space-between;">
+                  <span>📖 글 (가) 이야기 — 『꼴뚜기』 중에서</span>
+                  <span class="role-chip">산문 (사건·행동)</span>
+                </div>
+                <div style="font-family:var(--font-serif); font-size:8.8pt; line-height:1.58; color:#111;">
+                  <p style="text-indent:6pt; margin-bottom:3px;">“야, 김소정 옆에 가지 마. 꼴뚜기 옮는다!” 아이들은 소정이가 복도를 지나갈 때마다 키득거리며 뒷걸음질을 쳤다.</p>
+                  <p style="text-indent:6pt;">소정이는 아무 말도 하지 못한 채 <span class="mk-line-red">고개를 푹 숙이고 사물함 모서리만 만지작거렸다.</span> 장난으로 던진 별명 하나가 소정이의 교실을 외로운 섬으로 만들고 있었다.</p>
+                </div>
+              </div>
+
+              <!-- 글 (나) 동시 -->
+              <div style="border:0.9pt solid var(--u2-line); border-top:3pt solid var(--u2-main); border-radius:5px; padding:6px 8px; background:#FBF8FC;">
+                <div style="font-size:7.6pt; font-weight:800; color:var(--u2-main); margin-bottom:3px; display:flex; justify-content:space-between;">
+                  <span>🎵 글 (나) 동시 — 「가시 말, 꽃 말」</span>
+                  <span class="role-chip">운문 (비유·운율)</span>
+                </div>
+                <div style="font-family:var(--font-serif); font-size:8.8pt; line-height:1.7; color:#111; text-align:center; padding:3px 0;">
+                  무심코 던진 <span class="mk-person">별명 하나</span>는<br>
+                  친구 가슴에 박히는 <span class="mk-line-red">작은 가시</span>.<br>
+                  “괜찮아, 같이 놀자” 건네는 말은<br>
+                  얼어붙은 교실에 피어나는 <span style="background:var(--u2-bg); font-weight:700; padding:0 3px;">따뜻한 봄꽃</span>.
+                </div>
+              </div>
+            </div>
+
+            <!-- 중단: 활동 1 — 두 글 비교 표 -->
+            <div class="activity-card">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 1</span>
+                  <span>글 (가)와 글 (나)의 갈래와 표현 방식을 비교해 봅시다.</span>
+                </div>
+              </div>
+              <table class="std-table">
+                <tr>
+                  <th style="width:20%;">비교 기준</th>
+                  <th style="width:40%;">글 (가) 『꼴뚜기』 (이야기)</th>
+                  <th style="width:40%; background:var(--u2-bg); color:var(--u2-main); border-color:var(--u2-line);">글 (나) 「가시 말, 꽃 말」 (동시)</th>
+                </tr>
+                <tr>
+                  <td style="font-weight:700; background:#FAFAFA;">표현 방법의 특징</td>
+                  <td>인물이 겪는 <strong>갈등 사건과 구체적인 행동·대화</strong>로 상황을 보여 줌.</td>
+                  <td>‘별명’을 <strong>‘작은 가시’에 빗대어(비유)</strong> 함축적이고 리듬감 있게 표현함.</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:700; background:#FAFAFA;">상처받은 표현</td>
+                  <td>고개를 푹 숙이고 사물함만 만지작거림</td>
+                  <td style="color:#7F8C8D;">✏️ 친구 가슴에 박히는 _____________________</td>
+                </tr>
+              </table>
+            </div>
+
+            <!-- 하단: 활동 2 — 시각적 벤 다이어그램 통합 정리 -->
+            <div class="activity-card" style="margin-bottom:0;">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 2</span>
+                  <span>두 글의 차이점과 가운데 겹치는 ‘공통 주제’를 벤 다이어그램에 정리해 봅시다.</span>
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:4px; align-items:stretch; font-size:7.3pt;">
+                <div style="background:#FFF5EB; border:0.9pt solid var(--u1-line); border-radius:16px 4px 4px 16px; padding:6px;">
+                  <strong style="color:var(--u1-main);">🟠 (가)만의 특징</strong>
+                  <div style="margin-top:2px;">교실 속 인물들의 사건 전개 과정이 자세히 드러남.</div>
+                </div>
+                <div style="background:#EAFAF1; border:1.2pt solid #27AE60; border-radius:8px; padding:6px; text-align:center;">
+                  <strong style="color:#196F3D;">🟢 (가)와 (나)의 공통 주제</strong>
+                  <span class="pencil-line">✏️ 장난으로 부르는 별명은 친구에게</span>
+                  <span class="pencil-line">________________을(를) 주므로 배려하자.</span>
+                </div>
+                <div style="background:#F6F0F9; border:0.9pt solid var(--u2-line); border-radius:4px 16px 16px 4px; padding:6px;">
+                  <strong style="color:var(--u2-main);">🟣 (나)만의 특징</strong>
+                  <div style="margin-top:2px;">짧은 시행과 비유(가시·봄꽃)로 깨달음을 인상 깊게 전달함.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>조합 K-1 · (가)-(나) 두 글 비교·통합 읽기형</span>
+            <span class="folio-num">21</span>
+          </footer>
+        </article>
+
+        <!-- [22쪽: 다중 매체 자료(막대그래프·뉴스 기사) 결합 비문학 읽기 & 신호등 검증표] -->
+        <article class="page odd-page">
+          <div>
+            <div class="top-bar u4">
+              <div class="unit-crumb">
+                <span>4·5단원 · 매체와 비문학</span>
+                <span class="stage-label">글과 시각 자료 함께 읽기</span>
+              </div>
+              <div class="lesson-meta">조합 K-2 · 도표·그래프·뉴스 자료의 적절성 신호등 검증</div>
+            </div>
+
+            <div class="goal-banner u4">
+              <div class="lesson-heading">
+                <span>[조합 K-2] 본문 지문과 시각 매체 자료(그래프·보도자료)를 함께 읽고 타당성 검증하기</span>
+              </div>
+              <div class="goal-text">
+                <span class="goal-badge">학습 목표</span>
+                <span>글에 제시된 통계 그래프와 인터뷰 자료가 글의 중심 내용과 알맞게 연결되는지 확인하고 신뢰성을 판단할 수 있다.</span>
+              </div>
+            </div>
+
+            <!-- 상단: 좌측 본문 지문 (54%) + 우측 시각 매체 자료 2종 (46%) -->
+            <div style="display:grid; grid-template-columns:54% 46%; gap:6px; margin-bottom:6px;">
+              <!-- 본문 -->
+              <div style="border:0.9pt solid var(--u4-line); border-radius:5px; padding:7px 8px; background:#FFFFFF; font-family:var(--font-serif); font-size:8.9pt; line-height:1.58;">
+                <div style="font-family:var(--font-sans); font-size:7.6pt; font-weight:800; color:var(--u4-main); margin-bottom:3px;">📖 본문 — 「교실 속 언어 습관과 친구 관계」</div>
+                <p style="text-indent:6pt; margin-bottom:4px;"><span class="p-num" style="color:var(--u4-main);">➊</span>초등학생 시기에 주고받는 말은 친구 관계에 큰 영향을 미친다. 특히 말하는 사람은 재미로 던진 별명이라도 듣는 친구에게는 깊은 상처가 될 수 있다. <span class="q-num" style="background:var(--u4-main);">자료 1</span>을 보면 별명 때문에 속상했던 학생의 비율을 한눈에 알 수 있다.</p>
+                <p style="text-indent:6pt;"><span class="p-num" style="color:var(--u4-main);">➋</span>따라서 교실에서는 상대방의 기분을 먼저 헤아리는 언어 예절을 실천해야 한다. <span class="q-num" style="background:var(--u4-main);">자료 2</span>는 고운 말 캠페인을 실천한 뒤 나타난 변화를 보여 준다.</p>
+              </div>
+
+              <!-- 우측 시각 자료 카드 (SVG 막대그래프 + 뉴스 카드) -->
+              <div style="display:flex; flex-direction:column; gap:5px;">
+                <!-- 자료 1: 막대그래프 -->
+                <div style="border:0.85pt solid var(--u4-line); border-radius:5px; padding:5px 7px; background:#F8FBFE; font-size:7pt;">
+                  <div style="font-weight:800; color:var(--u4-main); margin-bottom:3px;">📊 [자료 1] 별명·놀림 말을 들었을 때의 기분 (전국 초등생 1,200명, 청소년연구소 2025)</div>
+                  <div style="display:flex; flex-direction:column; gap:2.5px;">
+                    <div style="display:grid; grid-template-columns:62px 1fr 28px; align-items:center; gap:4px;">
+                      <span>속상·화남</span>
+                      <div style="background:#EAEDED; height:7px; border-radius:3px;"><div style="width:74%; height:100%; background:#C0392B; border-radius:3px;"></div></div>
+                      <strong style="color:#C0392B;">74%</strong>
+                    </div>
+                    <div style="display:grid; grid-template-columns:62px 1fr 28px; align-items:center; gap:4px;">
+                      <span>아무렇지 않음</span>
+                      <div style="background:#EAEDED; height:7px; border-radius:3px;"><div style="width:18%; height:100%; background:#2980B9; border-radius:3px;"></div></div>
+                      <span>18%</span>
+                    </div>
+                    <div style="display:grid; grid-template-columns:62px 1fr 28px; align-items:center; gap:4px;">
+                      <span>재미있음</span>
+                      <div style="background:#EAEDED; height:7px; border-radius:3px;"><div style="width:8%; height:100%; background:#7F8C8D; border-radius:3px;"></div></div>
+                      <span>8%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 자료 2: 부적절한 인터넷 소문 카드 -->
+                <div style="border:0.85pt solid #E6B0AA; border-radius:5px; padding:5px 7px; background:#FFF9F8; font-size:7pt;">
+                  <div style="font-weight:800; color:#922B21; margin-bottom:2px;">📰 [자료 2] 출처 불명 인터넷 게시판 글 (작성자 미상, 2012)</div>
+                  <div style="color:#2C3E50; line-height:1.35;">“요즘 초등학생들이 좋아하는 급식 반찬 1위는 돈가스이고 2위는 떡볶이라고 합니다.”</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 활동 1: 시각 자료 해석하기 -->
+            <div class="activity-card" style="border-color:var(--u4-line);">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num u4">활동 1</span>
+                  <span>📊 [자료 1] 막대그래프에서 알 수 있는 핵심 사실을 수치를 넣어 한 문장으로 써 봅시다.</span>
+                </div>
+              </div>
+              <div style="font-size:7.5pt;">
+                ✏️ 전국 초등학생 1,200명 중 <strong>[ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;% ]</strong>의 학생이 별명이나 놀림 말을 들었을 때 ____________________________________고 응답했다.
+              </div>
+            </div>
+
+            <!-- 활동 2: 매체 자료 신호등 점검표 -->
+            <div class="activity-card" style="border-color:var(--u4-line); margin-bottom:0;">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num u4">활동 2</span>
+                  <span>두 매체 자료가 본문을 뒷받침하기에 알맞은지 ‘신호등 점검표(🟢·🟡·🔴)’에 표시하고 이유를 써 봅시다.</span>
+                </div>
+              </div>
+              <table class="std-table" style="text-align:center;">
+                <tr>
+                  <th style="width:18%; background:var(--u4-bg); color:var(--u4-main); text-align:center;">매체 자료</th>
+                  <th style="width:22%; background:var(--u4-bg); color:var(--u4-main); text-align:center;">문단 내용과의 관련성</th>
+                  <th style="width:22%; background:var(--u4-bg); color:var(--u4-main); text-align:center;">출처·시기의 신뢰성</th>
+                  <th style="width:38%; background:var(--u4-bg); color:var(--u4-main); text-align:center;">신호등 종합 판정 및 이유</th>
+                </tr>
+                <tr>
+                  <td style="font-weight:700;">📊 [자료 1]<br>막대그래프</td>
+                  <td>🟢 매우 높음</td>
+                  <td>🟢 공식 연구소(2025)</td>
+                  <td style="text-align:left;"><strong>🟢 적절함:</strong> ➊문단의 ‘별명이 상처가 된다’는 내용을 통계 수치(74%)로 명확히 뒷받침함.</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:700;">📰 [자료 2]<br>게시판 글</td>
+                  <td style="color:#C0392B; font-weight:700;">🔴 관련 없음</td>
+                  <td style="color:#C0392B; font-weight:700;">🔴 출처 불명(2012)</td>
+                  <td style="text-align:left; color:#7F8C8D;"><strong>🔴 교체 필요:</strong> ✏️ ___________________________________</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>조합 K-2 · 도표·그래프·뉴스 결합 읽기 및 신호등 검증형</span>
+            <span class="folio-num">22</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================================
+         펼침면 12 (Page 23~24) — [✚형태 L: 신규 조합 ③ — 교실 친구 말풍선 대화·관용어 사전형 vs 대사 고쳐쓰기·200자 원고지형]
+         ========================================================================================== -->
+    <section class="spread-wrapper" id="sp-12">
+      <div class="spread-caption">
+        <span class="type-badge" style="background:#27AE60; color:#fff;">✚형태 L · 23~24쪽 (신규 조합 ③)</span>
+        <strong>[좌측] '교실 친구·선생님 말풍선 대화형 생각 시범 & 상황별 관용 표현 카드' ↔ [우측] '읽은 즉시 대화 고쳐 쓰기 & 정통 200자 원고지 격자 쓰기'</strong>
+      </div>
+
+      <div class="spread-book">
+        <!-- [23쪽: 교실 친구·선생님 말풍선 독백형 생각 시범 + 상황 카드로 배우는 관용 표현] -->
+        <article class="page even-page">
+          <div>
+            <div class="top-bar">
+              <div class="unit-crumb">
+                <span>1·3단원 · 어휘와 추론</span>
+                <span class="stage-label">말풍선 대화 시범 & 관용 표현 카드</span>
+              </div>
+              <div class="lesson-meta">조합 L-1 · 친근한 말풍선 생각 시범 + 상황별 관용 표현 사전</div>
+            </div>
+
+            <div class="goal-banner">
+              <div class="lesson-heading">
+                <span>[조합 L-1] 교실 친구들의 말풍선 대화를 따라가며 문맥 속 관용 표현과 속담의 뜻 알기</span>
+              </div>
+              <div class="goal-text">
+                <span class="goal-badge">학습 목표</span>
+                <span>인물의 처지와 앞뒤 문맥을 살펴 관용 표현과 속담의 숨은 뜻을 추론하고 상황에 맞게 활용할 수 있다. ([6국04-03])</span>
+              </div>
+            </div>
+
+            <!-- 상단: 본문 발췌 + 교실 친구들 말풍선 대화형 생각 과정 (옵션 5-A) -->
+            <div style="border:0.9pt solid var(--u1-line); border-radius:6px; padding:7px 9px; background:#FFFDF9; margin-bottom:6px;">
+              <div style="font-family:var(--font-serif); font-size:9pt; line-height:1.58; padding-bottom:5px; border-bottom:0.75pt dashed var(--u1-line); margin-bottom:6px;">
+                <span class="p-num">➊</span>속담 발표 시간에 선생님이 물으셨다. “자, ‘어물전 망신은 꼴뚜기가 시킨다’라는 속담의 뜻을 설명해 볼 사람?” 그러자 길이찬이 벌떡 일어나 김소정을 가리키며 말했다. “소정이처럼 달리기 계주에서 바통을 떨어뜨려 우리 반 전체를 지게 만드는 거요!” 순간 소정이는 <span class="mk-highlight">얼굴이 홍당무가 되어</span> 고개를 들지 못했다.
+              </div>
+
+              <!-- 캐릭터 말풍선 대화 3단 -->
+              <div style="display:flex; flex-direction:column; gap:4.5px; font-size:7.5pt;">
+                <div style="display:flex; gap:6px; align-items:flex-start;">
+                  <span style="background:var(--u1-main); color:#fff; font-weight:800; padding:2px 6px; border-radius:10px; white-space:nowrap; font-size:7pt;">👩‍🏫 국어 선생님</span>
+                  <div style="background:var(--u1-bg); border:0.8pt solid var(--u1-line); border-radius:0 8px 8px 8px; padding:4px 8px; flex:1;">
+                    “얘들아, 소정이는 왜 <strong>‘얼굴이 홍당무가 되어’</strong> 고개를 들지 못했을까? 앞뒤 상황을 연결해 볼까?”
+                  </div>
+                </div>
+                <div style="display:flex; gap:6px; align-items:flex-start;">
+                  <span style="background:#2874A6; color:#fff; font-weight:800; padding:2px 6px; border-radius:10px; white-space:nowrap; font-size:7pt;">👦 민준 (단서 찾기)</span>
+                  <div style="background:#EBF5FB; border:0.8pt solid #85C1E9; border-radius:0 8px 8px 8px; padding:4px 8px; flex:1;">
+                    “반 친구들이 다 듣는 수업 시간에 자기 실수를 ‘어물전 망신시키는 꼴뚜기’에 비유해서 말했기 때문이에요!”
+                  </div>
+                </div>
+                <div style="display:flex; gap:6px; align-items:flex-start;">
+                  <span style="background:#1E8449; color:#fff; font-weight:800; padding:2px 6px; border-radius:10px; white-space:nowrap; font-size:7pt;">👧 서연 (의미 추론)</span>
+                  <div style="background:#FFFFFF; border:0.9pt solid #27AE60; border-radius:0 8px 8px 8px; padding:4px 8px; flex:1;">
+                    “맞아! 나도 친구들 앞에서 실수 지적을 받았을 때 창피해서 얼굴이 화끈거렸어. 그러니까 여기서 ‘얼굴이 홍당무가 되다’는 ✏️ <strong>[ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</strong>는 뜻이구나!”
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 하단: 상황 카드로 배우는 관용 표현·속담 사전 -->
+            <div class="activity-card" style="margin-bottom:0;">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 1</span>
+                  <span>이야기 속 인물의 상황에 어울리는 관용 표현·속담 카드를 찾아 연결하고 뜻을 정리해 봅시다.</span>
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:5px; font-size:7.3pt;">
+                <div style="border:0.85pt solid #BDC3C7; border-top:2.5pt solid var(--mark-blue); border-radius:5px; padding:5px;">
+                  <strong style="color:var(--mark-blue);">🃏 카드 ①: 발을 구르다</strong>
+                  <div style="margin:3px 0; color:#2C3E50;">• <strong>원래 뜻:</strong> 발바닥으로 땅을 세게 치다.</div>
+                  <div style="background:#F8F9F9; padding:3px 4px; border-radius:3px;">• <strong>관용적 뜻:</strong> 매우 안타깝거나 다급하여 어쩔 줄 몰라 하다.</div>
+                </div>
+                <div style="border:0.85pt solid #BDC3C7; border-top:2.5pt solid var(--u1-main); border-radius:5px; padding:5px;">
+                  <strong style="color:var(--u1-main);">🃏 카드 ②: 가슴이 내려앉다</strong>
+                  <div style="margin:3px 0; color:#2C3E50;">• <strong>등장 장면:</strong> 급식 당번이 식판에 꼴뚜기를 담으려 할 때</div>
+                  <div style="color:#7F8C8D;">• <strong>관용적 뜻:</strong> ✏️ 깜짝 놀라거나 ________________________</div>
+                </div>
+                <div style="border:0.85pt solid #BDC3C7; border-top:2.5pt solid var(--mark-green); border-radius:5px; padding:5px;">
+                  <strong style="color:var(--mark-green);">🃏 카드 ③: 백지장도 맞들면 낫다</strong>
+                  <div style="margin:3px 0; color:#2C3E50;">• <strong>등장 장면:</strong> 길이찬과 구주호가 함께 용기를 낸 결말 장면</div>
+                  <div style="color:#7F8C8D;">• <strong>속담의 뜻:</strong> ✏️ 쉬운 일이라도 ________________________</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>조합 L-1 · 교실 친구 말풍선 대화 시범 & 관용 표현 카드형</span>
+            <span class="folio-num">23</span>
+          </footer>
+        </article>
+
+        <!-- [24쪽: 읽기-쓰기 샌드위치 즉각 표현형 — 대사 말풍선 고쳐 쓰기 + 실제 200자 원고지 격자] -->
+        <article class="page odd-page">
+          <div>
+            <div class="top-bar">
+              <div class="unit-crumb">
+                <span>1단원 · 읽기와 쓰기 결합</span>
+                <span class="stage-label">읽은 즉시 고쳐 쓰기 & 원고지 쓰기</span>
+              </div>
+              <div class="lesson-meta">조합 L-2 · 인물의 말 바꾸어 쓰기 + 200자 원고지 격자 실습</div>
+            </div>
+
+            <div class="goal-banner">
+              <div class="lesson-heading">
+                <span>[조합 L-2] 인물의 대사를 배려하는 말로 바꾸고, 원고지 사용법에 맞게 짧은 글 쓰기</span>
+              </div>
+              <div class="goal-text">
+                <span class="goal-badge">학습 목표</span>
+                <span>상대방의 기분을 고려하여 인물의 말을 고쳐 쓰고, 원고지 쓰기 규칙과 주어·서술어 호응에 맞게 짧은 편지를 쓸 수 있다.</span>
+              </div>
+            </div>
+
+            <!-- 활동 1: 말풍선 대사 고쳐 쓰기 -->
+            <div class="activity-card">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 1</span>
+                  <span>속담 발표 시간으로 돌아가, 길이찬이 친구에게 상처를 주지 않으면서 속담을 설명하도록 말풍선을 고쳐 써 봅시다.</span>
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:44% 8% 48%; align-items:center; font-size:7.4pt;">
+                <div style="background:#FDEDEC; border:0.9pt solid #EC7063; border-radius:7px; padding:5px 7px;">
+                  <strong style="color:#C0392B;">❌ 원래 길이찬이 한 말 (상처 주는 말)</strong>
+                  <div style="margin-top:2px;">“소정이처럼 달리기 계주에서 바통을 떨어뜨려 우리 반 전체를 망신시키는 거요!”</div>
+                </div>
+                <div style="text-align:center; font-weight:800; font-size:11pt; color:var(--u1-main);">➔</div>
+                <div style="background:#EAFAF1; border:0.9pt solid #58D68D; border-radius:7px; padding:5px 7px;">
+                  <strong style="color:#196F3D;">⭕ 내가 고쳐 쓴 길이찬의 말 (배려하는 말)</strong>
+                  <span class="pencil-line">✏️ “_____________________________________________</span>
+                  <span class="pencil-line">_______________________________________________”</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 활동 2: 정통 200자 원고지 격자 쓰기 (교정 부호 시범 포함) -->
+            <div class="activity-card" style="margin-bottom:0;">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 2</span>
+                  <span>원고지 쓰기 규칙(문단 첫 칸 비우기, 문장 부호 한 칸 쓰기)을 지키며 김소정이나 길이찬에게 격려 편지를 써 봅시다.</span>
+                </div>
+              </div>
+
+              <div style="font-size:7.1pt; color:#566573; margin-bottom:4px; display:flex; justify-content:space-between;">
+                <span>💡 <strong>원고지 규칙:</strong> ① 첫 줄 첫 칸은 비워요 &nbsp; ② 띄어쓰기는 빈칸 하나로! &nbsp; ③ 온점(.)·쉼표(,)도 한 칸을 차지해요.</span>
+                <span style="color:#C0392B; font-weight:700;">※ 1~2행은 작성 및 교정 예시입니다.</span>
+              </div>
+
+              <!-- 16칸 x 5줄 정통 원고지 격자 -->
+              <div class="wongoji-wrap">
+                <!-- 1행 (예시 인쇄) -->
+                <div class="wongoji-row">
+                  <div class="wg-cell" style="background:#F2F4F4; font-size:6pt; color:#95A5A6;">비움</div>
+                  <div class="wg-cell">소</div>
+                  <div class="wg-cell">정</div>
+                  <div class="wg-cell">아</div>
+                  <div class="wg-cell">,</div>
+                  <div class="wg-cell"></div>
+                  <div class="wg-cell">그</div>
+                  <div class="wg-cell">동</div>
+                  <div class="wg-cell">안</div>
+                  <div class="wg-cell"></div>
+                  <div class="wg-cell">얼</div>
+                  <div class="wg-cell">마</div>
+                  <div class="wg-cell">나</div>
+                  <div class="wg-cell"></div>
+                  <div class="wg-cell">마</div>
+                  <div class="wg-cell">음</div>
+                </div>
+                <!-- 2행 (교정부호 시범 인쇄) -->
+                <div class="wongoji-row">
+                  <div class="wg-cell">이</div>
+                  <div class="wg-cell"></div>
+                  <div class="wg-cell">속</div>
+                  <div class="wg-cell">상</div>
+                  <div class="wg-cell">했</div>
+                  <div class="wg-cell">니</div>
+                  <div class="wg-cell">?</div>
+                  <div class="wg-cell"></div>
+                  <div class="wg-cell">나</div>
+                  <div class="wg-cell">는</div>
+                  <div class="wg-cell"></div>
+                  <div class="wg-cell">네</div>
+                  <div class="wg-cell edit-mark">∨</div>
+                  <div class="wg-cell">편</div>
+                  <div class="wg-cell">이</div>
+                  <div class="wg-cell">야</div>
+                </div>
+                <!-- 3행 (학생 직접 기입용 빈 원고지) -->
+                <div class="wongoji-row">
+                  <div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div>
+                  <div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div>
+                  <div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div>
+                  <div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div>
+                </div>
+                <!-- 4행 -->
+                <div class="wongoji-row">
+                  <div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div>
+                  <div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div>
+                  <div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div>
+                  <div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div>
+                </div>
+                <!-- 5행 -->
+                <div class="wongoji-row">
+                  <div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div>
+                  <div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div>
+                  <div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div>
+                  <div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div><div class="wg-cell"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>조합 L-2 · 대사 말풍선 고쳐 쓰기 & 200자 원고지 격자형</span>
+            <span class="folio-num">24</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================================
+         펼침면 13 (Page 25~26) — [✚형태 M: 신규 조합 ④ — 코넬식 3단 구조독해 노트형 vs 모둠 토의·프로젝트 보드형]
+         ========================================================================================== -->
+    <section class="spread-wrapper" id="sp-13">
+      <div class="spread-caption">
+        <span class="type-badge" style="background:#27AE60; color:#fff;">✚형태 M · 25~26쪽 (신규 조합 ④)</span>
+        <strong>[좌측] '코넬식(Cornell) 3단 구조독해 노트 필기형 레이아웃' ↔ [우측] '4인 모둠 역할 분담 토의 식탁 & 단원 종합 프로젝트 기획 보드'</strong>
+      </div>
+
+      <div class="spread-book">
+        <!-- [25쪽: 코넬식 3단 구조독해 노트 필기형 (Cornell Note Layout)] -->
+        <article class="page even-page">
+          <div>
+            <div class="top-bar dark">
+              <div class="unit-crumb">
+                <span>전 단원 활용 가능</span>
+                <span class="stage-label">코넬식 3단 구조독해 노트형</span>
+              </div>
+              <div class="lesson-meta">조합 M-1 · 핵심 질문 열(좌) + 본문·필기 열(우) + 3줄 요약 단(하)</div>
+            </div>
+
+            <!-- 코넬 상단: 공부할 문제 & 핵심 개념어 -->
+            <div style="border:1pt solid #2C3E50; border-radius:5px; overflow:hidden; margin-top:6px;">
+              <div style="background:#2C3E50; color:#fff; padding:5px 9px; font-size:8pt; font-weight:800; display:flex; justify-content:space-between;">
+                <span>📓 [코넬 상단 영역] 오늘의 공부 주제: 글의 구조를 파악하며 스스로 질문하고 요약하기</span>
+                <span style="color:#F8C471;">날짜: ____월 ____일</span>
+              </div>
+
+              <!-- 코넬 중단: 좌측 단서·질문 열 (28%) | 우측 본문 정독 및 구조 노트 열 (72%) -->
+              <div style="display:grid; grid-template-columns:28% 72%; border-bottom:1pt solid #2C3E50;">
+                <!-- 좌측 열: 핵심어 & 스스로 만든 질문 -->
+                <div style="background:#F8F9F9; border-right:0.9pt dashed #7F8C8D; padding:7px; font-size:7.4pt; display:flex; flex-direction:column; gap:8px;">
+                  <div>
+                    <strong style="color:#1F618D;">🔑 [➊문단 핵심어·질문]</strong>
+                    <div style="margin-top:2px;">• 핵심어: <strong>기후 변화, 북극곰</strong></div>
+                    <div style="margin-top:2px; color:#7F8C8D;">• 내 질문: ✏️ 왜 빙하가 녹으면 생태계 전체가 위험해질까?</div>
+                  </div>
+                  <hr style="border:none; border-top:0.6pt dashed #BDC3C7;">
+                  <div>
+                    <strong style="color:#1F618D;">🔑 [➋문단 핵심어·질문]</strong>
+                    <div style="margin-top:2px;">• 구조 표지어: <strong>그 결과, 따라서</strong></div>
+                    <div style="margin-top:2px; color:#7F8C8D;">• 핵심어: ✏️ ________________</div>
+                    <div style="margin-top:2px; color:#7F8C8D;">• 내 질문: ✏️ ________________<br>____________________________</div>
+                  </div>
+                  <hr style="border:none; border-top:0.6pt dashed #BDC3C7;">
+                  <div>
+                    <strong style="color:#196F3D;">📌 [중요 어휘 메모]</strong>
+                    <div style="margin-top:2px;">• <strong>해수면:</strong> 바닷물의 표면 높이</div>
+                    <div style="color:#7F8C8D;">• ✏️ ________________________</div>
+                  </div>
+                </div>
+
+                <!-- 우측 열: 본문 + 구조 화살표 노트 필기 -->
+                <div style="background:#FFFFFF; padding:7px 9px; font-size:8.6pt;">
+                  <div style="font-family:var(--font-serif); line-height:1.58; padding-bottom:6px; border-bottom:0.75pt dashed #BDC3C7; margin-bottom:6px;">
+                    <p style="text-indent:6pt; margin-bottom:4px;"><span class="p-num">➊</span>지구 온난화로 평균 기온이 오르면서 북극의 빙하가 빠르게 녹고 있다. <span class="mk-line-red">빙하가 줄어들면 빛을 반사하지 못해 바닷물이 더 많은 열을 흡수하게 된다.</span></p>
+                    <p style="text-indent:6pt;"><span class="p-num">➋</span><span class="mk-person">그 결과</span> 해수면이 상승하여 해안가 저지대가 물에 잠기고, 해양 생물들의 서식지가 파괴된다. <span class="mk-highlight">따라서 온실가스 배출을 줄이는 실천이 시급하다.</span></p>
+                  </div>
+
+                  <!-- 우측 하단: 내 손으로 그리는 구조 노트 공간 -->
+                  <div style="background:#FFFDF9; border:0.8pt solid #D5D8DC; border-radius:4px; padding:6px 8px; font-size:7.5pt;">
+                    <strong style="color:#2C3E50;">✍️ [노트 필기 영역] 화살표(➔)를 사용해 원인과 결과의 흐름을 정리해 보세요.</strong>
+                    <div style="margin-top:4px; display:flex; align-items:center; gap:5px; font-weight:700; color:#1F618D;">
+                      <span style="background:#EBF5FB; padding:2px 6px; border-radius:4px;">지구 기온 상승</span>
+                      <span>➔</span>
+                      <span style="background:#EBF5FB; padding:2px 6px; border-radius:4px;">빙하 감소·열 흡수</span>
+                      <span>➔</span>
+                      <span style="background:#FFFFFF; border:0.8pt dashed #2980B9; padding:2px 10px; border-radius:4px; color:#7F8C8D;">✏️ __________________</span>
+                    </div>
+                    <span class="pencil-line">✏️ 중심 문장 베껴 쓰기: ______________________________________________________________</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 코넬 하단: 전체 폭 3줄 종합 요약 -->
+              <div style="background:#EEF9F3; padding:6px 9px; font-size:7.6pt;">
+                <strong style="color:#145A32;">📝 [코넬 하단 요약 영역] 왼쪽의 핵심어와 오른쪽의 필기를 보고, 오늘 읽은 글을 두 문장으로 요약해 봅시다.</strong>
+                <span class="pencil-line">✏️ 1문장(원인과 결과): ________________________________________________________________________________________</span>
+                <span class="pencil-line">✏️ 2문장(해결 방안): __________________________________________________________________________________________</span>
+              </div>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>조합 M-1 · 코넬식(Cornell) 3단 구조독해 노트 필기형</span>
+            <span class="folio-num">25</span>
+          </footer>
+        </article>
+
+        <!-- [26쪽: 4인 모둠 역할 분담 토의 식탁 & 단원 종합 프로젝트 기획 보드] -->
+        <article class="page odd-page">
+          <div>
+            <div class="top-bar">
+              <div class="unit-crumb">
+                <span>전 단원 프로젝트 차시</span>
+                <span class="stage-label">모둠 토의 식탁 & 창의 프로젝트</span>
+              </div>
+              <div class="lesson-meta">조합 M-2 · 역할 분담 토의 + 우리 반 캠페인·문집 기획 보드</div>
+            </div>
+
+            <div class="goal-banner">
+              <div class="lesson-heading">
+                <span>[조합 M-2] 모둠에서 역할을 나누어 토의하고, 단원 마무리 공동 프로젝트를 기획하기</span>
+              </div>
+              <div class="goal-text">
+                <span class="goal-badge">학습 목표</span>
+                <span>모둠원 각자의 역할에 맞게 토의에 참여하여 해결 방안을 모으고, 학급 공동 결과물을 기획·발표할 수 있다. ([6국01-03])</span>
+              </div>
+            </div>
+
+            <!-- 활동 1: 4인 모둠 역할 분담 토의 식탁 레이아웃 -->
+            <div class="activity-card">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 1</span>
+                  <span>모둠원 4명의 역할을 정하고, ‘별명 없는 따뜻한 교실 만들기’ 토의 내용을 기록해 봅시다.</span>
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px; font-size:7.3pt;">
+                <div style="border:0.85pt solid #5DADE2; border-left:3pt solid #2874A6; border-radius:5px; padding:4.5px 7px; background:#F8FBFE;">
+                  <strong style="color:#1B4F72;">🎤 사회자 (이름: __________)</strong>
+                  <div style="color:#2C3E50; margin-top:1px;">• 토의 순서를 안내하고 골고루 발언권을 줍니다.</div>
+                  <div style="color:#7F8C8D;">“지금부터 ______ 주제로 토의를 시작하겠습니다.”</div>
+                </div>
+                <div style="border:0.85pt solid #82E0AA; border-left:3pt solid #27AE60; border-radius:5px; padding:4.5px 7px; background:#F9FEFB;">
+                  <strong style="color:#196F3D;">📝 기록자 (이름: __________)</strong>
+                  <div style="color:#2C3E50; margin-top:1px;">• 친구들의 의견과 결정된 실천 약속을 정리합니다.</div>
+                  <div style="color:#7F8C8D;">✏️ 핵심 기록: ________________________________</div>
+                </div>
+                <div style="border:0.85pt solid var(--u1-line); border-left:3pt solid var(--u1-main); border-radius:5px; padding:4.5px 7px;">
+                  <strong style="color:var(--u1-main);">💡 제안자 1 (이름: __________)</strong>
+                  <div style="color:#7F8C8D; margin-top:2px;">✏️ 나의 실천 의견: ___________________________<br>______________________________________________</div>
+                </div>
+                <div style="border:0.85pt solid var(--u1-line); border-left:3pt solid var(--u1-main); border-radius:5px; padding:4.5px 7px;">
+                  <strong style="color:var(--u1-main);">💡 제안자 2 (이름: __________)</strong>
+                  <div style="color:#7F8C8D; margin-top:2px;">✏️ 나의 실천 의견: ___________________________<br>______________________________________________</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 활동 2: 단원 종합 프로젝트 기획 보드 (포스터 / 문집 표지 도안) -->
+            <div class="activity-card">
+              <div class="activity-header">
+                <div class="activity-title">
+                  <span class="act-num">활동 2</span>
+                  <span>토의한 내용을 바탕으로 우리 모둠의 ‘교실 존중 캠페인 보드(또는 이야기 문집 표지)’를 디자인해 봅시다.</span>
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:42% 58%; gap:6px; font-size:7.4pt;">
+                <div style="border:1pt dashed var(--u1-main); border-radius:6px; background:#FFFDF9; padding:7px; text-align:center; display:flex; flex-direction:column; justify-content:space-between; min-height:86px;">
+                  <strong style="color:var(--u1-main);">🎨 [시각 자료·상징 그림 도안 칸]</strong>
+                  <span style="font-size:6.8pt; color:#7F8C8D;">캠페인 상징 그림이나 이야기 문집 표지 장면을 이곳에 스케치하세요.</span>
+                  <span style="font-size:6.8pt; background:var(--u1-bg); padding:2px 4px; border-radius:3px;">문구: “________________________”</span>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:3px;">
+                  <div><strong>• 프로젝트 제목:</strong> 「 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 」</div>
+                  <div><strong>• 우리 모둠이 정한 3대 실천 약속:</strong></div>
+                  <span class="pencil-line">✏️ 약속 1: __________________________________________________</span>
+                  <span class="pencil-line">✏️ 약속 2: __________________________________________________</span>
+                  <span class="pencil-line">✏️ 약속 3: __________________________________________________</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 하단: 모둠 발표 및 상호 평가 -->
+            <div class="reflection-bar">
+              <strong>🌟 모둠 활동 상호 칭찬하기</strong>
+              <span>오늘 토의에서 가장 경청을 잘하고 멋진 의견을 낸 친구는 [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]입니다.</span>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>조합 M-2 · 4인 모둠 토의 식탁 & 단원 종합 프로젝트 보드형</span>
+            <span class="folio-num">26</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function filterSpread(targetId, btnEl) {
+      const wrappers = document.querySelectorAll('.spread-wrapper');
+      wrappers.forEach(w => {
+        if (targetId === 'all' || w.id === targetId) {
+          w.classList.remove('spread-Wrapper-hidden');
+        } else {
+          w.classList.add('spread-Wrapper-hidden');
+        }
+      });
+      const btns = document.querySelectorAll('.tab-btn');
+      btns.forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showAllSpreads() {
+      const firstTab = document.querySelector('.tab-btn');
+      filterSpread('all', firstTab);
+    }
+
+    function togglePageMode() {
+      document.body.classList.toggle('single-mode');
+      const btn = document.getElementById('modeToggleBtn');
+      if (document.body.classList.contains('single-mode')) {
+        btn.textContent = '📖 2쪽 펼침면(좌우 대칭) 보기로 전환';
+      } else {
+        btn.textContent = '📄 1쪽씩 세로보기로 전환';
+      }
+    }
+  </script>
+</body>
+</html>

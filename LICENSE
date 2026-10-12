@@ -1,0 +1,16 @@
+MIT License (Code & Layout Engine) / Educational Open License (Curriculum & Pedagogical Design)
+
+Copyright (c) 2026 Elementary Literacy Textbook Project ("읽고 생각하고 표현하고")
+
+1. Software, Layout Engine, and Curriculum Hierarchy Schema:
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the layout engine, HTML/DOCX rendering scripts, and Dick & Carey / Mager
+curriculum taxonomy matrices to use, copy, modify, merge, publish, and distribute
+for educational, research, and non-commercial classroom purposes.
+
+2. Literary & Nonfiction Citation Notice:
+All literary works (poems, short stories, essays) and public statistical articles
+cited in this curriculum are used for educational research and instructional prototype
+demonstration in accordance with Article 25 of the Republic of Korea Copyright Act
+(Use for Purpose of School Education). Full bibliographic citations and institutional
+sources are documented in `docs/02_TEXT_SELECTION_REPORT.md`.
