@@ -1,0 +1,66 @@
+/* 종이책과 디지털 교과서가 함께 쓰는 색·표시 약속 */
+:root {
+  --ink: #1b1f24;
+  --ink-soft: #4d5661;
+  --ink-faint: #7a8590;
+  --rule: #c5ccd3;
+  --rule-soft: #e3e7eb;
+  --paper: #ffffff;
+
+  /* 단원 색 (렌더러가 단원에 맞게 덮어쓴다) */
+  --unit: #c85a17;
+  --unit-sub: #e67e22;
+  --unit-line: #f0b27a;
+  --unit-bg: #fdf5ee;
+
+  /* 표시하며 읽기 */
+  --mk-person: #1f618d;
+  --mk-bg: #1e7a45;
+  --mk-bg-fill: #ecf8f0;
+  --mk-hl: #ffeb99;
+  --mk-red: #c0392b;
+  --mk-blue: #1f5fbf;
+
+  --answer: #c2185b;
+  --seed: #2e8b57;
+  --seed-bg: #f0f9f3;
+}
+
+.mk-person,
+.mk-bg,
+.mk-highlight,
+.mk-line-red,
+.mk-line-blue,
+.mk-dotted,
+.mk-double {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.mk-person {
+  border: 1.2px solid var(--mk-person);
+  border-radius: 999px;
+  padding: 0 0.28em;
+}
+.mk-bg {
+  border: 1.2px solid var(--mk-bg);
+  border-radius: 2px;
+  padding: 0 0.22em;
+  background: var(--mk-bg-fill);
+}
+.mk-highlight {
+  background: var(--mk-hl);
+  border-radius: 2px;
+  padding: 0.06em 0.1em;
+}
+.mk-line-red,
+.mk-line-blue,
+.mk-dotted,
+.mk-double {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.6px;
+  text-underline-offset: 0.24em;
+}
+.mk-line-red { text-decoration-color: var(--mk-red); }
+.mk-line-blue { text-decoration-color: var(--mk-blue); }
+.mk-dotted { text-decoration-style: dotted; text-decoration-color: var(--ink-soft); }
+.mk-double { text-decoration-style: double; text-decoration-color: var(--mk-red); }

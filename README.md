@@ -24,6 +24,26 @@
 
 ---
 
+## 🆕 종이책 조판 & 디지털 교과서 (파일럿)
+
+> **디지털 교과서 바로 열기 → [https://ll7098ll.github.io/literacy-textbook/](https://ll7098ll.github.io/literacy-textbook/)**
+
+같은 원고 하나로 **인쇄소에 넘길 수 있는 종이책 PDF**와 **태블릿·전자칠판용 디지털 교과서**를 함께 만드는 파이프라인을 세우고, 2단원 이야기 『꼴뚜기』의 1·3·16차시로 시험했습니다.
+
+| 종이책 조판 (학생용 1차시) | 종이책 조판 (교사용 3차시, 정답 별색) |
+| :---: | :---: |
+| ![종이책 1차시](assets/screenshots/16_print_pilot_lesson1_student.png) | ![종이책 3차시 교사용](assets/screenshots/17_print_pilot_lesson3_teacher.png) |
+| **디지털: 표시하며 읽기 + 모범 표시 비교** | **디지털: 2층 첨삭 줄공책** |
+| ![디지털 표시하며 읽기](assets/screenshots/18_digital_marking_compare.png) | ![디지털 첨삭 줄공책](assets/screenshots/19_digital_revision_notebook.png) |
+
+* **원고 구조화**: 인라인 스타일이 박힌 HTML 조각을 디자인과 분리된 구조화 원고(`book/content/*.json`)로 변환. 80차시 중 76차시가 정답 슬롯 수까지 자동 일치.
+* **종이책**: B5(182×257mm) · 재단 여백 3mm · 재단선 · 폰트 전부 내장 · 판면 넘침 0건. 지문 11.5pt 명조, 손글씨 크기에 맞춘 빈칸(글자당 4.6mm)과 8.4mm 쓰기 줄. 학생용과 교사용(정답 별색)은 쪽 배치가 같습니다.
+  PDF: [학생용 교정용](https://ll7098ll.github.io/literacy-textbook/print/문해력교과서_2단원_파일럿_학생용_교정용.pdf) · [교사용 교정용](https://ll7098ll.github.io/literacy-textbook/print/문해력교과서_2단원_파일럿_교사용_교정용.pdf) · [학생용 재단선](https://ll7098ll.github.io/literacy-textbook/print/문해력교과서_2단원_파일럿_학생용_재단선.pdf) · [교사용 재단선](https://ll7098ll.github.io/literacy-textbook/print/문해력교과서_2단원_파일럿_교사용_재단선.pdf)
+* **디지털**: 표시하며 읽기(직접 표시 → 모범 표시와 비교), 빈칸 즉시 채점, 서술형 예시 답안 비교, 사고구술 단계 공개, 사건 순서 배열, 이야기 산, 교정부호 첨삭, 차시를 잇는 씨앗 보관함, 교사용 보기. 기기 저장(로그인 없음), 상호작용 자동 점검 30항목 통과.
+* 제작 계획·명세: [챕터 6 문서](docs/06_종이책_디지털_교과서_제작/01_제작_계획_및_현황_진단.md) · 빌드 방법: [`book/README.md`](book/README.md)
+
+---
+
 ## 🏛️ 5대 핵심 교육공학 아키텍처
 
 ```mermaid
@@ -176,6 +196,16 @@ flowchart LR
   * 단일 LLM 컨텍스트 한계 돌파: 「스키마 중앙화 + 5대 단원 에이전트 병렬화 + 단원 내 4-Batch 분할」
   * 80차시 B5 320쪽 지면 무손실 생성 오케스트레이션 및 Playwright 2x Retina 캡쳐 엔지니어링
 
+### 챕터 6. 종이책 조판 & 디지털 교과서 제작 (Print & Digital Production)
+* **[01. 제작 계획 및 현황 진단](docs/06_종이책_디지털_교과서_제작/01_제작_계획_및_현황_진단.md)**
+  * 기존 HTML 교과서 실측 진단(B5 높이 초과 68쪽, 8pt 미만 글자 75%), 5단계 제작 계획, 결정이 필요한 것과 위험 요소
+* **[02. 구조화 원고 스키마](docs/06_종이책_디지털_교과서_제작/02_구조화_원고_스키마.md)**
+  * `book-lesson/1` 차시·글줄·블록 정의, 80차시 변환 점검 결과
+* **[03. 종이책 조판 명세](docs/06_종이책_디지털_교과서_제작/03_종이책_조판_명세.md)**
+  * 판형·판면·여백, 글자, 쓰는 자리 규칙, 재단선·TrimBox, 학생용/교사용, 남은 인쇄 과제(CMYK·PDF/X)
+* **[04. 디지털 교과서 상호작용 명세](docs/06_종이책_디지털_교과서_제작/04_디지털_교과서_상호작용_명세.md)**
+  * 종이책 요소 → 디지털 상호작용 대응표, 채점 규칙, 저장 방식, 접근성, 자동 점검 30항목
+
 ---
 
 ## 📋 80차시 마스터 교육과정 편제표 (Curriculum Master Syllabus)
@@ -203,22 +233,34 @@ flowchart LR
 
 ## 📁 저장소 디렉토리 구조 (Repository Layout)
 
-본 저장소는 **문서 중심의 교육공학 백서 및 포트폴리오**로 가볍고 명확하게 재구성되어 있습니다.
-
 ```
 .
 ├── README.md                                  # 🏆 메인 프로젝트 쇼케이스 및 종합 목차 문서
 ├── LICENSE                                    # MIT 및 교육용 오픈 라이선스
 ├── .gitignore                                 # Git 형상관리 제외 설정
 │
+├── book/                                      # 🆕 종이책 조판 + 디지털 교과서 (파일럿)
+│   ├── content/unit2_narrative/               # 구조화 원고 (book-lesson/1)
+│   ├── tools/                                 # 기존 원고 변환기·차시별 다듬기 규칙·점검 스크립트
+│   ├── print/                                 # 인쇄용 PDF 빌드 (B5, 재단 여백, 재단선)
+│   ├── digital/                               # 디지털 교과서 (React + Vite)
+│   ├── shared/tokens.css                      # 두 매체가 함께 쓰는 색·표시 약속
+│   ├── deploy/pages.yml                       # GitHub Actions 자동 배포 워크플로 (옮겨서 사용)
+│   └── pilot/                                 # 조판 시안 PDF (학생용·교사용 × 교정용·재단선)
+│
+├── data/                                      # 86단위 마스터 위계 + 5개 단원 80차시 원고
+├── scripts/                                   # 기존 HTML 교과서·지도서 렌더러
+├── textbooks/                                 # 기존 HTML 교과서·지도서 (Pages /textbooks/)
+│
 ├── assets/
 │   └── screenshots/                           # 📸 2x Retina 고해상도 실제 지면 렌더링 캡쳐본 (16종)
 │       ├── 00_hero_banner_composite.png       # 2400×1420 초고해상도 대표 히어로 합성 배너
 │       ├── 01_master_portal_overview.png      # 80차시 통합 마스터 포털 전경
 │       ├── 02_unit1_poetry_spread.png ~ 11_unit5_factcheck_ai_debate.png # 5대 단원 대표 지면
-│       └── 12_teacher_guide_poetry.png ~ 15_layout_catalog_13types.png   # 지도서 및 레이아웃 카탈로그
+│       ├── 12_teacher_guide_poetry.png ~ 15_layout_catalog_13types.png   # 지도서 및 레이아웃 카탈로그
+│       └── 16_print_pilot_*.png ~ 19_digital_*.png                       # 종이책·디지털 파일럿
 │
-└── docs/                                      # 📑 체계적 연구·설계·교육공학 백서 세트 (5개 장 / 11종 문서)
+└── docs/                                      # 📑 체계적 연구·설계·교육공학 백서 세트 (6개 장)
     ├── 01_기획과_철학/
     │   ├── 01_교육과정_설계_철학_및_나선형_위계.md
     │   └── 02_점진적_책임이양(GRR)_및_사고구술_이론.md
@@ -233,39 +275,33 @@ flowchart LR
     │   └── 02_읽기_쓰기_1대1_수평전이_및_2층첨삭노트.md
     ├── 04_교사용_지도서_설계_컨셉/
     │   └── 01_교사용_지도서_6대_모듈_및_수업_운영_모델.md
-    └── 05_AI_에이전트_개발_과정/
-        └── 01_멀티_서브에이전트_병렬_협업_파이프라인.md
+    ├── 05_AI_에이전트_개발_과정/
+    │   └── 01_멀티_서브에이전트_병렬_협업_파이프라인.md
+    └── 06_종이책_디지털_교과서_제작/
+        ├── 01_제작_계획_및_현황_진단.md
+        ├── 02_구조화_원고_스키마.md
+        ├── 03_종이책_조판_명세.md
+        └── 04_디지털_교과서_상호작용_명세.md
 ```
 
 ---
 
-## 🚀 깃허브 업로드 및 연동 가이드 (GitHub Push Guide)
+## 🚀 빌드와 배포 (Build & Deploy)
 
-본 패키지는 GitHub에 즉시 푸시할 수 있도록 완비되어 있습니다. 터미널(PowerShell 또는 Bash)에서 아래 절차를 통해 원격 저장소에 올릴 수 있습니다.
+| 할 일 | 명령 (저장소 맨 위 폴더) |
+| :-- | :-- |
+| 원고 변환 점검 (80차시) | `python book/tools/convert_legacy.py --report` |
+| 인쇄용 PDF 만들기 | `python book/print/build_print.py` |
+| 디지털 교과서 개발 서버 | `npm --prefix book ci` 후 `npm --prefix book run dev` |
+| 디지털 상호작용 점검 | `python book/tools/test_digital.py http://localhost:5173` |
+| **GitHub Pages에 배포** | `python book/tools/publish_pages.py` |
 
-### 방법 1. 본 패키지 폴더(`github_upload_package`)를 새 Git 저장소로 푸시
-```bash
-# 1. 패키지 폴더로 이동
-cd github_upload_package
+**GitHub Pages**는 `gh-pages` 브랜치를 그대로 보여 줍니다. `publish_pages.py`가 디지털 교과서를 빌드하고 PDF·기존 HTML 교과서와 묶어 이 브랜치를 갱신합니다. 자동 배포를 원하면 [`book/deploy/pages.yml`](book/deploy/pages.yml)을 `.github/workflows/`로 옮기고 Pages 설정의 Source를 GitHub Actions로 바꾸면 됩니다(푸시하는 계정 토큰에 `workflow` 권한 필요).
 
-# 2. Git 저장소 초기화
-git init
-git add .
-git commit -m "feat: initialize 6th-grade literacy textbook whitepaper & showcase portfolio"
+* `/` 디지털 교과서 · `/print/` 조판 시안 PDF · `/textbooks/` 기존 HTML 교과서·지도서
+* 주소: [https://ll7098ll.github.io/literacy-textbook/](https://ll7098ll.github.io/literacy-textbook/)
 
-# 3. 깃허브 원격 저장소 연결 및 푸시
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo-name>.git
-git push -u origin main
-```
-
-### 방법 2. 기존 상위 프로젝트 저장소에서 서브 디렉토리로 푸시
-상위 워크스페이스에서 `github_upload_package` 폴더를 포함하여 커밋하고 푸시할 수도 있습니다.
-```bash
-git add github_upload_package README.md
-git commit -m "docs: publish literacy textbook documentation suite and visual gallery"
-git push
-```
+자세한 준비물과 차시를 늘리는 순서는 [`book/README.md`](book/README.md)에 있습니다.
 
 ---
 

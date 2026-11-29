@@ -1,0 +1,255 @@
+/*
+  종이책 조판 — B5(182×257mm) + 재단 여백 3mm
+  쪽 크기는 재단 여백을 포함한 188×263mm 로 만들고, 재단선·TrimBox 는 build_print.py 가 붙인다.
+  여백(재단선 기준): 위 16 / 아래 18 / 안쪽 18 / 바깥쪽 14 mm → 판면 150mm
+*/
+@page {
+  size: 188mm 263mm;
+  margin: 19mm 17mm 21mm 21mm;
+}
+@page :left {
+  margin-left: 17mm;
+  margin-right: 21mm;
+  @bottom-left {
+    content: counter(page);
+    font: 700 9.5pt 'Noto Sans KR';
+    color: #1b1f24;
+    vertical-align: top;
+    padding-top: 6.5mm;
+  }
+  @bottom-center {
+    content: "2단원 · 이야기";
+    font: 500 7.8pt 'Noto Sans KR';
+    color: #7a8590;
+    vertical-align: top;
+    padding-top: 7mm;
+    text-align: left;
+  }
+  @left-top {
+    content: "";
+    background: #c85a17;
+    width: 8mm;
+    margin-right: 9mm;
+    height: 26mm;
+    margin-top: 22mm;
+  }
+}
+@page :right {
+  margin-left: 21mm;
+  margin-right: 17mm;
+  @bottom-right {
+    content: counter(page);
+    font: 700 9.5pt 'Noto Sans KR';
+    color: #1b1f24;
+    vertical-align: top;
+    padding-top: 6.5mm;
+  }
+  @right-top {
+    content: "";
+    background: #c85a17;
+    width: 8mm;
+    margin-left: 9mm;
+    height: 26mm;
+    margin-top: 22mm;
+  }
+}
+@page cover {
+  margin: 0;
+  @bottom-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-center { content: none; }
+  @right-top { content: none; background: none; }
+  @left-top { content: none; background: none; }
+}
+
+* { box-sizing: border-box; }
+html { font-size: 10pt; }
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+b, strong { font-weight: 700; }
+.small { font-size: 0.88em; color: var(--ink-soft); }
+.ico { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-right: 0.3em; flex: none; }
+
+/* 정답: 학생용은 감추고 교사용만 별색으로 인쇄 */
+.ans { visibility: hidden; color: var(--answer); font-weight: 500; }
+body.teacher .ans { visibility: visible; }
+
+/* ── 표지(시안 안내) ─────────────────────────────────────── */
+.cover {
+  page: cover;
+  width: 188mm;
+  height: 263mm;
+  padding: 45mm 27mm 30mm 31mm;
+  background: var(--unit-bg);
+  display: flex;
+  flex-direction: column;
+  break-after: page;
+}
+.cover .kicker { font-size: 10pt; font-weight: 700; color: var(--unit); letter-spacing: 0.04em; }
+.cover h1 { font-family: 'Noto Serif KR', serif; font-size: 32pt; line-height: 1.3; margin: 6mm 0 3mm; font-weight: 700; }
+.cover .sub { font-size: 13pt; font-weight: 500; }
+.cover .band { width: 28mm; height: 2.2mm; background: var(--unit); margin: 10mm 0; }
+.cover dl { margin-top: auto; display: grid; grid-template-columns: 28mm 1fr; gap: 1.6mm 4mm; font-size: 8.8pt; }
+.cover dt { font-weight: 700; color: var(--unit); }
+.cover dd { margin: 0; }
+.cover .edition { align-self: flex-start; background: var(--ink); color: #fff; font-size: 9pt; font-weight: 700; padding: 1mm 3.5mm; border-radius: 1mm; margin-top: 6mm; }
+body.teacher .cover .edition { background: var(--answer); }
+
+/* ── 차시 머리 ───────────────────────────────────────────── */
+.lesson { break-before: page; }
+.crumb { display: flex; justify-content: space-between; font-size: 8pt; font-weight: 500; color: var(--ink-soft); border-bottom: 0.5pt solid var(--rule); padding-bottom: 1.4mm; }
+.crumb b { color: var(--unit); }
+.title-row { display: flex; align-items: center; gap: 4mm; margin: 4.5mm 0 3.5mm; }
+.lesson-no { flex: none; width: 15mm; height: 15mm; border-radius: 3.5mm; background: var(--unit); color: #fff; font-weight: 700; font-size: 20pt; display: flex; align-items: center; justify-content: center; line-height: 1; }
+.lesson-no small { font-size: 7pt; font-weight: 500; margin-left: 0.3mm; align-self: flex-end; padding-bottom: 3.4mm; }
+.title-row h1 { font-size: 16.5pt; line-height: 1.32; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+.stds { margin-top: 1mm; font-size: 7.6pt; color: var(--ink-faint); font-weight: 500; }
+.goal { display: grid; grid-template-columns: auto 1fr; gap: 3mm; align-items: start; background: var(--unit-bg); border-left: 2.2mm solid var(--unit); padding: 2.6mm 3.5mm; border-radius: 0 2mm 2mm 0; font-size: 9.6pt; line-height: 1.62; }
+.goal .tag { font-weight: 700; color: var(--unit); white-space: nowrap; }
+.eq { margin-top: 3mm; border: 0.8pt solid var(--unit); border-radius: 2mm; padding: 2.4mm 3.5mm; }
+.eq .tag { font-size: 7.8pt; font-weight: 700; color: var(--unit); }
+.eq p { margin: 0.6mm 0 0; font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 11pt; }
+
+.legend { margin-top: 3mm; display: flex; flex-wrap: wrap; gap: 1.2mm 5mm; align-items: center; font-size: 8.8pt; border: 0.5pt solid var(--rule); border-radius: 2mm; padding: 2mm 3.5mm; }
+.legend .tag { font-weight: 700; display: inline-flex; align-items: center; }
+.legend .item { white-space: nowrap; }
+
+.source { margin-top: 3mm; font-size: 8.2pt; color: var(--ink-soft); display: flex; justify-content: space-between; gap: 4mm; }
+.source .badge { flex: none; color: var(--unit); font-weight: 700; }
+
+.illust { margin-top: 3.5mm; height: 40mm; border: 0.8pt dashed #9aa5b1; border-radius: 2mm; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1mm; color: var(--ink-faint); font-size: 8.4pt; text-align: center; padding: 0 12mm; background: repeating-linear-gradient(135deg, #fafbfc 0 3mm, #f3f5f7 3mm 6mm); }
+.illust b { font-size: 8.8pt; color: var(--ink-soft); }
+body.no-placeholders .illust { display: none; }
+
+/* ── 지문 + 날개 ─────────────────────────────────────────── */
+.passage { --wing: 43mm; --gap: 5mm; margin-top: 4.5mm; margin-right: calc(var(--wing) + var(--gap)); }
+.passage-head { display: flex; margin-right: calc(-1 * (var(--wing) + var(--gap))); font-size: 8.6pt; font-weight: 700; border-top: 1.4pt solid var(--ink); border-bottom: 0.5pt solid var(--rule); margin-bottom: 3.5mm; break-after: avoid; }
+.passage-head > div { padding: 1.5mm 0; display: flex; align-items: center; }
+.passage-head .h-text { flex: 1; }
+.passage-head .h-wing { flex: none; width: var(--wing); color: var(--unit); }
+.psec { margin-bottom: 1mm; }
+.psec::after { content: ""; display: block; clear: both; }
+.wing { float: right; clear: right; width: var(--wing); margin-right: calc(-1 * (var(--wing) + var(--gap))); font-size: 8.5pt; line-height: 1.55; }
+.para { font-family: 'Noto Serif KR', serif; font-size: 11.5pt; line-height: 1.86; margin: 0 0 2.6mm; orphans: 2; widows: 2; }
+.pn, .pref { display: inline-block; min-width: 1.5em; height: 1.5em; line-height: 1.5em; border-radius: 0.75em; text-align: center; font-family: 'Noto Sans KR', sans-serif; font-weight: 700; font-size: 0.68em; vertical-align: 0.16em; text-indent: 0; }
+.pn { background: var(--unit); color: #fff; margin-right: 0.5em; }
+.pref { border: 0.7pt solid currentColor; margin: 0 0.12em; font-size: 0.72em; height: 1.4em; line-height: 1.32em; min-width: 1.4em; }
+
+.note { break-inside: avoid; border: 0.6pt solid var(--unit-line); border-radius: 2mm; padding: 2.2mm 2.6mm 2.6mm; margin-bottom: 3mm; background: #fff; }
+.note.think_aloud { background: var(--unit-bg); }
+.note-head { display: flex; justify-content: space-between; align-items: center; gap: 1.5mm; font-weight: 700; font-size: 8.6pt; margin-bottom: 1.4mm; }
+.note-head .t { display: inline-flex; align-items: center; }
+.grr { flex: none; font-size: 6.6pt; font-weight: 700; color: #fff; background: var(--ink-soft); border-radius: 0.8mm; padding: 0.2mm 1.5mm; white-space: nowrap; }
+.note.think_aloud .grr { background: var(--unit); }
+.step { display: grid; grid-template-columns: auto 1fr; gap: 1.5mm; margin-top: 1.1mm; }
+.step .tag { font-weight: 700; color: var(--unit); font-size: 7.6pt; border: 0.5pt solid var(--unit-line); background: #fff; border-radius: 0.8mm; padding: 0 1.1mm; height: 4.2mm; line-height: 4mm; margin-top: 0.3mm; }
+.note .item { margin-top: 1.8mm; }
+.note .item-t { font-weight: 700; display: block; }
+
+/* ── 쓰는 자리 ───────────────────────────────────────────── */
+.blank { display: inline-block; min-width: var(--w, 18mm); max-width: 100%; height: 7.4mm; border-bottom: 0.8pt solid #3c444d; vertical-align: -1.4mm; margin: 0 0.8mm; text-align: center; line-height: 7.4mm; white-space: nowrap; overflow: hidden; }
+.blank .ans { font-size: 0.95em; }
+.wing .blank { height: 6.6mm; line-height: 6.6mm; }
+.open { display: block; margin: 0.8mm 0 0; }
+.open .label { font-weight: 700; display: inline-flex; align-items: center; }
+.open .lines { --lh: 8.4mm; display: block; position: relative; }
+.open .ln { display: block; height: var(--lh); border-bottom: 0.6pt solid #9aa5b1; }
+.open .ans { position: absolute; inset: 0; line-height: var(--lh); font-size: 9.2pt; overflow: hidden; }
+.wing .open .lines { --lh: 7.4mm; }
+
+/* ── 활동 ────────────────────────────────────────────────── */
+.activities-head { margin: 6mm 0 4.5mm; display: flex; align-items: center; gap: 3mm; font-size: 8.6pt; font-weight: 700; color: #fff; background: var(--ink); border-radius: 1.5mm; padding: 1.4mm 3.5mm; break-after: avoid; }
+.activities-head span:last-child { margin-left: auto; font-weight: 500; font-size: 7.8pt; opacity: 0.85; }
+.activity { margin-top: 4.5mm; }
+.keep { break-inside: avoid; }
+.keep + table.t thead { break-after: avoid; }
+.act-head { break-inside: avoid; display: flex; align-items: baseline; gap: 2.5mm; border-bottom: 1.2pt solid var(--unit); padding-bottom: 1.4mm; margin-bottom: 2.6mm; break-after: avoid; }
+.act-no { flex: none; background: var(--unit); color: #fff; font-weight: 700; font-size: 8.6pt; padding: 0.5mm 2.4mm; border-radius: 1.2mm; }
+.act-title { font-weight: 700; font-size: 11.2pt; line-height: 1.4; }
+.act-step { flex: none; margin-left: auto; font-size: 7.6pt; color: var(--ink-faint); white-space: nowrap; }
+.bridge { margin: 0 0 4.5mm; text-align: center; font-size: 8.6pt; font-weight: 700; color: var(--unit); break-after: avoid; }
+.bridge::before, .bridge::after { content: "▼"; font-size: 0.8em; margin: 0 2mm; }
+.prompt { margin: 0 0 2.2mm; font-size: 9.8pt; }
+.box { margin: 0 0 2mm; font-size: 9.6pt; }
+.box.framed { border: 0.5pt solid var(--rule); border-radius: 1.5mm; padding: 2mm 3mm; background: #f8f9fa; }
+.group { margin: 0 0 2mm; }
+.group.row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+.group.row > .box { margin: 0; }
+.group.grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 3mm; }
+.group.frame { border: 0.8pt solid var(--unit); border-radius: 2mm; padding: 3mm 3.5mm; }
+
+table.t { width: 100%; border-collapse: collapse; font-size: 9.4pt; line-height: 1.55; }
+table.t th { background: var(--unit-bg); border: 0.5pt solid var(--rule); border-top: 1pt solid var(--unit); padding: 1.6mm 2mm; font-weight: 700; text-align: left; }
+table.t td { border: 0.5pt solid var(--rule); padding: 2mm; vertical-align: top; }
+table.t tr { break-inside: avoid; }
+table.t tr.write td { border-top: none; padding-top: 0.6mm; padding-bottom: 2.6mm; }
+table.t tr.has-write td { border-bottom: 0.5pt dashed var(--rule-soft); }
+table.t .write-label { font-size: 8.2pt; font-weight: 700; color: var(--unit); display: inline-flex; align-items: center; }
+
+.cards { display: grid; gap: 2.5mm; align-items: stretch; }
+.card { border: 0.6pt solid var(--rule); border-top: 2pt solid var(--tone, var(--unit)); border-radius: 1.5mm; padding: 2.2mm 3mm 3mm; font-size: 9.4pt; line-height: 1.75; break-inside: avoid; }
+.card.c1 { --tone: var(--mk-person); }
+.card.c2 { --tone: var(--mk-bg); }
+.card.c3 { --tone: #d35400; }
+.card-t { display: block; font-weight: 700; color: var(--tone, var(--unit)); margin-bottom: 0.8mm; }
+.sym { align-self: center; text-align: center; font-size: 7.6pt; font-weight: 700; color: var(--ink-soft); }
+.sym svg { display: block; width: 7mm; height: 7mm; margin: 0 auto 0.5mm; }
+
+.checklist { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 2.5mm; margin-bottom: 2.5mm; }
+.checklist ul { list-style: none; margin: 0; padding: 0; }
+.checklist li { display: grid; grid-template-columns: 4.6mm 1fr; gap: 1.5mm; margin-top: 1.4mm; line-height: 1.5; }
+.checklist li::before { content: ""; width: 3.8mm; height: 3.8mm; border: 0.8pt solid #3c444d; border-radius: 0.6mm; margin-top: 0.7mm; }
+
+/* 순서 배열 */
+.seq-list { border: 0.5pt solid var(--rule); border-radius: 1.5mm; background: #f8f9fa; padding: 2.2mm 3mm; font-size: 9.4pt; }
+.seq-list .h { font-weight: 700; margin-bottom: 0.8mm; }
+.seq-item { display: grid; grid-template-columns: 6mm 1fr; gap: 1mm; margin-top: 1mm; line-height: 1.55; }
+.seq-item .k { font-weight: 700; color: var(--unit); }
+.seq-answer { margin-top: 2.5mm; display: flex; align-items: center; gap: 1.5mm; font-size: 9.4pt; font-weight: 700; break-inside: avoid; }
+.seq-answer .p { margin-right: 1mm; display: inline-flex; align-items: center; }
+.seq-slot { flex: 1; height: 11mm; border: 0.8pt solid #3c444d; border-radius: 1.5mm; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 8pt; line-height: 1.25; }
+.seq-arrow { flex: none; color: var(--unit); }
+
+/* 이야기 산 */
+.mountain { break-inside: avoid; }
+.mountain svg { display: block; width: 100%; height: auto; }
+.stages { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; margin-top: 1mm; }
+.stage { border: 0.6pt solid var(--rule); border-left: 2mm solid var(--tone); border-radius: 1.5mm; padding: 2mm 3mm 3mm; font-size: 9.4pt; line-height: 1.8; break-inside: avoid; }
+.stage-t { font-weight: 700; color: var(--tone); }
+.stage-w { font-size: 7.8pt; color: var(--ink-faint); margin-left: 1.5mm; }
+
+/* 2층 첨삭 줄공책 */
+.notebook { margin-top: 4mm; }
+.nb-para { display: grid; grid-template-columns: 13mm 1fr; border: 0.6pt solid #9aa5b1; border-radius: 1.5mm; overflow: hidden; margin-bottom: 3mm; break-inside: avoid; }
+.nb-tag { background: var(--unit-bg); border-right: 0.6pt solid #9aa5b1; font-weight: 700; font-size: 8.6pt; text-align: center; padding-top: 3mm; line-height: 1.4; }
+.nb-tag small { display: block; font-weight: 500; font-size: 7pt; color: var(--ink-faint); margin-top: 1mm; }
+.nb-line + .nb-line { border-top: 0.6pt solid #9aa5b1; }
+.nb-edit { min-height: 7.5mm; line-height: 7.5mm; padding: 0 2.5mm; font-size: 9pt; font-weight: 500; color: var(--mk-red); border-bottom: 0.4pt dashed var(--rule); display: flex; flex-wrap: wrap; gap: 0 7mm; }
+.nb-draft { min-height: 9mm; line-height: 9mm; padding: 0 2.5mm; font-family: 'Noto Serif KR', serif; font-size: 11pt; }
+.clinic { border: 0.5pt solid var(--rule); border-radius: 1.5mm; background: #f8f9fa; padding: 2.5mm 3.5mm; font-size: 9.2pt; line-height: 1.6; break-inside: avoid; }
+.clinic .h { font-weight: 700; color: var(--mk-red); border-bottom: 0.5pt solid var(--rule); padding-bottom: 1mm; margin-bottom: 1.4mm; }
+.clinic .ci { margin-top: 1mm; }
+.signs { display: flex; flex-wrap: wrap; gap: 1.5mm 2.5mm; margin-top: 2.5mm; font-size: 8.4pt; break-inside: avoid; }
+.sign { border: 0.5pt solid var(--rule); border-radius: 1mm; padding: 0.6mm 2mm; background: #fff; }
+.sign b { color: var(--mk-red); margin-right: 1mm; }
+
+/* 씨앗 보관함 · 스스로 점검 */
+.seed { margin-top: 5mm; border: 0.9pt solid var(--seed); border-radius: 2mm; background: var(--seed-bg); padding: 2.6mm 3.5mm 3.2mm; font-size: 9.4pt; break-inside: avoid; }
+.seed-head { display: flex; justify-content: space-between; align-items: center; gap: 3mm; font-weight: 700; color: #1d6b41; margin-bottom: 1mm; }
+.seed-head .t { display: inline-flex; align-items: center; }
+.seed-head .to { flex: none; font-size: 7.2pt; font-weight: 700; background: var(--seed); color: #fff; border-radius: 0.8mm; padding: 0.3mm 1.8mm; }
+.seed .ph { font-size: 8.2pt; color: var(--ink-faint); }
+.selfcheck { margin-top: 3mm; border: 0.5pt solid var(--rule); border-radius: 2mm; padding: 2.2mm 3.5mm; font-size: 9pt; break-inside: avoid; }
+.selfcheck .h { font-weight: 700; display: flex; align-items: center; }
+.selfcheck ul { list-style: none; margin: 0; padding: 0; }
+.selfcheck li { display: grid; grid-template-columns: 4.6mm 1fr; gap: 1.5mm; margin-top: 1.2mm; }
+.selfcheck li::before { content: ""; width: 3.8mm; height: 3.8mm; border: 0.8pt solid #3c444d; border-radius: 0.6mm; margin-top: 0.6mm; }

@@ -1,0 +1,124 @@
+{
+ "unit": {
+  "no": 2,
+  "id": "unit2_narrative",
+  "genre": "이야기",
+  "title": "2단원 · 이야기 (Narrative)",
+  "subtitle": "침묵과 선택 너머, 인물의 진심을 마주하다",
+  "essential_question": "이야기 속 인물들은 왜 갈등 앞에서 그런 선택을 했으며, 나였다면 어떻게 행동했을까요?"
+ },
+ "lessons": [
+  {
+   "no": 1,
+   "layer": "V1-1",
+   "domain": "1. 사실적 이해",
+   "title": "인물·사건·배경의 변화와 감각적 묘사 확인하기",
+   "available": true
+  },
+  {
+   "no": 2,
+   "layer": "V1-2",
+   "domain": "1. 사실적 이해",
+   "title": "지시어 역추적과 사건의 다중 인과·갈등 관계 파악하기",
+   "available": false
+  },
+  {
+   "no": 3,
+   "layer": "V1-3",
+   "domain": "1. 사실적 이해",
+   "title": "역순행적 구성(과거 회상)의 시간 재배열과 이야기 산 도해하기",
+   "available": true
+  },
+  {
+   "no": 4,
+   "layer": "V1-4",
+   "domain": "1. 사실적 이해",
+   "title": "플롯 골격을 추출하여 줄거리 요약하고 상징적 제목 붙이기",
+   "available": false
+  },
+  {
+   "no": 5,
+   "layer": "V2-1",
+   "domain": "2. 추론적 이해",
+   "title": "속담·관용표현과 상징 소재의 함축적 의미 추론하기",
+   "available": false
+  },
+  {
+   "no": 6,
+   "layer": "V2-2",
+   "domain": "2. 추론적 이해",
+   "title": "복선과 서사 인과율을 단서로 생략된 내면 독백과 결말 이후 추론하기",
+   "available": false
+  },
+  {
+   "no": 7,
+   "layer": "V2-3",
+   "domain": "2. 추론적 이해",
+   "title": "비언어적 반응과 양가감정 단서로 입체적 성격·집단 심리 추론하기",
+   "available": false
+  },
+  {
+   "no": 8,
+   "layer": "V2-4",
+   "domain": "2. 추론적 이해",
+   "title": "서술 시점 비교와 사회·문화적 맥락으로 작가의 의도 추론하기",
+   "available": false
+  },
+  {
+   "no": 9,
+   "layer": "V3-1",
+   "domain": "3. 평가적 이해",
+   "title": "‘보여주기(Show)’와 ‘설명하기(Tell)’ 및 구성 방식의 문학적 효과 평가하기",
+   "available": false
+  },
+  {
+   "no": 10,
+   "layer": "V3-2",
+   "domain": "3. 평가적 이해",
+   "title": "교실 모의 법정 — 갈등 딜레마 속 인물 선택의 타당성 판결하기",
+   "available": false
+  },
+  {
+   "no": 11,
+   "layer": "V3-3",
+   "domain": "3. 평가적 이해",
+   "title": "[독립적 읽기] 『꼴뚜기』의 결말을 스스로 읽고 우리 교실의 실천 선언문 쓰기",
+   "available": false
+  },
+  {
+   "no": 12,
+   "layer": "W1",
+   "domain": "4. 표현하기(과정중심 쓰기)",
+   "title": "[계획하기] 씨앗 보관함을 열어 이야기의 주제·서술 시점·핵심 갈등 기획하기",
+   "available": false
+  },
+  {
+   "no": 13,
+   "layer": "W2",
+   "domain": "4. 표현하기(과정중심 쓰기)",
+   "title": "[내용 생성하기] 입체적 인물 프로파일·배경 감각어·상징 소품과 복선 만들기",
+   "available": false
+  },
+  {
+   "no": 14,
+   "layer": "W3",
+   "domain": "4. 표현하기(과정중심 쓰기)",
+   "title": "[내용 조직하기] 『꼴뚜기』 이야기 산을 미러링하여 4단 플롯과 Show 묘사 설계하기",
+   "available": false
+  },
+  {
+   "no": 15,
+   "layer": "W4",
+   "domain": "4. 표현하기(과정중심 쓰기)",
+   "title": "[초고 집필하기] ‘말하지 말고 보여주기(Show)’ 전략으로 단편 이야기 초고 쓰기",
+   "available": false
+  },
+  {
+   "no": 16,
+   "layer": "W5",
+   "domain": "4. 표현하기(과정중심 쓰기)",
+   "title": "[고쳐쓰기·출판] 2층 첨삭 줄공책과 교정부호로 퇴고하여 학급 단편집 출판하기",
+   "available": true
+  }
+ ]
+}
