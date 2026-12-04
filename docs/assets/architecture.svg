@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 300" width="1120" height="300" fill="none" role="img" aria-label="교육과정 위계 설계 → 텍스트 원문 검증 → 7단계 GRR 조판 → 비주얼 웹 쇼케이스">
+  <defs>
+    <marker id="wf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1L10 5L0 9Z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="300" rx="18" fill="#11131B" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1.5"/>
+  <text x="36" y="44" fill="#F8FAFC" font-family="Pretendard, 'Malgun Gothic', -apple-system, sans-serif" font-size="18" font-weight="700">교육과정 위계 설계 → 텍스트 원문 검증 → 7단계 GRR 조판 → 비주얼 웹 쇼케이스</text>
+  <g transform="translate(36, 72)">
+    <rect width="234" height="196" rx="12" fill="#1C1F2B" stroke="#2563EB" stroke-opacity="0.52" stroke-width="1.2"/>
+    <rect x="16" y="16" width="68" height="22" rx="6" fill="#2563EB" fill-opacity="0.18"/>
+    <text x="50" y="31" fill="#2563EB" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" text-anchor="middle">STEP 1</text>
+    <text x="16" y="64" fill="#F8FAFC" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="14.5" font-weight="700">커리큘럼 아키텍처</text>
+    <text x="16" y="94" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 86단위 마스터 성취 위계</text>
+    <text x="16" y="118" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 5대 장르 × 16층위 매트릭스</text>
+    <text x="16" y="142" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 2022 개정 국어 연계</text>
+    <text x="16" y="178" fill="#71717A" font-family="'JetBrains Mono', monospace" font-size="10.5">docs/01_CURRICULUM</text>
+  </g>
+  <line x1="270" y1="170" x2="300" y2="170" stroke="#2563EB" stroke-width="2" marker-end="url(#wf-arrow)"/>
+  <g transform="translate(304, 72)">
+    <rect width="234" height="196" rx="12" fill="#1C1F2B" stroke="#60A5FA" stroke-opacity="0.52" stroke-width="1.2"/>
+    <rect x="16" y="16" width="68" height="22" rx="6" fill="#60A5FA" fill-opacity="0.18"/>
+    <text x="50" y="31" fill="#60A5FA" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" text-anchor="middle">STEP 2</text>
+    <text x="16" y="64" fill="#F8FAFC" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="14.5" font-weight="700">텍스트 선정 · 검증</text>
+    <text x="16" y="94" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 기출간 원문 정확성 검증</text>
+    <text x="16" y="118" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 학년군 어휘·난이도 보정</text>
+    <text x="16" y="142" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 저작권·출처 투명 관리</text>
+    <text x="16" y="178" fill="#71717A" font-family="'JetBrains Mono', monospace" font-size="10.5">docs/02_TEXT_SELECT</text>
+  </g>
+  <line x1="538" y1="170" x2="568" y2="170" stroke="#2563EB" stroke-width="2" marker-end="url(#wf-arrow)"/>
+  <g transform="translate(572, 72)">
+    <rect width="234" height="196" rx="12" fill="#1C1F2B" stroke="#14B8A6" stroke-opacity="0.52" stroke-width="1.2"/>
+    <rect x="16" y="16" width="68" height="22" rx="6" fill="#14B8A6" fill-opacity="0.18"/>
+    <text x="50" y="31" fill="#14B8A6" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" text-anchor="middle">STEP 3</text>
+    <text x="16" y="64" fill="#F8FAFC" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="14.5" font-weight="700">교과서 · 지도서 제작</text>
+    <text x="16" y="94" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 7단계 GRR 수업 시퀀스</text>
+    <text x="16" y="118" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 사고 구술 발문 스크립트</text>
+    <text x="16" y="142" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 에디토리얼 판면 조판</text>
+    <text x="16" y="178" fill="#71717A" font-family="'JetBrains Mono', monospace" font-size="10.5">textbooks/ · book/</text>
+  </g>
+  <line x1="806" y1="170" x2="836" y2="170" stroke="#2563EB" stroke-width="2" marker-end="url(#wf-arrow)"/>
+  <g transform="translate(840, 72)">
+    <rect width="234" height="196" rx="12" fill="#1C1F2B" stroke="#F59E0B" stroke-opacity="0.52" stroke-width="1.2"/>
+    <rect x="16" y="16" width="68" height="22" rx="6" fill="#F59E0B" fill-opacity="0.18"/>
+    <text x="50" y="31" fill="#F59E0B" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" text-anchor="middle">STEP 4</text>
+    <text x="16" y="64" fill="#F8FAFC" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="14.5" font-weight="700">인터랙티브 쇼케이스</text>
+    <text x="16" y="94" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 정적 웹 포트폴리오</text>
+    <text x="16" y="118" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• 단원·층위별 즉시 미리보기</text>
+    <text x="16" y="142" fill="#A1A1AA" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="12">• GitHub Pages 라이브 게시</text>
+    <text x="16" y="178" fill="#71717A" font-family="'JetBrains Mono', monospace" font-size="10.5">index.html · assets/</text>
+  </g>
+</svg>

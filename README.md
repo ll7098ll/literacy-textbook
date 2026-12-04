@@ -1,20 +1,62 @@
-# 📚 초등 6학년 문해력 교과서 「읽고 생각하고 표현하고」 & 교사용 지도서
-### — 교육공학 설계 백서 · 마스터 위계(86단위) · 기출간 원문 검증 · 비주얼 쇼케이스 포트폴리오 —
+<div align="center">
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Curriculum-2022%20개정%20국어과%20[6국]-27AE60?style=for-the-badge" alt="Curriculum" />
-  <img src="https://img.shields.io/badge/Target-초등%206학년%20(12~13세)-2980B9?style=for-the-badge" alt="Target" />
-  <img src="https://img.shields.io/badge/Scale-5대%20장르%20×%2016층위%20=%2080차시-E67E22?style=for-the-badge" alt="Scale" />
-  <img src="https://img.shields.io/badge/Pages-교과서%20160쪽%20+%20지도서%20160쪽-8E44AD?style=for-the-badge" alt="Pages" />
-  <img src="https://img.shields.io/badge/Teacher%20Overlay-1,266%20Interactive%20Slots-C0392B?style=for-the-badge" alt="Teacher Overlay" />
-  <img src="https://img.shields.io/badge/Type-Engineering%20Whitepaper%20&%20Showcase-34495E?style=for-the-badge" alt="Type" />
-</p>
+![읽고 생각하고 표현하고 Banner](./docs/assets/banner.svg)
 
-<p align="center">
-  <img src="assets/screenshots/00_hero_banner_composite.png" alt="초등 6학년 문해력 교과서 및 교사용 지도서 전권 대표 쇼케이스" width="100%" />
-</p>
+# 읽고 생각하고 표현하고
+
+**초등 6학년 문해력 교과서 & 교사용 지도서 — 5대 장르 × 16층위 80차시 쇼케이스**  
+*Grade 6 Korean Literacy Textbook & Teacher Guide Showcase (80 Lessons · 86 Mastery Units)*
+
+![Textbook](https://img.shields.io/badge/Textbook-초등_6학년_문해력-1D4ED8?style=flat-square) ![Pedagogy](https://img.shields.io/badge/Pedagogy-7단계_GRR_80차시-0F766E?style=flat-square) ![Hierarchy](https://img.shields.io/badge/Hierarchy-86단위_성취위계-334155?style=flat-square) [![License: MIT](https://img.shields.io/badge/License-MIT-2563EB?style=flat-square)](./LICENSE) [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2563EB?style=flat-square&logo=githubpages&logoColor=white)](https://ll7098ll.github.io/literacy-textbook/)
+
+[🌐 라이브 데모](https://ll7098ll.github.io/literacy-textbook/) · [✨ 핵심 기능](#-핵심-기능) · [🏗️ 아키텍처 & 흐름](#️-아키텍처-및-워크플로) · [📖 상세 문서](#-상세-안내-및-가이드)
+
+</div>
 
 ---
+
+## ✨ 핵심 기능
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f1.svg" width="32" align="left" hspace="10" alt="5대 장르 × 16층위 80차시 설계" />
+      <strong>5대 장르 × 16층위 80차시 설계</strong><br/><br/>
+      이야기·설명문·논설문·시·매체 텍스트를 16단계 인지 층위로 배열해 체계적 문해력 성장을 지원합니다.
+    </td>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f2.svg" width="32" align="left" hspace="10" alt="86단위 마스터 성취 위계 & 원문 검증" />
+      <strong>86단위 마스터 성취 위계 & 원문 검증</strong><br/><br/>
+      2022 개정 교육과정과 기출간 원문 검증 보고서를 연계해 텍스트 선정의 타당성을 확보했습니다.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f3.svg" width="32" align="left" hspace="10" alt="7단계 GRR 교사용 지도서 & 사고 구술" />
+      <strong>7단계 GRR 교사용 지도서 & 사고 구술</strong><br/><br/>
+      교사 시범(Think-Aloud)부터 독립 읽기·쓰기까지 점진적 책임 이양(GRR) 수업 가이드를 제공합니다.
+    </td>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f4.svg" width="32" align="left" hspace="10" alt="에디토리얼 레이아웃 비주얼 쇼케이스" />
+      <strong>에디토리얼 레이아웃 비주얼 쇼케이스</strong><br/><br/>
+      종이책·디지털 교과서 조판 시스템과 멀티 에이전트 집필 파이프라인을 웹 포트폴리오로 즉시 열람합니다.
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🏗️ 아키텍처 및 워크플로
+
+<div align="center">
+
+![읽고 생각하고 표현하고 Architecture & Workflow](./docs/assets/architecture.svg)
+
+</div>
+
+---
+
+## 📖 상세 안내 및 가이드
 
 ## 🌟 프로젝트 개요 (Overview)
 
