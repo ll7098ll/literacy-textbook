@@ -9,7 +9,7 @@
 
 ![Textbook](https://img.shields.io/badge/Textbook-초등_6학년_문해력-1D4ED8?style=flat-square) ![Pedagogy](https://img.shields.io/badge/Pedagogy-7단계_GRR_80차시-0F766E?style=flat-square) ![Hierarchy](https://img.shields.io/badge/Hierarchy-86단위_성취위계-334155?style=flat-square) [![License: MIT](https://img.shields.io/badge/License-MIT-2563EB?style=flat-square)](./LICENSE) [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2563EB?style=flat-square&logo=githubpages&logoColor=white)](https://ll7098ll.github.io/literacy-textbook/)
 
-[🌐 라이브 데모](https://ll7098ll.github.io/literacy-textbook/) · [✨ 핵심 기능](#-핵심-기능) · [🏗️ 아키텍처 & 흐름](#️-아키텍처-및-워크플로) · [📖 상세 문서](#-상세-안내-및-가이드)
+[🌐 라이브 데모](https://ll7098ll.github.io/literacy-textbook/) · [✨ 핵심 기능](#-핵심-기능) · [🔄 아키텍처](#-아키텍처-및-워크플로) · [🚀 빠른 시작](#-빠른-시작-및-빌드-quick-start--deploy) · [📁 프로젝트 구조](#-저장소-디렉토리-구조-repository-layout)
 
 </div>
 
@@ -46,7 +46,7 @@
 
 ---
 
-## 🏗️ 아키텍처 및 워크플로
+## 🔄 아키텍처 및 워크플로
 
 <div align="center">
 
@@ -55,8 +55,6 @@
 </div>
 
 ---
-
-## 📖 상세 안내 및 가이드
 
 ## 🌟 프로젝트 개요 (Overview)
 
@@ -86,7 +84,7 @@
 
 ---
 
-## 🏛️ 5대 핵심 교육공학 아키텍처
+## 🏛️ 5대 핵심 교육공학 설계 원리
 
 ```mermaid
 flowchart LR
@@ -188,7 +186,7 @@ flowchart LR
 
 ---
 
-## 📑 전체 문서 체계 및 종합 목차 (Documentation Architecture)
+## 📑 전체 문서 체계 및 종합 목차 (Documentation Index)
 
 본 프로젝트는 설계 원리, 원문 검증, 조판 시스템, 지도서 공학, AI 파이프라인을 다룬 **5개 챕터 총 11종의 정밀 백서(총 500KB 상당)**로 완비되어 있습니다. 아래 링크를 통해 각 분야별 상세 보고서를 열람할 수 있습니다.
 
@@ -197,7 +195,7 @@ flowchart LR
   * 국내외 교육과정(2022 개정 국어과, 미국 CCSS, 영국 National Curriculum, PIRLS) 비교 분석
   * 초1~6학년 516단위 종적 나선형 위계도 및 6학년 86개 마스터 위계(`공통기초 6` + `5대 장르 80`) 전수 해설
   * Mager 수행목표 3요소(`[조건]+[준거]+[행동]`) 및 16대 표준 층위(`V1~V3, W1~W5`) 설계 원칙
-* **[02. 점진적 책임이양(GRR) 및 사고구술 이론 연구](docs/01_기획과_철학/02_점진적_책임이양(GRR)_및_사고구술_이론.md)**
+* **[02. 점진적 책임이양(GRR) 및 사고구술 이론 연구](docs/01_기획과_철학/02_점진적_책임이양%28GRR%29_및_사고구술_이론.md)**
   * Raphael QAR(Question-Answer Relationship) 4대 발문 유형의 교과서 적용
   * 3단계 미시 사고구술 루프(`💭 멈춤 질문` ➔ `🧠 단서 연결` ➔ `✅ 의미 확정`) 설계 체계
   * Pearson & Gallagher GRR 4단계 스캐폴딩 점진적 소거 모델 및 독립적 읽기(`You Do`) 평가 기제
@@ -328,7 +326,7 @@ flowchart LR
 
 ---
 
-## 🚀 빌드와 배포 (Build & Deploy)
+## 🚀 빠른 시작 및 빌드 (Quick Start & Deploy)
 
 | 할 일 | 명령 (저장소 맨 위 폴더) |
 | :-- | :-- |
